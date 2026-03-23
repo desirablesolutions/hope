@@ -3,9 +3,26 @@
     
     export let domains = HOPE_DOMAINS;
     let activeIndex = null;
+    let fundingState = {}; // Tracks C402 status per domain
 
     function toggle(index) {
         activeIndex = activeIndex === index ? null : index;
+    }
+
+    async function handleC402Action(domain, index) {
+        // Mock C402 Payment Required Logic
+        fundingState[index] = "PROCESSING";
+        console.log(`[C402] Initializing decentralized payment route for domain: ${domain}`);
+        
+        // Simulating HTTP 402 Payment Required challenge
+        setTimeout(() => {
+            fundingState[index] = "HTTP_402_PAYMENT_REQUIRED";
+            
+            setTimeout(() => {
+                // Simulate successful transaction
+                fundingState[index] = "FUNDED";
+            }, 1500);
+        }, 1000);
     }
 </script>
 
@@ -22,10 +39,29 @@
         </button>
         {#if activeIndex === index}
             <div class="accordion-content px-6 py-4 text-sm bg-white/50 dark:bg-black/20">
-                <p class="mb-2">There are currently <strong>3 active cases</strong> in need of support within the {domain} domain.</p>
-                <div class="media-row mt-4">
-                    <a href="#" class="media-link-chip text-xs">Support Domain</a>
-                    <a href="#" class="media-link-chip text-xs">View Cases</a>
+                <p class="mb-3">There are currently <strong>active cases</strong> in need of support within the {domain} domain.</p>
+                <div class="flex items-center justify-between mt-4">
+                    <div class="media-row">
+                        <a href="#" class="media-link-chip text-xs">View Cases</a>
+                    </div>
+                    
+                    <!-- C402 Action Primitive -->
+                    <button 
+                        class="btn-solid text-xs py-2 px-4 rounded-full transition-transform hover:scale-105 active:scale-95"
+                        disabled={fundingState[index] === "PROCESSING" || fundingState[index] === "FUNDED"}
+                        on:click={() => handleC402Action(domain, index)}
+                        style="background: {fundingState[index] === 'FUNDED' ? '#2ecc71' : ''}"
+                    >
+                        {#if fundingState[index] === "PROCESSING"}
+                            Establishing Route...
+                        {:else if fundingState[index] === "HTTP_402_PAYMENT_REQUIRED"}
+                            Awaiting Wallet...
+                        {:else if fundingState[index] === "FUNDED"}
+                            Funded!
+                        {:else}
+                            Send Support (C402)
+                        {/if}
+                    </button>
                 </div>
             </div>
         {/if}
