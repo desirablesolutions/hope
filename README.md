@@ -27,6 +27,67 @@
 
 ---
 
+## 🗺️ Architecture Dependency Graph
+
+```mermaid
+graph TD
+    %% Styling
+    classDef route fill:#8C3F23,stroke:#E8E4D9,stroke-width:2px,color:#fff;
+    classDef component fill:#2E4032,stroke:#E8E4D9,stroke-width:2px,color:#fff;
+    classDef data fill:#1B1E1C,stroke:#F39C12,stroke-width:2px,color:#fff,stroke-dasharray: 5 5;
+
+    %% Data Layer
+    Data[(GitHub Repo<br>Markdown + Zod)]:::data
+    Actions[GitHub Actions<br>Issue-to-MD Compiler]:::data
+
+    %% Routes
+    Home([ / Home ]):::route
+    Submit([ /submit (Call a Ranger) ]):::route
+    Campaign([ /campaign/:slug ]):::route
+    Support([ /support (Outpost) ]):::route
+    Orgs([ /orgs (Ranger Stations) ]):::route
+    Stats([ /stats (Bounties) ]):::route
+
+    %% Components
+    Nav[Navbar + WalletDirector]:::component
+    Feed[GlobalActivityFeed]:::component
+    Globe[ShareGlobe]:::component
+    Form[MarkdownCompilerForm]:::component
+    Ledger[FundingLedger]:::component
+    Trust[TrustMatrix]:::component
+    Heatmap[InteractiveHeatmap]:::component
+    Signer[Web3Signer]:::component
+
+    %% Relationships
+    Data -.-> Home
+    Data -.-> Campaign
+    Data -.-> Orgs
+    Data -.-> Stats
+
+    Actions -.-> Data
+
+    Home --> Nav
+    Home --> Feed
+    Home --> Globe
+
+    Submit --> Nav
+    Submit --> Form
+    Form --> Actions
+
+    Campaign --> Nav
+    Campaign --> Ledger
+    Campaign --> Trust
+    Campaign --> Heatmap
+    Campaign --> Signer
+
+    Support --> Nav
+    Orgs --> Nav
+    Stats --> Nav
+    Stats --> Feed
+```
+
+---
+
 ## 🚀 Features
 - **Serverless JAMstack**: Built with Astro and SolidJS.
 - **Web3 Verification**: Cryptographic trust signatures via Viem and wallet integrations.
