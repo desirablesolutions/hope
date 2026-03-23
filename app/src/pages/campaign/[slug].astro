@@ -1,0 +1,86 @@
+---
+import MainGridLayout from "../../layouts/MainGridLayout.astro";
+import FundingLedger from "../../components/solid/FundingLedger";
+import TrustMatrix from "../../components/solid/TrustMatrix";
+import Web3Signer from "../../components/solid/Web3Signer";
+import InteractiveHeatmap from "../../components/solid/InteractiveHeatmap";
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const campaigns = await getCollection('campaigns');
+  return campaigns.map(campaign => ({
+    params: { slug: campaign.id },
+    props: { campaign },
+  }));
+}
+
+const { campaign } = Astro.props;
+const { Content } = await campaign.render();
+---
+
+<MainGridLayout title={`${campaign.data.title} | HelpMe`}>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 py-8">
+        <!-- Main Content -->
+        <div class="lg:col-span-2 space-y-8">
+            <div class="bg-black/40 border border-white/5 rounded-3xl p-8 backdrop-blur-sm shadow-2xl relative overflow-hidden">
+                <div class={`absolute top-0 left-0 w-full h-1 ${campaign.data.priority === 'Critical' ? 'bg-red-500' : campaign.data.priority === 'High' ? 'bg-orange-500' : 'bg-green-500'}`}></div>
+                <div class="flex items-center gap-2 mb-6">
+                    {campaign.data.topics.map((topic: string) => (
+                        <span class="px-3 py-1 text-xs uppercase tracking-widest font-bold bg-white/10 text-gray-300 rounded border border-white/20">
+                           {topic}
+                        </span>
+                    ))}
+                    <span class="ml-auto text-sm font-mono text-gray-500">{campaign.data.publishedDate.toLocaleDateString()}</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-6">
+                    {campaign.data.title}
+                </h1>
+                
+                <div class="prose prose-invert prose-lg max-w-none text-gray-300">
+                    <Content />
+                </div>
+            </div>
+
+            <FundingLedger client:load items={campaign.data.ledger} />
+        </div>
+
+        <!-- Sidebar / Action Panel -->
+        <div class="space-y-6">
+            <!-- Goal Card -->
+            <div class="bg-gradient-to-b from-indigo-900/30 to-black/50 border border-indigo-500/20 rounded-3xl p-6 shadow-[0_0_30px_rgba(99,102,241,0.1)]">
+                <p class="text-gray-400 text-sm font-bold uppercase tracking-wider mb-2">Funding Goal</p>
+                <div class="text-5xl font-mono font-bold text-green-400 mb-6 drop-shadow-[0_0_10px_rgba(74,222,128,0.3)]">
+                    ${campaign.data.goalUsd}
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3 text-sm text-gray-300 bg-white/5 p-3 rounded-xl border border-white/5">
+                        <span class="text-gray-500">To:</span>
+                        <span class="font-mono break-all">{campaign.data.walletAddress}</span>
+                    </div>
+
+                    <button class="w-full py-4 bg-green-500 hover:bg-green-400 text-black font-extrabold rounded-xl shadow-[0_0_20px_rgba(74,222,128,0.4)] transition-all transform hover:scale-[1.02] active:scale-[0.98]">
+                        Fund Campaign Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Trust Analytics -->
+            <TrustMatrix client:load score={85} />
+            
+            <InteractiveHeatmap client:load priority={campaign.data.priority} />
+
+            <!-- Ownership Proof -->
+            <div class="bg-black/30 border border-white/5 rounded-2xl p-5">
+               <h4 class="text-xs uppercase tracking-widest font-bold text-gray-500 mb-3">Cryptographic Proof</h4>
+               <p class="text-xs text-gray-400 mb-2">This request was cryptographically signed by the recipient wallet.</p>
+               <div class="max-h-16 overflow-y-auto text-[10px] font-mono text-indigo-300/60 bg-black/50 p-2 rounded outline outline-1 outline-white/5 break-all">
+                  {campaign.data.signature}
+               </div>
+            </div>
+            
+            <Web3Signer client:load onSign={() => {}} />
+        </div>
+    </div>
+</MainGridLayout>

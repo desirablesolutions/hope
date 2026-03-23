@@ -1,30 +1,22 @@
 ---
-import MainGridLayout from '../layouts/MainGridLayout.astro';
+import MainGridLayout from "../layouts/MainGridLayout.astro";
 ---
 
-<MainGridLayout title="Support Us">
-    <div class="flex flex-col lg:flex-row gap-12 w-full mt-12 mb-24 min-h-[60vh]">
-        <div class="w-full lg:w-[40%] text-left">
-            <h1 class="text-[clamp(4rem,10vw,8rem)] leading-none font-serif italic tracking-tighter premium-text-gradient mb-8">FUND<br/>THE<br/>CROSS.</h1>
-            <p class="text-2xl font-bold p-6 border-4 border-[var(--color-bg)] bg-[var(--color-text)] text-[var(--color-bg)] shadow-[12px_12px_0px_#D35400]">
-                $100 = 1 Dedicated Runtime Module.
-            </p>
-        </div>
-        
-        <div class="w-full lg:w-[60%] flex flex-col gap-8">
-            <div class="glassmorphism p-10 border-4 border-[var(--color-text)] shadow-[16px_16px_0px_#F39C12] transition-transform hover:-translate-y-2 hover:translate-x-2">
-                <h3 class="text-3xl font-bold mb-4">GitHub Sponsors</h3>
-                <p class="text-lg mb-6">Support our underlying hosting infrastructure and runner allocations directly on our repository layer.</p>
-                <a href="https://github.com/sponsors/hope-pragma" class="inline-block bg-[var(--color-text)] text-[var(--color-bg)] font-bold text-xl px-8 py-4 uppercase tracking-widest hover:bg-[var(--color-accent-orange)] transition-colors border-2 border-[var(--color-text)]">Sponsor the Code</a>
-            </div>
+<MainGridLayout title="Support & Docs | HelpMe">
+    <div class="py-12 max-w-3xl">
+        <h1 class="text-4xl font-extrabold text-white mb-6">Support & Documentation</h1>
+        <div class="prose prose-invert prose-lg text-gray-300">
+            <p>HelpMe operates differently from traditional platforms. Since we do not custody funds or host a centralized database, your security relies on Web3 cryptography.</p>
+            
+            <h2 class="text-2xl text-white mt-8 mb-4">How to Evaluate a Request</h2>
+            <ul class="space-y-4">
+                <li><strong>Check Cryptographic Proof:</strong> Ensure the campaign has a verifiable wallet signature.</li>
+                <li><strong>Review the Trust Matrix:</strong> Look for social proof and on-chain history (e.g., wallet age).</li>
+                <li><strong>Verify Org Endorsements:</strong> Campaigns endorsed by verified NGOs will have explicit trust badges.</li>
+            </ul>
 
-            <div class="glassmorphism p-10 border-4 border-[var(--color-text)] shadow-[16px_16px_0px_#D35400] transition-transform hover:-translate-y-2 hover:translate-x-2">
-                <h3 class="text-3xl font-bold mb-4">Decentralized Vaults</h3>
-                <p class="text-lg mb-4">Evade de-platforming. Route un-censorable payments directly into our decentralized wallets. Bypass standard protocols natively.</p>
-                <code class="block bg-[var(--color-bg)] p-4 font-mono text-sm border-2 border-[var(--color-text)] break-all shadow-[4px_4px_0px_var(--color-text)] cursor-copy hover:bg-[var(--color-accent-secondary)] transition-colors">
-                    0xHOPE_ETH_VAULT_5A2F_99B1_0000_1234
-                </code>
-            </div>
+            <h2 class="text-2xl text-white mt-12 mb-4">How to Submit Securely</h2>
+            <p>Use our <a href="/submit" class="text-indigo-400 hover:text-indigo-300">interactive wizard</a> to compile your request. You will be asked to connect your EVM-compatible wallet to sign the payload before it is dispatched to the network.</p>
         </div>
     </div>
 </MainGridLayout>

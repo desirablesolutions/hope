@@ -1,0 +1,55 @@
+name: Compile Campaign Issue to Markdown
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  create-markdown:
+    runs-on: ubuntu-latest
+    # Only run if the issue has a specific label (e.g., applied by your SolidJS form)
+    if: contains(github.event.issue.labels.*.name, 'new-campaign')
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parse Issue Body & Generate Markdown
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            // Assuming your SolidJS form formats the issue body as a JSON block or strict YAML
+            const body = context.payload.issue.body;
+            // Extract JSON payload from issue body (you'll need to define regex based on your form output)
+            const payloadMatch = body.match(/```json\n([\s\S]+?)\n```/);
+            
+            if (payloadMatch) {
+              const data = JSON.parse(payloadMatch[1]);
+              const slug = data.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+              const date = new Date().toISOString();
+              
+              const markdown = `---
+title: "${data.title}"
+author: "${data.author}"
+publishedDate: ${date}
+walletAddress: "${data.walletAddress}"
+signature: "${data.signature}"
+goalUsd: ${data.goalUsd}
+priority: "${data.priority}"
+topics: ${JSON.stringify(data.topics)}
+isPinned: false
+ledger: ${JSON.stringify(data.ledger)}
+---
+
+${data.description}
+`;
+              fs.mkdirSync('app/src/content/campaigns', { recursive: true });
+              fs.writeFileSync(`app/src/content/campaigns/${slug}.md`, markdown);
+            }
+
+      - name: Commit and Push
+        run: |
+          git config --global user.name "HelpMe Bot"
+          git config --global user.email "bot@helpme.local"
+          git add app/src/content/campaigns/*.md
+          git commit -m "feat(campaign): Add new funding request from Issue #${{ github.event.issue.number }}"
+          git push

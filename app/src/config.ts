@@ -9,9 +9,9 @@ import type {
 import { LinkPreset } from "./types/config";
 
 export const siteConfig: SiteConfig = {
-	title: "Fuwari",
-	subtitle: "Demo Site",
-	lang: "en", // 'en', 'zh_CN', 'zh_TW', 'ja', 'ko', 'es', 'th'
+	title: "HelpMe",
+	subtitle: "Zero-Server P2P Funding Protocol",
+	lang: "en", 
 	themeColor: {
 		hue: 250, // Default hue for the theme color, from 0 to 360. e.g. red: 0, teal: 200, cyan: 250, pink: 345
 		fixed: false, // Hide the theme color picker for visitors
@@ -43,17 +43,11 @@ export const siteConfig: SiteConfig = {
 export const navBarConfig: NavBarConfig = {
 	links: [
 		LinkPreset.Home,
-		{
-			name: "Live Cases",
-			url: "/live-cases/",
-			external: false,
-		},
-		{
-			name: "Support Us",
-			url: "/support/",
-			external: false,
-		},
-		LinkPreset.About,
+		{ name: "Submit a Need", url: "/submit/", external: false },
+		{ name: "Support", url: "/support/", external: false },
+		{ name: "Orgs", url: "/orgs/", external: false },
+		{ name: "Topics", url: "/topics/", external: false },
+		{ name: "Stats", url: "/stats/", external: false },
 	],
 };
 
