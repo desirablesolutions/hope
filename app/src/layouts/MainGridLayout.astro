@@ -1,4 +1,5 @@
 ---
+import { ViewTransitions } from 'astro:transitions';
 import Footer from "@components/Footer.astro";
 import Navbar from "@components/Navbar.astro";
 import BackToTop from "@components/control/BackToTop.astro";
@@ -47,7 +48,10 @@ const mainPanelTop = siteConfig.banner.enable
 <slot slot="head" name="head">
     <link rel="stylesheet" href="/src/css/hope.css" />
     <link rel="manifest" href="/manifest.json" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; connect-src 'self' api.github.com https://api.github.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com data:; img-src 'self' data: https:;">
+    <ViewTransitions />
 </slot>
+<div class="ambient-mesh-bg fixed inset-0 -z-50 pointer-events-none opacity-40 dark:opacity-20 blur-3xl transition-opacity duration-1000"></div>
 <div id="top-row" class="z-50 pointer-events-none relative transition-all duration-700 max-w-[var(--page-width)] px-0 md:px-4 mx-auto" class:list={[""]}>
     <div id="navbar-wrapper" class="pointer-events-auto sticky top-0 transition-all">
         <Navbar></Navbar>
