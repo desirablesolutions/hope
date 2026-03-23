@@ -1,7 +1,9 @@
 ---
 import type { GetStaticPaths } from "astro";
+import CoverHero from "../components/CoverHero.astro";
 import PostPage from "../components/PostPage.astro";
 import Pagination from "../components/control/Pagination.astro";
+import TagsCloud from "../components/widget/TagsCloud.astro";
 import { PAGE_SIZE } from "../constants/constants";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
 import { getSortedPosts } from "../utils/content-utils";
@@ -18,6 +20,12 @@ const len = page.data.length;
 ---
 
 <MainGridLayout>
+    <!-- HOPE Modular Architecture Components -->
+    {page.currentPage === 1 && (
+        <CoverHero />
+        <TagsCloud />
+    )}
+
     <PostPage page={page}></PostPage>
     <Pagination class="mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`}></Pagination>
 </MainGridLayout>

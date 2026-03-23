@@ -1,0 +1,9 @@
+---
+import { HOPE_DOMAINS } from '../../constants/domains';
+---
+<aside class="mb-8 cloud-wrap">
+    <h3 class="serif-warm w-full mb-2">Domains of Concern</h3>
+    {HOPE_DOMAINS.map((domain) => (
+        <span class="tag">{domain}</span>
+    ))}
+</aside>

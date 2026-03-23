@@ -1,0 +1,133 @@
+:root {
+    --primary-serif: 'Playfair Display', serif;
+    --primary-sans: 'Outfit', sans-serif;
+    
+    /* Warm Presbyterian x Futuristic Patreon Palettes */
+    --color-bg: #f8f6f3;
+    --color-text: #2c2825;
+    --color-accent-orange: #e26d5c;
+    --color-accent-purple: #6c5ce7;
+    --color-glass-bg: rgba(255, 255, 255, 0.6);
+    --color-glass-border: rgba(255, 255, 255, 0.3);
+    
+    --shadow-soft: 0 8px 32px rgba(31, 38, 135, 0.07);
+    --shadow-glow: 0 0 15px rgba(226, 109, 92, 0.4);
+}
+
+body.hope-theme {
+    font-family: var(--primary-sans);
+    background-color: var(--color-bg);
+}
+
+.serif-warm {
+    font-family: var(--primary-serif);
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+/* --- GLASSMORPHISM UTILS --- */
+.glassmorphism {
+    background: var(--color-glass-bg) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--color-glass-border) !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+/* --- ACTION BUTTONS OVERRIDES --- */
+.cover-actions .btn-solid.large { padding: 1rem 2rem; font-size: 1.1rem; }
+
+/* --- MDX HELP CARDS --- */
+.campaign-list h2 {font-size: 2rem; margin-top: 0;}
+
+.help-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+}
+
+.hover-scale { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.hover-scale:hover { transform: translateY(-5px); box-shadow: var(--shadow-glow); border-color: var(--color-accent-orange); }
+
+.help-card-content h3 { margin: 0; font-family: var(--primary-serif); font-size: 1.6rem; color: var(--color-accent-purple); }
+
+/* --- MEDIA CARD CHIPS --- */
+.media-card { margin-top: 1.5rem; }
+.media-row { display: flex; gap: 1rem; }
+.media-link-chip {
+    background: #f0edeb;
+    color: var(--color-text);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.media-link-chip:hover { background: var(--color-accent-orange); color: white; }
+
+/* --- WIDGET CARDS (Tags/Stats/Sponsor) --- */
+.widget-card {
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 2rem;
+}
+
+.widget-card.stats-goals { background: white; }
+.stat-progress { display: flex; flex-direction: column; }
+.stat-label { font-size: 0.9rem; color: #777; }
+.stat-value { font-size: 2rem; font-weight: 800; color: var(--color-accent-orange); margin: 0.5rem 0;}
+
+.progress-bar { width: 100%; background: #eee; height: 10px; border-radius: 5px; overflow: hidden; }
+.progress-fill { background: linear-gradient(90deg, var(--color-accent-purple), var(--color-accent-orange)); height: 100%; border-radius: 5px; }
+
+.sponsor-preview {
+    background: linear-gradient(135deg, var(--color-accent-purple), #8a7df0);
+    color: white;
+}
+.sponsor-preview h3 { color: white; }
+.preview-content { display: flex; align-items: center; gap: 1rem; }
+.avatar { width: 50px; height: 50px; border-radius: 50%; background: white; color: var(--color-accent-purple); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; font-family: var(--primary-serif);}
+.sponsor-details h4 { margin: 0; font-size: 1.2rem; }
+.sponsor-details p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+
+.cloud-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cloud-wrap .tag { background: white; border: 1px solid var(--color-accent-orange); color: var(--color-accent-orange); padding: 0.2rem 0.8rem; border-radius: 12px; font-size: 0.85rem; font-weight: 600;}
+
+/* Global Cover Hero Injection */
+.cover-hero {
+    height: 60vh;
+    width: 100vw;
+    background: url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1600') no-repeat center center/cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -5.5rem; /* pull under the navbar */
+    margin-bottom: 2rem;
+    z-index: 10;
+}
+.cover-overlay {
+    background: rgba(44, 40, 37, 0.4);
+    backdrop-filter: blur(3px);
+    padding: 3rem 4rem;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.cover-overlay h1 {
+    color: white;
+    font-size: 3.5rem;
+    margin: 0 0 1rem 0;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.cover-overlay p {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 2rem;
+}

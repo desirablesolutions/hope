@@ -1,0 +1,15 @@
+{
+  "name": "HOPE: Help Our People Excel",
+  "short_name": "HOPE",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f6f3",
+  "theme_color": "#e26d5c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
