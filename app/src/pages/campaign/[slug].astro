@@ -16,9 +16,17 @@ export async function getStaticPaths() {
 
 const { campaign } = Astro.props;
 const { Content } = await render(campaign);
+
+// Extract intelligent contextual sidebar data
+const sidebarData = {
+    name: "Beneficiary ID: " + campaign.id.split('-')[0].toUpperCase(),
+    address: campaign.data.walletAddress,
+    priority: campaign.data.priority, 
+    avatar: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=400&h=400&fit=crop'
+};
 ---
 
-<MainGridLayout title={`${campaign.data.title} | HelpMe`}>
+<MainGridLayout title={`${campaign.data.title} | HOPE`} sidebarType="campaign" sidebarData={sidebarData}>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 py-8">
         <!-- Main Content -->
         <div class="lg:col-span-2 space-y-8">

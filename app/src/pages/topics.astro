@@ -1,14 +1,31 @@
 ---
 import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { Icon } from "astro-icon/components";
+
+const missions = [
+    { name: 'Medical', icon: 'fa6-solid:briefcase-medical' },
+    { name: 'Shelter', icon: 'fa6-solid:tents' },
+    { name: 'Food Security', icon: 'fa6-solid:wheat-awn' },
+    { name: 'Legal', icon: 'fa6-solid:scale-balanced' },
+    { name: 'Connectivity', icon: 'fa6-solid:satellite-dish' },
+    { name: 'Disaster Relief', icon: 'fa6-solid:truck-medical' },
+    { name: 'Education', icon: 'fa6-solid:book-open' },
+    { name: 'Evacuation', icon: 'fa6-solid:helicopter' },
+    { name: 'Water Security', icon: 'fa6-solid:droplet' },
+    { name: 'Logistics', icon: 'fa6-solid:truck-fast' },
+    { name: 'Infrastructure', icon: 'fa6-solid:bridge' },
+    { name: 'Wildlife Rescue', icon: 'fa6-solid:paw' },
+];
 ---
 
-<MainGridLayout title="Missions | HelpMe">
+<MainGridLayout title="Missions | HOPE">
     <div class="py-12 glassmorphism mt-8 p-8 max-w-5xl mx-auto shadow-2xl relative overflow-hidden">
         <h1 class="text-4xl font-extrabold text-white mb-8">Browse Active Missions</h1>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {['Medical', 'Shelter', 'Food Security', 'Legal', 'Tech & Connectivity', 'Disaster Relief', 'Education', 'Evacuation'].map(topic => (
-                <a href="#" class="glassmorphism hover:border-orange-500/50 hover:bg-black/60 p-6 text-center transition-all group">
-                    <h3 class="text-lg font-bold text-gray-300 group-hover:text-orange-400">{topic}</h3>
+            {missions.map(topic => (
+                <a href="#" class="glassmorphism hover:border-orange-500/50 hover:bg-black/60 p-6 flex flex-col items-center justify-center gap-4 text-center transition-all group">
+                    <Icon name={topic.icon} class="text-4xl text-gray-500 group-hover:text-orange-400 group-hover:scale-110 shadow-black drop-shadow-lg transition-all" />
+                    <h3 class="text-lg font-bold text-gray-300 group-hover:text-orange-400">{topic.name}</h3>
                 </a>
             ))}
         </div>

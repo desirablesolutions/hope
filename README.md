@@ -89,10 +89,12 @@ graph TD
 ---
 
 ## 🚀 Features
-- **Serverless JAMstack**: Built with Astro and SolidJS.
-- **Web3 Verification**: Cryptographic trust signatures via Viem and wallet integrations.
-- **Walker Texas Ranger Aesthetic**: Rugged, reliable, glassmorphic UI elements built on TailwindCSS.
+- **Serverless JAMstack**: Built with Astro and SolidJS. Evaluates entirely offline.
+- **Contextual Sidebars**: Employs layout intelligent rendering—morphing from global protocol stats (Home) to deep contextual intelligence (Recipient Profile, Edge Signatures) on Mission pages.
+- **Web3 Verification**: Cryptographic trust signatures via Viem and EVM-wallet integrations to stop Sybil attacks.
+- **Walker Texas Ranger Aesthetic**: Rugged, reliable, heavy glassmorphic UI elements built on TailwindCSS (Inter + Libre Baskerville).
 - **Git-Powered Data**: Funding requests act as GitHub Issues managed via custom GitHub Actions.
+- **Zero-Fee Logistics**: Decentralized to ensure 100% of capital connects to the verifiable beneficiary via the peer-to-peer web.
 
 ## 🛠️ Stack
 - Astro (SSG)
