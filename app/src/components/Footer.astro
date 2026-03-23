@@ -9,10 +9,11 @@ const currentYear = new Date().getFullYear();
 <div class="transition border-t border-black/10 dark:border-white/15 my-10 border-dashed mx-32"></div>
 <!--<div class="transition bg-[oklch(92%_0.01_var(&#45;&#45;hue))] dark:bg-black rounded-2xl py-8 mt-4 mb-8 flex flex-col items-center justify-center px-6">-->
 <div class="transition border-dashed border-[oklch(85%_0.01_var(--hue))] dark:border-white/15 rounded-2xl mb-12 flex flex-col items-center justify-center px-6">
-    <div class="transition text-50 text-sm text-center">
-        &copy; <span id="copyright-year">{currentYear}</span> HOPE Project. All Rights Reserved. /
-        <a class="transition link text-[var(--primary)] font-medium" target="_blank" href={url('rss.xml')}>RSS</a> /
-        <a class="transition link text-[var(--primary)] font-medium" target="_blank" href={url('sitemap-index.xml')}>Sitemap</a><br>
-        Made with &lt;3 using LOVE-LANG on C402
+    <div class="transition text-center border-t border-white/5 pt-8 w-full max-w-2xl overflow-hidden">
+        <p class="text-[9px] font-mono text-gray-600 uppercase tracking-[0.3em] font-bold mb-3">Protocol v1.1 - "Spinor"</p>
+        <div class="text-[11px] text-gray-500 space-y-1">
+            <p>&copy; {currentYear} HOPE Project. All rights reserved via MIT-Functional License.</p>
+            <p>Made with &lt;3 Using <a class="transition link text-orange-500" target="_blank" href="https://love-lang.org">LOVE-LANG</a> on C402 / <a class="transition link text-stone-500" target="_blank" href={url('sitemap-index.xml')}>Sitemap</a></p>
+        </div>
     </div>
 </div>
