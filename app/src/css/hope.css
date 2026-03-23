@@ -2,16 +2,16 @@
     --primary-serif: 'Playfair Display', serif;
     --primary-sans: 'Outfit', sans-serif;
     
-    /* Warm Presbyterian x Futuristic Patreon Palettes */
-    --color-bg: #f8f6f3;
-    --color-text: #2c2825;
-    --color-accent-orange: #e26d5c;
-    --color-accent-purple: #6c5ce7;
-    --color-glass-bg: rgba(255, 255, 255, 0.6);
-    --color-glass-border: rgba(255, 255, 255, 0.3);
+    /* Warm Heart-Warming (Maestro) Palettes */
+    --color-bg: #FAF6F0; /* Deep Warm Off-White */
+    --color-text: #1A1514; /* Intense Warm Black */
+    --color-accent-orange: #D35400; /* Deep Terracotta */
+    --color-accent-secondary: #F39C12; /* Golden Ochre */
+    --color-glass-bg: rgba(250, 246, 240, 0.75);
+    --color-glass-border: rgba(211, 84, 0, 0.4);
     
-    --shadow-soft: 0 8px 32px rgba(31, 38, 135, 0.07);
-    --shadow-glow: 0 0 15px rgba(226, 109, 92, 0.4);
+    --shadow-soft: 0 12px 40px rgba(211, 84, 0, 0.08); /* Terracotta shadow */
+    --shadow-glow: 0 0 20px rgba(211, 84, 0, 0.3);
 }
 
 body.hope-theme {
@@ -28,13 +28,20 @@ body.hope-theme {
 
 /* --- GLASSMORPHISM UTILS --- */
 .glassmorphism {
-    background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,255,255,0.4)) !important;
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.5) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.2) !important;
-    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+    background: var(--color-glass-bg) !important;
+    backdrop-filter: blur(8px) saturate(140%);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    border: 2px solid var(--color-glass-border) !important; /* Raw solid border */
+    border-bottom: 2px solid var(--color-accent-orange) !important; /* Layered depth */
+    box-shadow: var(--shadow-soft) !important;
+}
+
+/* --- PREMIUM TYPOGRAPHY --- */
+.premium-text-gradient {
+    background: linear-gradient(135deg, var(--color-accent-orange), var(--color-accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 /* --- ACTION BUTTONS OVERRIDES --- */
@@ -56,7 +63,7 @@ body.hope-theme {
 .hover-scale { transition: transform 0.3s ease, box-shadow 0.3s ease; }
 .hover-scale:hover { transform: translateY(-5px); box-shadow: var(--shadow-glow); border-color: var(--color-accent-orange); }
 
-.help-card-content h3 { margin: 0; font-family: var(--primary-serif); font-size: 1.6rem; color: var(--color-accent-purple); }
+.help-card-content h3 { margin: 0; font-family: var(--primary-serif); font-size: 1.6rem; color: var(--color-accent-orange); }
 
 /* --- MEDIA CARD CHIPS --- */
 .media-card { margin-top: 1.5rem; }
@@ -85,16 +92,17 @@ body.hope-theme {
 .stat-label { font-size: 0.9rem; color: #777; }
 .stat-value { font-size: 2rem; font-weight: 800; color: var(--color-accent-orange); margin: 0.5rem 0;}
 
-.progress-bar { width: 100%; background: #eee; height: 10px; border-radius: 5px; overflow: hidden; }
-.progress-fill { background: linear-gradient(90deg, var(--color-accent-purple), var(--color-accent-orange)); height: 100%; border-radius: 5px; }
+.progress-bar { width: 100%; background: #eee; height: 12px; border-radius: 6px; overflow: hidden; border: 1px solid var(--color-text); }
+.progress-fill { background: linear-gradient(90deg, var(--color-accent-secondary), var(--color-accent-orange)); height: 100%; border-radius: 5px; }
 
 .sponsor-preview {
-    background: linear-gradient(135deg, var(--color-accent-purple), #8a7df0);
+    background: linear-gradient(135deg, var(--color-accent-orange), var(--color-accent-secondary));
     color: white;
+    border-radius: 16px;
 }
 .sponsor-preview h3 { color: white; }
 .preview-content { display: flex; align-items: center; gap: 1rem; }
-.avatar { width: 50px; height: 50px; border-radius: 50%; background: white; color: var(--color-accent-purple); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; font-family: var(--primary-serif);}
+.avatar { width: 50px; height: 50px; border-radius: 50%; background: white; color: var(--color-accent-orange); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; font-family: var(--primary-serif); border: 2px solid var(--color-text); }
 .sponsor-details h4 { margin: 0; font-size: 1.2rem; }
 .sponsor-details p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
 
@@ -137,11 +145,21 @@ body.hope-theme {
 
 /* --- AMBIENT MESH BACKGROUND --- */
 .ambient-mesh-bg {
-    background: radial-gradient(circle at 15% 50%, rgba(226, 109, 92, 0.25), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(108, 92, 231, 0.25), transparent 25%);
+    background: radial-gradient(circle at 15% 50%, rgba(211, 84, 0, 0.15), transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(243, 156, 18, 0.15), transparent 45%);
     animation: ambientShift 20s ease-in-out infinite alternate;
 }
 @keyframes ambientShift {
     0% { transform: scale(1) translate(0px, 0px); }
     100% { transform: scale(1.1) translate(20px, 15px); }
+}
+
+/* --- SITEWIDE GLOBAL BACKGROUND --- */
+.global-bg-image {
+    position: fixed;
+    inset: 0;
+    z-index: -60;
+    background: url('https://images.unsplash.com/photo-1557053964-93672dcd99f1?q=80&w=2000&auto=format&fit=crop') no-repeat center center/cover;
+    opacity: 0.15;
+    mix-blend-mode: multiply;
 }

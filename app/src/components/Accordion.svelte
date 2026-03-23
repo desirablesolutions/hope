@@ -60,30 +60,30 @@
     }
 </script>
 
-<div class="accordion-posts glassmorphism rounded-xl">
+<div class="accordion-posts glassmorphism !rounded-none border-4 border-[var(--color-text)] shadow-[12px_12px_0px_#D35400]">
     {#if isLoading}
-        <div class="animate-pulse flex flex-col space-y-4 p-6">
+        <div class="animate-pulse flex flex-col space-y-6 p-8">
             <div class="h-6 bg-black/10 dark:bg-white/10 rounded w-3/4"></div>
             <div class="h-6 bg-black/10 dark:bg-white/10 rounded w-1/2"></div>
             <div class="h-6 bg-black/10 dark:bg-white/10 rounded w-5/6"></div>
         </div>
     {:else}
         {#each domains as domain, index}
-        <div class="accordion-item border-b border-black/10 dark:border-white/10 last:border-0 hover:-translate-y-[2px] transition-transform duration-300">
+        <div class="accordion-item border-b-4 border-[var(--color-text)] last:border-0 hover:-translate-y-1 hover:translate-x-1 transition-transform duration-300">
             <button 
                 type="button" 
-                class="accordion-header w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none"
+                class="accordion-header w-full text-left px-8 py-6 flex justify-between items-center focus:outline-none"
                 on:click={() => toggle(index)}
             >
-                <span class="font-serif italic text-[var(--color-accent-purple)] text-[clamp(1.1rem,2vw,1.3rem)] {cachedFunds[domain] ? 'opacity-50 line-through' : ''}">{domain}</span>
+                <span class="font-serif italic premium-text-gradient text-[clamp(1.4rem,3vw,1.8rem)] {cachedFunds[domain] ? 'opacity-30 line-through' : ''}">{domain}</span>
                 <span class="transform transition-transform duration-300 {activeIndex === index ? 'rotate-180' : ''}">▼</span>
             </button>
             {#if activeIndex === index}
-                <div class="accordion-content px-6 py-4 text-sm bg-white/50 dark:bg-black/20">
-                    <p class="mb-3">There are currently <strong>{liveCases[domain] || 0} active cases</strong> in need of support within the {domain} domain.</p>
-                    <div class="flex items-center justify-between mt-4">
+                <div class="accordion-content px-8 py-6 text-sm bg-[var(--color-bg)]">
+                    <p class="mb-5 text-lg">There are currently <strong class="text-[var(--color-accent-orange)]">{liveCases[domain] || 0} active cases</strong> requiring routing in {domain}.</p>
+                    <div class="flex items-center justify-between mt-6">
                         <div class="media-row">
-                            <a href="#" class="btn-interactive media-link-chip text-xs px-3 py-1 bg-black/5 dark:bg-white/5 rounded-full inline-block transition-all hover:bg-black/10 dark:hover:bg-white/10">View Cases</a>
+                            <a href="#cases" class="btn-interactive media-link-chip text-xs px-3 py-1 bg-black/5 dark:bg-white/5 rounded-full inline-block transition-all hover:bg-black/10 dark:hover:bg-white/10">View Cases</a>
                         </div>
                         
                         <button 

@@ -1,27 +1,18 @@
 ---
-
-import MainGridLayout from "../layouts/MainGridLayout.astro";
-
-import { getEntry } from "astro:content";
-import { render } from "astro:content";
-import Markdown from "@components/misc/Markdown.astro";
-import I18nKey from "../i18n/i18nKey";
-import { i18n } from "../i18n/translation";
-
-const aboutPost = await getEntry("spec", "about");
-
-if (!aboutPost) {
-	throw new Error("About page content not found");
-}
-
-const { Content } = await render(aboutPost);
+import MainGridLayout from '../layouts/MainGridLayout.astro';
 ---
-<MainGridLayout title={i18n(I18nKey.about)} description={i18n(I18nKey.about)}>
-    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
-        <div class="card-base z-10 px-9 py-6 relative w-full ">
-            <Markdown class="mt-2">
-                <Content />
-            </Markdown>
+
+<MainGridLayout title="About HOPE">
+    <div class="glassmorphism p-12 md:p-24 border-4 border-[var(--color-text)] shadow-[20px_20px_0px_#D35400] relative overflow-hidden flex flex-col items-start justify-center min-h-[70vh]">
+        <h1 class="text-[clamp(6rem,15vw,15rem)] font-serif italic premium-text-gradient leading-none tracking-tighter -ml-4 md:-ml-12 opacity-90 z-10 relative">HOPE.</h1>
+        <div class="mt-8 z-20 max-w-2xl bg-[var(--color-bg)] p-8 border-4 border-[var(--color-text)] shadow-[12px_12px_0px_var(--color-text)]">
+            <h2 class="text-3xl font-bold mb-4">Empowering Marginalized Communities naturally.</h2>
+            <p class="text-xl leading-relaxed">
+                The Gay Cross acts as a beacon of resilient infrastructure. We operate entirely outside the centralized constraints of standard fundraising platforms, integrating Web3, C402 HTTP protocols, and P2P validation to secure our operators.
+            </p>
+            <p class="text-xl leading-relaxed mt-4 text-[var(--color-accent-orange)] font-bold">
+                This is a system designed not just to function, but to be unforgettable.
+            </p>
         </div>
     </div>
 </MainGridLayout>

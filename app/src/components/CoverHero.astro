@@ -1,11 +1,38 @@
 ---
+import { url } from "../utils/url-utils";
 ---
-<header class="cover-hero mb-8">
-    <div class="cover-overlay">
-        <h1 class="serif-warm">Support Where It Matters Most.</h1>
-        <p>Empowering marginalized voices with dignity and speed.</p>
-        <div class="cover-actions">
-            <button class="btn btn-solid large">Become a Sponsor</button>
+
+<header class="w-full min-h-[85vh] flex flex-col justify-center items-start relative overflow-hidden mt-8 mb-24 pointer-events-auto">
+    
+    <div class="z-10 w-full flex flex-col md:flex-row gap-8 lg:gap-16 items-start md:items-center">
+        <!-- Asymmetrical Left Block constraints -->
+        <div class="w-full md:w-[60%] flex flex-col gap-8">
+            <h1 class="text-[clamp(4rem,10vw,12rem)] leading-[0.85] font-serif italic tracking-tighter premium-text-gradient">
+                THE<br/>GAY<br/>CROSS.
+            </h1>
+            
+            <p class="text-2xl lg:text-3xl font-bold max-w-2xl bg-[var(--color-bg)] p-6 border-4 border-[var(--color-text)] shadow-[12px_12px_0px_#D35400] text-[var(--color-text)] relative z-20">
+                Resilient infrastructure for marginalized verification protocols. Natively decentralized.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 mt-4 relative z-20">
+                <a href={url('/live-cases/')} class="inline-block bg-[var(--color-text)] text-[var(--color-bg)] font-bold text-2xl lg:text-3xl px-12 py-6 uppercase tracking-widest hover:bg-[var(--color-accent-orange)] transition-colors border-4 border-[var(--color-text)] shadow-[8px_8px_0px_var(--color-accent-secondary)] hover:shadow-none hover:translate-x-2 hover:translate-y-2">
+                    Open Cases
+                </a>
+                <a href={url('/about/')} class="inline-block bg-transparent text-[var(--color-text)] font-bold text-2xl lg:text-3xl px-12 py-6 uppercase tracking-widest hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] transition-colors border-4 border-[var(--color-text)] shadow-[8px_8px_0px_var(--color-text)] hover:shadow-none hover:translate-x-2 hover:translate-y-2">
+                    The Mission
+                </a>
+            </div>
+        </div>
+
+        <!-- 90/10 brutalist tension graphic -->
+        <div class="hidden md:flex w-full md:w-[40%] h-full justify-end items-center relative">
+            <div class="text-[clamp(10rem,25vw,30rem)] font-serif italic text-[var(--color-accent-secondary)] leading-none opacity-40 select-none">
+                ╬
+            </div>
         </div>
     </div>
+    
+    <!-- Extreme Geometry Border rules -->
+    <div class="absolute bottom-0 left-0 w-full h-4 bg-[var(--color-text)] opacity-10"></div>
 </header>
