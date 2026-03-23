@@ -2,16 +2,16 @@
     --primary-serif: 'Playfair Display', serif;
     --primary-sans: 'Outfit', sans-serif;
     
-    /* Warm Heart-Warming (Maestro) Palettes */
-    --color-bg: #FAF6F0; /* Deep Warm Off-White */
-    --color-text: #1A1514; /* Intense Warm Black */
-    --color-accent-orange: #D35400; /* Deep Terracotta */
-    --color-accent-secondary: #F39C12; /* Golden Ochre */
-    --color-glass-bg: rgba(250, 246, 240, 0.75);
-    --color-glass-border: rgba(211, 84, 0, 0.4);
+    /* Walker Texas Ranger (Rugged/Western) Palettes */
+    --color-bg: #1B1E1C; /* Deep brownish black / Forest shadow */
+    --color-text: #E8E4D9; /* Dusty silver/parchment */
+    --color-accent-orange: #8C3F23; /* Rusty Texas red/brown */
+    --color-accent-secondary: #2E4032; /* Forest Ranger Green */
+    --color-glass-bg: rgba(20, 24, 21, 0.65);
+    --color-glass-border: rgba(232, 228, 217, 0.15);
     
-    --shadow-soft: 0 12px 40px rgba(211, 84, 0, 0.08); /* Terracotta shadow */
-    --shadow-glow: 0 0 20px rgba(211, 84, 0, 0.3);
+    --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 20px rgba(140, 63, 35, 0.4);
 }
 
 body.hope-theme {
@@ -27,13 +27,13 @@ body.hope-theme {
 }
 
 /* --- GLASSMORPHISM UTILS --- */
-.glassmorphism {
+.glassmorphism, .card-base {
     background: var(--color-glass-bg) !important;
-    backdrop-filter: blur(8px) saturate(140%);
-    -webkit-backdrop-filter: blur(8px) saturate(140%);
-    border: 2px solid var(--color-glass-border) !important; /* Raw solid border */
-    border-bottom: 2px solid var(--color-accent-orange) !important; /* Layered depth */
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--color-glass-border) !important;
     box-shadow: var(--shadow-soft) !important;
+    border-radius: 16px;
 }
 
 /* --- PREMIUM TYPOGRAPHY --- */
@@ -159,7 +159,7 @@ body.hope-theme {
     position: fixed;
     inset: 0;
     z-index: -60;
-    background: url('https://images.unsplash.com/photo-1557053964-93672dcd99f1?q=80&w=2000&auto=format&fit=crop') no-repeat center center/cover;
-    opacity: 0.15;
-    mix-blend-mode: multiply;
+    /* Rugged Texas Nature Background */
+    background: url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?q=80&w=2000&auto=format&fit=crop') no-repeat center center/cover;
+    opacity: 0.35;
 }

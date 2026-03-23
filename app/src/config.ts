@@ -31,23 +31,20 @@ export const siteConfig: SiteConfig = {
 		depth: 2, // Maximum heading depth to show in the table, from 1 to 3
 	},
 	favicon: [
-		// Leave this array empty to use the default favicon
-		// {
-		//   src: '/favicon/icon.png',    // Path of the favicon, relative to the /public directory
-		//   theme: 'light',              // (Optional) Either 'light' or 'dark', set only if you have different favicons for light and dark mode
-		//   sizes: '32x32',              // (Optional) Size of the favicon, set only if you have favicons of different sizes
-		// }
+		{
+		  src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">✠</text></svg>',
+		}
 	],
 };
 
 export const navBarConfig: NavBarConfig = {
 	links: [
 		LinkPreset.Home,
-		{ name: "Submit a Need", url: "/submit/", external: false },
-		{ name: "Support", url: "/support/", external: false },
-		{ name: "Orgs", url: "/orgs/", external: false },
-		{ name: "Topics", url: "/topics/", external: false },
-		{ name: "Stats", url: "/stats/", external: false },
+		{ name: "Call a Ranger", url: "/submit/", external: false },
+		{ name: "Outpost", url: "/support/", external: false },
+		{ name: "Ranger Stations", url: "/orgs/", external: false },
+		{ name: "Missions", url: "/topics/", external: false },
+		{ name: "Bounties", url: "/stats/", external: false },
 	],
 };
 

@@ -143,6 +143,11 @@ export default defineConfig({
 		],
 	},
 	vite: {
+		resolve: {
+			alias: {
+				'@': '/src',
+			},
+		},
 		build: {
 			rollupOptions: {
 				onwarn(warning, warn) {
