@@ -37,26 +37,26 @@ graph TD
     classDef data fill:#1B1E1C,stroke:#F39C12,stroke-width:2px,color:#fff,stroke-dasharray: 5 5;
 
     %% Data Layer
-    Data[(GitHub Repo<br>Markdown + Zod)]:::data
-    Actions[GitHub Actions<br>Issue-to-MD Compiler]:::data
+    Data["GitHub Repo (Markdown + Zod)"]:::data
+    Actions["GitHub Actions Compiler"]:::data
 
     %% Routes
-    Home([ / Home ]):::route
-    Submit([ /submit (Call a Ranger) ]):::route
-    Campaign([ /campaign/:slug ]):::route
-    Support([ /support (Outpost) ]):::route
-    Orgs([ /orgs (Ranger Stations) ]):::route
-    Stats([ /stats (Bounties) ]):::route
+    Home(["/ Home"]):::route
+    Submit(["/submit (Call a Ranger)"]):::route
+    Campaign(["/campaign/:slug"]):::route
+    Support(["/support (Outpost)"]):::route
+    Orgs(["/orgs (Ranger Stations)"]):::route
+    Stats(["/stats (Bounties)"]):::route
 
     %% Components
-    Nav[Navbar + WalletDirector]:::component
-    Feed[GlobalActivityFeed]:::component
-    Globe[ShareGlobe]:::component
-    Form[MarkdownCompilerForm]:::component
-    Ledger[FundingLedger]:::component
-    Trust[TrustMatrix]:::component
-    Heatmap[InteractiveHeatmap]:::component
-    Signer[Web3Signer]:::component
+    Nav["Navbar + WalletDirector"]:::component
+    Feed["GlobalActivityFeed"]:::component
+    Globe["ShareGlobe"]:::component
+    Form["MarkdownCompilerForm"]:::component
+    Ledger["LedgerAccordion"]:::component
+    Trust["TrustMatrix"]:::component
+    Heatmap["InteractiveHeatmap"]:::component
+    Signer["Web3Signer"]:::component
 
     %% Relationships
     Data -.-> Home
