@@ -52,9 +52,30 @@ const mainPanelTop = siteConfig.banner.enable
 <slot slot="head" name="head">
     <link rel="stylesheet" href="/src/css/hope.css" />
     <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#8C3F23" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    
+    <!-- POLISH 6: SEO & OpenGraph -->
+    <meta property="og:title" content={title || "HOPE App: P2P Funding"} />
+    <meta property="og:description" content={description || "The Serverless P2P Funding Protocol. Rugged. Reliable. Decentralized."} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@HOPE_Protocol" />
+
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; connect-src 'self' api.github.com https://api.github.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com data:; img-src 'self' data: https:;">
     <ViewTransitions />
 </slot>
+
+<!-- POLISH 7: Scroll Progress -->
+<div id="scroll-progress"></div>
+<script is:inline>
+    window.addEventListener('scroll', () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById("scroll-progress").style.width = scrolled + "%";
+    });
+</script>
 <div class="global-bg-image pointer-events-none"></div>
 <div class="ambient-mesh-bg fixed inset-0 -z-50 pointer-events-none opacity-40 dark:opacity-20 blur-3xl transition-opacity duration-1000"></div>
 <div id="top-row" class="z-50 pointer-events-none relative transition-all duration-700 max-w-[var(--page-width)] px-0 md:px-4 mx-auto" class:list={[""]}>

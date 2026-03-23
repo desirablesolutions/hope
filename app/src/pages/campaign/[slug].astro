@@ -1,6 +1,6 @@
 ---
 import MainGridLayout from "../../layouts/MainGridLayout.astro";
-import FundingLedger from "../../components/solid/FundingLedger";
+import LedgerAccordion from "../../components/solid/LedgerAccordion";
 import TrustMatrix from "../../components/solid/TrustMatrix";
 import Web3Signer from "../../components/solid/Web3Signer";
 import InteractiveHeatmap from "../../components/solid/InteractiveHeatmap";
@@ -50,7 +50,7 @@ const sidebarData = {
                 </div>
             </div>
 
-            <FundingLedger client:load items={campaign.data.ledger} />
+            <LedgerAccordion client:load items={campaign.data.ledger} />
         </div>
 
         <!-- Sidebar / Action Panel -->
