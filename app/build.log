@@ -1,0 +1,61 @@
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+17:04:12 [content] Syncing content
+17:04:12 [content] Synced content
+17:04:12 [types] Generated 428ms
+17:04:12 [build] output: "static"
+17:04:12 [build] mode: "static"
+17:04:12 [build] directory: /home/arepo/LOGOS/PRAGMA/CODE/hope/app/dist/
+17:04:12 [build] Collecting build info...
+17:04:12 [build] ✓ Completed in 590ms.
+17:04:12 [build] Building static entrypoints...
+17:04:16 [WARN] [vite] "onCleanup" is imported from external module "solid-js" but never used in "src/components/solid/WalletDirector.tsx".
+17:04:17 [vite] ✓ built in 5.37s
+17:04:17 [build] ✓ Completed in 5.43s.
+
+ building client (vite) 
+17:04:17 [vite] transforming...
+17:04:19 [vite] ✓ 57 modules transformed.
+17:04:19 [vite] rendering chunks...
+17:04:19 [vite] computing gzip size...
+17:04:19 [vite] dist/_astro/ec.g1fg5.js                                                      0.94 kB
+17:04:19 [vite] dist/_astro/Layout.DSulWsr7.css                                              4.42 kB │ gzip:   1.43 kB
+17:04:19 [vite] dist/_astro/ec.d1dr8.css                                                    19.55 kB │ gzip:   4.37 kB
+17:04:19 [vite] dist/_astro/page.VIllvXJD.js                                                 0.04 kB │ gzip:   0.06 kB
+17:04:19 [vite] dist/_astro/TrustMatrix.DBCOww_D.js                                          0.98 kB │ gzip:   0.54 kB
+17:04:19 [vite] dist/_astro/InteractiveHeatmap.B9ks39GG.js                                   1.41 kB │ gzip:   0.79 kB
+17:04:19 [vite] dist/_astro/Web3Signer.Bopyk_-L.js                                           1.53 kB │ gzip:   0.87 kB
+17:04:19 [vite] dist/_astro/GlobalActivityFeed.B06J-GI7.js                                   1.69 kB │ gzip:   0.95 kB
+17:04:19 [vite] dist/_astro/index.Bxr0XgtK.js                                                2.22 kB │ gzip:   1.00 kB
+17:04:19 [vite] dist/_astro/FundingLedger.B8XKez8_.js                                        2.44 kB │ gzip:   1.16 kB
+17:04:19 [vite] dist/_astro/MarkdownCompilerForm.BYeYqCKC.js                                 3.15 kB │ gzip:   1.42 kB
+17:04:19 [vite] dist/_astro/Layout.astro_astro_type_script_index_1_lang.DhjHcoXN.js          5.57 kB │ gzip:   1.34 kB
+17:04:19 [vite] dist/_astro/client.BBypU-2L.js                                               5.61 kB │ gzip:   2.43 kB
+17:04:19 [vite] dist/_astro/ClientRouter.astro_astro_type_script_index_0_lang.DQtw6HHu.js   12.60 kB │ gzip:   4.35 kB
+17:04:19 [vite] dist/_astro/web.CzLBuB8C.js                                                 13.69 kB │ gzip:   5.56 kB
+17:04:19 [vite] dist/_astro/Layout.astro_astro_type_script_index_0_lang.DDuin8Zj.js         17.62 kB │ gzip:   5.82 kB
+17:04:19 [vite] dist/_astro/photoswipe.esm.CKV1Bsxh.js                                      60.41 kB │ gzip:  17.48 kB
+17:04:19 [vite] dist/_astro/ShareGlobe.BpX3Xf3P.js                                         488.44 kB │ gzip: 124.01 kB
+17:04:19 [vite] ✓ built in 1.97s
+
+ generating static routes 
+17:04:19 ▶ src/pages/404.astro
+17:04:19   └─ /404.htmlThe collection "posts" does not exist or is empty. Please check your content config file for errors.
+The collection "posts" does not exist or is empty. Please check your content config file for errors.
+ (+47ms) 
+17:04:19 ▶ src/pages/about.astro
+17:04:19   └─ /about/index.htmlThe collection "posts" does not exist or is empty. Please check your content config file for errors.
+The collection "posts" does not exist or is empty. Please check your content config file for errors.
+ (+11ms) 
+17:04:19 ▶ src/pages/campaign/[slug].astro
+17:04:19   └─ /campaign/demo/index.htmlcampaign.render is not a function
+  Stack trace:
+    at file:///home/arepo/LOGOS/PRAGMA/CODE/hope/app/dist/chunks/_slug__DKW0TAbp.mjs:22:38
+    at callComponentAsTemplateResultOrResponse (file:///home/arepo/LOGOS/PRAGMA/CODE/hope/app/node_modules/.pnpm/astro@5.9.2_@types+node@25.5.0_jiti@1.21.7_rollup@4.59.0_stylus@0.64.0_terser@5.46.1_typescript@5.9.3_yaml@2.8.2/node_modules/astro/dist/runtime/server/render/astro/render.js:91:31)
+    at renderPage (file:///home/arepo/LOGOS/PRAGMA/CODE/hope/app/node_modules/.pnpm/astro@5.9.2_@types+node@25.5.0_jiti@1.21.7_rollup@4.59.0_stylus@0.64.0_terser@5.46.1_typescript@5.9.3_yaml@2.8.2/node_modules/astro/dist/runtime/server/render/page.js:44:18)
+    at async NOOP_MIDDLEWARE_FN (file:///home/arepo/LOGOS/PRAGMA/CODE/hope/app/node_modules/.pnpm/astro@5.9.2_@types+node@25.5.0_jiti@1.21.7_rollup@4.59.0_stylus@0.64.0_terser@5.46.1_typescript@5.9.3_yaml@2.8.2/node_modules/astro/dist/core/middleware/noop-middleware.js:3:20)
+    at async RenderContext.render (file:///home/arepo/LOGOS/PRAGMA/CODE/hope/app/node_modules/.pnpm/astro@5.9.2_@types+node@25.5.0_jiti@1.21.7_rollup@4.59.0_stylus@0.64.0_terser@5.46.1_typescript@5.9.3_yaml@2.8.2/node_modules/astro/dist/core/render-context.js:221:22)
+    at async generatePathWithLogs (file:///home/arepo/LOGOS/PRAGMA/CODE/hope/app/node_modules/.pnpm/astro@5.9.2_@types+node@25.5.0_jiti@1.21.7_rollup@4.59.0_stylus@0.64.0_terser@5.46.1_typescript@5.9.3_yaml@2.8.2/node_modules/astro/dist/core/build/generate.js:153:21)
+    at async generatePages (file:///home/arepo/LOGOS/PRAGMA/CODE/hope/app/node_modules/.pnpm/astro@5.9.2_@types+node@25.5.0_jiti@1.21.7_rollup@4.59.0_stylus@0.64.0_terser@5.46.1_typescript@5.9.3_yaml@2.8.2/node_modules/astro/dist/core/build/generate.js:97:7)
+    at async AstroBuilder.build (file:///home/arepo/LOGOS/PRAGMA/CODE/hope/app/node_modules/.pnpm/astro@5.9.2_@types+node@25.5.0_jiti@1.21.7_rollup@4.59.0_stylus@0.64.0_terser@5.46.1_typescript@5.9.3_yaml@2.8.2/node_modules/astro/dist/core/build/index.js:155:5)
+    at async build (file:///home/arepo/LOGOS/PRAGMA/CODE/hope/app/node_modules/.pnpm/astro@5.9.2_@types+node@25.5.0_jiti@1.21.7_rollup@4.59.0_stylus@0.64.0_terser@5.46.1_typescript@5.9.3_yaml@2.8.2/node_modules/astro/dist/core/build/index.js:45:3)
+    at async runCommand (file:///home/arepo/LOGOS/PRAGMA/CODE/hope/app/node_modules/.pnpm/astro@5.9.2_@types+node@25.5.0_jiti@1.21.7_rollup@4.59.0_stylus@0.64.0_terser@5.46.1_typescript@5.9.3_yaml@2.8.2/node_modules/astro/dist/cli/index.js:147:7)

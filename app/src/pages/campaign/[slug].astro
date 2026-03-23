@@ -4,7 +4,7 @@ import FundingLedger from "../../components/solid/FundingLedger";
 import TrustMatrix from "../../components/solid/TrustMatrix";
 import Web3Signer from "../../components/solid/Web3Signer";
 import InteractiveHeatmap from "../../components/solid/InteractiveHeatmap";
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
   const campaigns = await getCollection('campaigns');
@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 }
 
 const { campaign } = Astro.props;
-const { Content } = await campaign.render();
+const { Content } = await render(campaign);
 ---
 
 <MainGridLayout title={`${campaign.data.title} | HelpMe`}>
