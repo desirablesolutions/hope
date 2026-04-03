@@ -43,7 +43,7 @@ export const navBarConfig: NavBarConfig = {
 		{ name: "Get Help",       url: "/help/",          external: false },
 		{ name: "Categories",    url: "/categories/",    external: false },
 		{ name: "Resources",     url: "/resources/",     external: false },
-		{ name: "Organizations", url: "/organizations/", external: false },
+		{ name: "Organizations", url: "/orgs/", external: false },
 		{ name: "About",         url: "/about/",         external: false },
 		{ name: "Tags",          url: "/tags/",          external: false },
 		{ name: "Requests",      url: "/requests/",      external: false },

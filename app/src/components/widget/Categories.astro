@@ -24,7 +24,7 @@ const style = Astro.props.style;
         {siteCategories.map((cat) => {
             const matchingContent = contentCategories.find(c => c.name.trim().toLowerCase() === cat.name.toLowerCase());
             return (
-                <a href={matchingContent?.url || '#'} 
+                <a href={url(`/category/${cat.name.toLowerCase().replace(/\\s+/g, '-')}/`)} 
                    class="skeuo-tag group"
                    style={`--tag-color: ${cat.color}`}>
                     <Icon name={cat.icon} class="text-xs" style={`color: ${cat.color}`} />
