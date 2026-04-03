@@ -39,7 +39,7 @@ const { id, title, subtitle, emoji = '🤲' } = Astro.props;
     .hope-modal-overlay {
         position: fixed;
         inset: 0;
-        z-index: 300;
+        z-index: 9999;
         display: none;
         align-items: center;
         justify-content: center;
@@ -97,7 +97,12 @@ function initModals() {
         btn.addEventListener('click', () => {
             const id = btn.getAttribute('data-modal-open');
             const modal = document.querySelector<HTMLElement>(`[data-modal-id="${id}"]`);
-            if (modal) { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+            if (modal) { 
+                modal.classList.add('open'); 
+                document.body.style.overflow = 'hidden'; 
+                document.documentElement.style.overflow = 'hidden';
+                document.documentElement.style.touchAction = 'none';
+            }
         });
     });
 
@@ -132,6 +137,8 @@ function closeModal(id: string | null) {
     if (modal) {
         modal.classList.remove('open');
         document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
+        document.documentElement.style.touchAction = '';
     }
 }
 

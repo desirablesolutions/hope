@@ -2,6 +2,7 @@
 import MainGridLayout from "../../layouts/MainGridLayout.astro";
 import { Icon } from "astro-icon/components";
 import { categories } from "../../configs/site";
+import { organizations } from "../../configs/organizations";
 import { getCollection } from 'astro:content';
 import { url } from "../../utils/url-utils";
 
@@ -23,6 +24,11 @@ try {
         ) || c.data.classification?.toLowerCase() === category.name.toLowerCase()
     );
 } catch { campaigns = []; }
+
+// Filter matching orgs
+const matchingOrgs = Object.values(organizations).filter(org => 
+    org.categories.includes(category.name)
+);
 
 const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
 ---
@@ -50,6 +56,36 @@ const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
             </p>
         </div>
 
+        <!-- Matching Organizations -->
+        {matchingOrgs.length > 0 && (
+            <div>
+                <h3 class="text-sm font-bold uppercase tracking-widest text-[var(--color-text)]/40 mb-3 px-2">Verified Social Resources</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+                    {matchingOrgs.map(org => {
+                        const orgSlug = Object.keys(organizations).find(k => organizations[k] === org);
+                        return (
+                            <a href={url(`/org/${orgSlug}/`)} class="skeuo-card p-4 block group">
+                                <div class="flex flex-row items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0"
+                                         style={`background: ${org.color}15; color: ${org.color};`}>
+                                        <Icon name={org.icon} />
+                                    </div>
+                                    <div class="flex-1 min-w-0 flex flex-col justify-center">
+                                        <h4 class="font-bold text-[var(--color-text)] group-hover:text-[#D4A574] transition-colors text-sm truncate">
+                                            {org.name}
+                                        </h4>
+                                        <p class="text-[10px] text-[var(--color-text)]/40 truncate">{org.type}</p>
+                                    </div>
+                                </div>
+                            </a>
+                        );
+                    })}
+                </div>
+            </div>
+        )}
+
+        <h3 class="text-sm font-bold uppercase tracking-widest text-[var(--color-text)]/40 mb-3 px-2">Active Requests</h3>
+        
         <!-- Campaign List -->
         {campaigns.length === 0 ? (
             <div class="skeuo-card p-8 text-center">
@@ -81,7 +117,7 @@ const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
                                         ))}
                                     </div>
                                 </div>
-                                <div class="text-right flex-shrink-0">
+                                <div class="text-right flex-shrink-0 mt-1">
                                     <div class="font-mono font-bold text-green-400 text-lg">${c.data.goalUsd.toLocaleString()}</div>
                                     <div class="text-[9px] text-[var(--color-text)]/25 uppercase tracking-wider mt-1">goal</div>
                                 </div>
@@ -93,7 +129,7 @@ const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
         )}
 
         <!-- Back -->
-        <div class="text-center">
+        <div class="text-center mt-8">
             <a href={url('/categories/')} class="skeuo-btn-ghost text-sm text-[var(--color-text)]/40 hover:text-[#D4A574] px-6 py-2.5 rounded-xl inline-flex items-center gap-2">
                 <Icon name="fa6-solid:arrow-left" class="text-[0.7rem]" /> All Categories
             </a>

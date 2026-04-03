@@ -179,20 +179,13 @@ import { siteInfo } from "../configs/site";
 </style>
 
 <script>
-// Three.js Globe — loaded inline as module
+// Three.js Globe — loaded natively via Astro bundler
+import * as THREE from 'three';
+
 (async () => {
   const container = document.getElementById('globe-mount');
   const canvas = document.getElementById('globe-canvas') as HTMLCanvasElement;
   if (!container || !canvas) return;
-
-  let THREE: any;
-  try {
-    THREE = await import('https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js');
-  } catch {
-    // Fallback: show a static cross symbol
-    container.innerHTML = '<div style="font-size:8rem;opacity:0.15;text-align:center;line-height:1;font-family:serif;color:#8C3F23;">✠</div>';
-    return;
-  }
 
   const W = container.clientWidth || 300;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -228,9 +221,12 @@ import { siteInfo } from "../configs/site";
   );
   scene.add(atm);
 
-  // Drag
+  // Drag controls handling touch so it is mobile friendly
   let dragging = false, px = 0, py = 0, vx = 0, vy = 0;
   const auto = 0.0018;
+
+  // style touch-action so it doesn't block vertical scrolling fully, but we still handle horizontal rotation
+  canvas.style.touchAction = 'pan-y';
 
   canvas.addEventListener('pointerdown', e => { dragging = true; px = e.clientX; py = e.clientY; vx = vy = 0; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', e => { if (!dragging) return; vx = (e.clientX - px) * 0.008; vy = (e.clientY - py) * 0.008; globe.rotation.y += vx; globe.rotation.x += vy; px = e.clientX; py = e.clientY; });

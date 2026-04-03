@@ -2,63 +2,9 @@
 import MainGridLayout from "../layouts/MainGridLayout.astro";
 import { Icon } from "astro-icon/components";
 import { url } from "../utils/url-utils";
+import { organizations } from "../configs/organizations";
 
-const organizations = [
-    {
-        slug: 'msf', name: 'Doctors Without Borders', short: 'MSF',
-        type: 'Medical Verification',
-        icon: 'fa6-solid:staff-snake', color: '#e74c3c',
-        description: 'Provides ground-truth medical verification for health-related requests. MSF field officers sign off on medical equipment, evacuation, and pharmaceutical needs.',
-        services: ['Medical Supply Verification', 'Field Hospital Endorsement', 'Evacuation Coordination'],
-        contact: 'verify@msf.org', website: 'https://msf.org',
-        lastUpdated: '2026-03-28', status: 'Active', reviewCount: 47,
-    },
-    {
-        slug: 'arc', name: 'American Red Cross', short: 'ARC',
-        type: 'Shelter & Disaster Verification',
-        icon: 'fa6-solid:house-medical', color: '#3498db',
-        description: 'Verifies shelter, housing, and disaster relief requests. Local chapter managers co-sign requests after on-site assessment.',
-        services: ['Shelter Assessment', 'Disaster Relief Coordination', 'Temporary Housing Endorsement'],
-        contact: 'partnerships@redcross.org', website: 'https://redcross.org',
-        lastUpdated: '2026-03-30', status: 'Active', reviewCount: 31,
-    },
-    {
-        slug: 'cwn', name: 'ClearWater NGO', short: 'CWN',
-        type: 'Water & Environmental Verification',
-        icon: 'fa6-solid:glass-water', color: '#1abc9c',
-        description: 'Specialists in water security and environmental infrastructure. Verifies purification, well-drilling, and sanitation requests.',
-        services: ['Water System Verification', 'Environmental Impact Assessment', 'Sanitation Endorsement'],
-        contact: 'info@clearwaterngo.org', website: 'https://clearwaterngo.org',
-        lastUpdated: '2026-03-25', status: 'Active', reviewCount: 12,
-    },
-    {
-        slug: 'aero', name: 'AeroDrop DAO', short: 'AERO',
-        type: 'Logistics & Supply Chain Verification',
-        icon: 'fa6-solid:plane-departure', color: '#8e44ad',
-        description: 'Decentralized logistics network providing cargo drone contracts and supply chain verification for remote outposts.',
-        services: ['Cargo Drone Contracts', 'Supply Chain Tracking', 'Remote Delivery Verification'],
-        contact: 'ops@aerodrop.dao', website: 'https://aerodrop.dao',
-        lastUpdated: '2026-04-01', status: 'Active', reviewCount: 8,
-    },
-    {
-        slug: 'txfc', name: 'Texas Freight Co-op', short: 'TXFC',
-        type: 'Ground Transport Verification',
-        icon: 'fa6-solid:truck', color: '#2ecc71',
-        description: 'Regional freight cooperative verifying overland supply delivery. Provides manifest tracking and proof-of-delivery documentation.',
-        services: ['Freight Manifest Verification', 'Proof of Delivery', 'Heavy Equipment Transport'],
-        contact: 'dispatch@txfc.coop', website: 'https://txfc.coop',
-        lastUpdated: '2026-03-27', status: 'Active', reviewCount: 19,
-    },
-    {
-        slug: 'grn', name: 'Global RescueNet', short: 'GRN',
-        type: 'Emergency Evacuation Verification',
-        icon: 'fa6-solid:truck-medical', color: '#e67e22',
-        description: 'International emergency response network. Verifies evacuation, rescue, and emergency transport requests.',
-        services: ['Evacuation Authorization', 'Emergency Transport Verification', 'Crisis Assessment'],
-        contact: 'command@rescuenet.global', website: 'https://rescuenet.global',
-        lastUpdated: '2026-04-02', status: 'Active', reviewCount: 24,
-    },
-];
+const orgList = Object.keys(organizations).map(k => ({ slug: k, ...organizations[k] }));
 ---
 
 <MainGridLayout title="Resources | HOPE">
@@ -95,7 +41,7 @@ const organizations = [
 
         <!-- Organization Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {organizations.map(org => (
+            {orgList.map(org => (
                 <a href={url(`/org/${org.slug}/`)} class="skeuo-card p-5 block group">
                     <div class="flex items-start gap-4">
                         <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0"

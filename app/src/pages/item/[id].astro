@@ -1,0 +1,120 @@
+---
+import MainGridLayout from "../../layouts/MainGridLayout.astro";
+import { Icon } from "astro-icon/components";
+import { getCollection } from 'astro:content';
+import { url } from "../../utils/url-utils";
+
+export async function getStaticPaths() {
+    let allCampaigns: any[] = [];
+    try {
+        allCampaigns = await getCollection('campaigns');
+    } catch { }
+
+    const paths: any[] = [];
+    allCampaigns.forEach((campaign) => {
+        if (campaign.data.ledger) {
+            campaign.data.ledger.forEach((item: any, index: number) => {
+                paths.push({
+                    params: { id: `${campaign.id}-${index}` },
+                    props: { item, campaign, index }
+                });
+            });
+        }
+    });
+    return paths;
+}
+
+const { item, campaign, index } = Astro.props;
+
+// Reconstructing author wallet 
+const authorWallet = `0x${Buffer.from(campaign.data.author || 'Anonymous').toString('hex').substring(0, 8)}aB9`;
+
+// Using the HOPE modal for Message
+import HopeModal from "../../components/UI/HopeModal.astro";
+---
+
+<MainGridLayout title={`${item.description} | HOPE Ledger`}>
+    <div class="py-10 max-w-3xl mx-auto space-y-6">
+
+        <!-- Breadcrumbs -->
+        <div class="text-[10px] uppercase tracking-widest text-[var(--color-text)]/40 flex items-center gap-2 mb-2">
+            <a href={url(`/campaign/${campaign.id}/`)} class="hover:text-[#D4A574] transition-colors truncate max-w-[200px]">
+                {campaign.data.title}
+            </a>
+            <Icon name="fa6-solid:chevron-right" class="text-[8px]" />
+            <span>Ledger Item #{index + 1}</span>
+        </div>
+
+        <!-- Main Card -->
+        <div class="skeuo-card p-6 md:p-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-[#D4A574]"></div>
+
+            <div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-6">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold font-serif text-[var(--color-text)] mb-2">
+                        {item.description}
+                    </h1>
+                    <div class="flex items-center gap-2 text-sm text-[var(--color-text)]/50">
+                        <Icon name={item.category === 'Hardware' ? 'fa6-solid:microchip' : item.category === 'Service' ? 'fa6-solid:hands-holding' : 'fa6-solid:box'} />
+                        {item.category || 'General'} · To be procured from {item.vendor || 'Authorized Vendor'}
+                    </div>
+                </div>
+                <div class="text-right flex-shrink-0 bg-[#8C3F23]/10 px-4 py-3 rounded-2xl border border-[#8C3F23]/20">
+                    <div class="font-mono font-bold text-green-400 text-3xl leading-none">
+                        ${item.costUsd?.toLocaleString() || '0'}
+                    </div>
+                    <div class="text-[9px] uppercase tracking-widest text-[var(--color-text)]/40 mt-1">Requested Cost</div>
+                </div>
+            </div>
+
+            <!-- Details Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+                <div class="skeuo-inset p-3 rounded-xl flex flex-col justify-center">
+                    <span class="text-[9px] uppercase tracking-widest text-[var(--color-text)]/40 mb-1">Quantity</span>
+                    <span class="font-mono text-[var(--color-text)]">{item.quantity || 1} units</span>
+                </div>
+                <div class="skeuo-inset p-3 rounded-xl flex flex-col justify-center">
+                    <span class="text-[9px] uppercase tracking-widest text-[var(--color-text)]/40 mb-1">Status</span>
+                    <span class="text-amber-400 font-bold text-sm">Pending</span>
+                </div>
+                <div class="skeuo-inset p-3 rounded-xl flex flex-col justify-center col-span-2 md:col-span-2">
+                    <span class="text-[9px] uppercase tracking-widest text-[var(--color-text)]/40 mb-1">Campaign Priority</span>
+                    <span class="text-sm font-bold text-[var(--color-text)]">{campaign.data.priority}</span>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-wrap gap-3 pt-6 border-t border-[var(--color-text)]/[0.05]">
+                <a href={url(`/donee/${authorWallet}/`)} class="skeuo-btn-ghost flex items-center gap-2 text-sm">
+                    <Icon name="fa6-solid:user" /> View Profile
+                </a>
+                <button data-modal-open="item-msg-modal" class="skeuo-btn-ghost flex items-center gap-2 text-sm">
+                    <Icon name="fa6-solid:comment" /> Message Asker
+                </button>
+                <a href={`mailto:?subject=Help Fund: ${item.description}&body=Can you help fund this specific item? ${item.description} for $${item.costUsd}.`} class="skeuo-btn-ghost flex items-center gap-2 text-sm ml-auto">
+                    <Icon name="fa6-solid:envelope-open-text" /> Email to Self/Other
+                </a>
+            </div>
+        </div>
+
+        <div class="text-center mt-8">
+            <a href={url(`/campaign/${campaign.id}/`)} class="skeuo-btn skeuo-btn-primary px-8 py-3 rounded-xl tracking-wide text-white font-bold inline-flex items-center gap-2">
+                <Icon name="fa6-solid:arrow-left" /> Back to Campaign
+            </a>
+        </div>
+    </div>
+</MainGridLayout>
+
+<HopeModal id="item-msg-modal" title="Message Requester">
+    <div class="p-6 text-center space-y-4 shadow-inner">
+        <Icon name="fa6-solid:comment-dots" class="text-4xl text-[var(--color-text)]/20 mx-auto" />
+        <h3 class="font-bold text-lg text-[var(--color-text)]">Messaging currently offline</h3>
+        <p class="text-sm text-[var(--color-text)]/60 max-w-sm mx-auto leading-relaxed">
+            Direct secure messaging will be enabled in v0.2.0. To ask about this specific ledger item, please reach out utilizing the social links on the requester's profile.
+        </p>
+        <div class="pt-4 flex justify-center gap-3">
+            <button data-modal-close="item-msg-modal" class="skeuo-btn-ghost px-5 py-2 text-sm">Dismiss</button>
+            <a href={url(`/donee/${authorWallet}/`)} class="skeuo-btn skeuo-btn-primary px-5 py-2 text-white text-sm">View Profile</a>
+        </div>
+    </div>
+</HopeModal>

@@ -4,6 +4,7 @@ import Categories from "./Categories.astro";
 import Profile from "./Profile.astro";
 import Tag from "./Tags.astro";
 import { Icon } from "astro-icon/components";
+import { url } from "../../utils/url-utils";
 
 interface Props {
 	class?: string;
@@ -23,9 +24,11 @@ const { class: className, sidebarType = 'global', sidebarData } = Astro.props;
             <div class="skeuo-card p-5">
                 <!-- Avatar -->
                 <div class="flex justify-center mb-3">
-                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-[#8C3F23] to-[#2E4032] flex items-center justify-center text-white text-3xl font-serif italic border-4 border-[#D4A574]/20 shadow-lg">
-                        {sidebarData?.name?.charAt(0) || '?'}
-                    </div>
+                    <a href={url(`/donee/0x${Buffer.from(sidebarData?.name || 'Anonymous').toString('hex').substring(0, 8)}aB9/`)} class="hover:scale-105 transition-transform cursor-pointer">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-[#8C3F23] to-[#2E4032] flex items-center justify-center text-white text-3xl font-serif italic border-4 border-[#D4A574]/20 shadow-lg">
+                            {sidebarData?.name?.charAt(0) || '?'}
+                        </div>
+                    </a>
                 </div>
                 <h3 class="text-lg font-bold text-[var(--color-text)] text-center font-serif">{sidebarData?.name || 'Beneficiary'}</h3>
 

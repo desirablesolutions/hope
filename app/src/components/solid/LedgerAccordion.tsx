@@ -7,12 +7,14 @@ interface LedgerItem {
     category?: string;
     vendor?: string;
     notes?: string;
+    originalIndex?: number;
 }
 
 interface Props {
     items: LedgerItem[];
     goalUsd?: number;
     raisedUsd?: number;
+    campaignId?: string;
 }
 
 const PRIORITY_META: Record<number, { label: string; color: string; dot: string; bg: string }> = {
@@ -32,7 +34,7 @@ export default function LedgerTable(props: Props) {
     const [expandedIdx, setExpandedIdx] = createSignal<number | null>(null);
 
     const sorted = createMemo(() =>
-        [...props.items].sort((a, b) => b.priorityLevel - a.priorityLevel)
+        props.items.map((it, idx) => ({ ...it, originalIndex: idx })).sort((a, b) => b.priorityLevel - a.priorityLevel)
     );
 
     const totalCost   = createMemo(() => sorted().reduce((s, i) => s + i.costUsd, 0));
@@ -158,7 +160,9 @@ export default function LedgerTable(props: Props) {
                                                                 aria-expanded={expandedIdx() === i}
                                                             >
                                                                 <td class="td-item">
-                                                                    <span class="item-name">{item.item}</span>
+                                                                    <Show when={props.campaignId} fallback={<span class="item-name">{item.item}</span>}>
+                                                                        <a href={`/item/${props.campaignId}-${item.originalIndex}/`} class="item-name item-link">{item.item}</a>
+                                                                    </Show>
                                                                     <Show when={item.vendor}>
                                                                         <span class="item-vendor">via {item.vendor}</span>
                                                                     </Show>
@@ -286,6 +290,7 @@ export default function LedgerTable(props: Props) {
 
 .td-item { padding: 0.75rem 0.875rem; vertical-align: middle; }
 .item-name { display: block; font-weight: 600; color: var(--color-text, #e8e4d9); line-height: 1.3; }
+a.item-link:hover { color: #D4A574; text-decoration: underline; }
 .item-vendor { display: block; font-size: 0.7rem; color: var(--color-text, #e8e4d9); opacity: 0.35; margin-top: 0.1rem; }
 
 .td-cost { padding: 0.75rem 0.875rem; text-align: right; vertical-align: middle; white-space: nowrap; }
