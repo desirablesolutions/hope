@@ -1,0 +1,135 @@
+---
+/**
+ * AboutHope.astro
+ * "Why HOPE?" card with modal details for each value
+ * Source: LIFT_TO_MVP.edn :: f_about
+ */
+import { Icon } from "astro-icon/components";
+
+const values = [
+    {
+        title: "Zero Fees, Always",
+        icon: "fa6-solid:hand-holding-dollar",
+        color: "text-green-400",
+        bgColor: "bg-green-500/10",
+        short: "100% of your support goes directly to the person in need. No platform cuts. No payment processor fees.",
+        detail: "Built on decentralized protocols, HOPE eliminates intermediaries entirely. Your generosity is not taxed by middlemen."
+    },
+    {
+        title: "Verifiable & Transparent",
+        icon: "fa6-solid:shield-halved",
+        color: "text-blue-400",
+        bgColor: "bg-blue-500/10",
+        short: "Every request is tied to on-chain signatures, NGO endorsements, and community verification.",
+        detail: "We use cryptographic signatures and community consensus to ensure every request is genuine and every dollar is tracked."
+    },
+    {
+        title: "Built by Community",
+        icon: "fa6-solid:people-group",
+        color: "text-purple-400",
+        bgColor: "bg-purple-500/10",
+        short: "Created by Arepo Desir — a solo trans developer in poverty, building tools for the most marginalized.",
+        detail: "This isn't a corporation. It's a labor of love by someone who knows what it means to need help and not have it."
+    },
+    {
+        title: "Uncensorable",
+        icon: "fa6-solid:lock-open",
+        color: "text-amber-400",
+        bgColor: "bg-amber-500/10",
+        short: "Built on open protocols and edge networks. No single point of failure, no gatekeepers.",
+        detail: "HOPE is designed to remain operational even under the most adverse conditions. Static deployment, peer-to-peer funding, open source."
+    },
+    {
+        title: "Queer Rights & World Peace",
+        icon: "fa6-solid:rainbow",
+        color: "text-pink-400",
+        bgColor: "bg-pink-500/10",
+        short: "We center LGBTQ+ individuals, trans people, and marginalized communities in everything we build.",
+        detail: "HOPE is fundamentally a human rights project. We believe in dignity for all people, and we build infrastructure to protect it."
+    },
+];
+---
+
+<section class="mb-12">
+    <h2 class="skeuo-heading text-2xl font-bold flex items-center gap-3 text-[var(--color-text)]">
+        <span class="w-8 h-8 rounded-lg bg-[#8C3F23]/20 flex items-center justify-center text-[#D4A574]">
+            <Icon name="fa6-solid:heart" class="text-sm" />
+        </span>
+        Why HOPE?
+    </h2>
+
+    <div class="space-y-3">
+        {values.map((v, i) => (
+            <button data-about-trigger={i} class="w-full text-left skeuo-card p-5 group hover:border-[#8C3F23]/30 transition-all cursor-pointer">
+                <div class="flex items-start gap-4">
+                    <div class={`w-10 h-10 rounded-xl ${v.bgColor} flex items-center justify-center shrink-0 ${v.color} group-hover:scale-110 transition-transform`}>
+                        <Icon name={v.icon} class="text-lg" />
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="text-base font-bold text-[var(--color-text)] group-hover:text-[#D4A574] transition-colors mb-1">{v.title}</h3>
+                        <p class="text-sm text-[var(--color-text)]/50 leading-relaxed">{v.short}</p>
+                    </div>
+                    <Icon name="fa6-solid:arrow-right" class="text-xs text-[var(--color-text)]/20 group-hover:text-[#D4A574] group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+                </div>
+            </button>
+        ))}
+    </div>
+</section>
+
+<!-- About Modal -->
+<div id="about-modal" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/60 backdrop-blur-sm">
+    <div class="skeuo-card p-8 max-w-lg w-full mx-4 relative animate-about-in">
+        <button id="about-modal-close" class="absolute top-4 right-4 w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center transition-colors">
+            <Icon name="fa6-solid:xmark" class="text-white/60" />
+        </button>
+        <div id="about-modal-icon" class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 text-2xl"></div>
+        <h3 id="about-modal-title" class="text-2xl font-bold font-serif text-white mb-4"></h3>
+        <p id="about-modal-short" class="text-base text-[var(--color-text)]/70 mb-4 leading-relaxed"></p>
+        <div class="skeuo-inset p-4 rounded-xl">
+            <p id="about-modal-detail" class="text-sm text-[var(--color-text)]/50 leading-relaxed"></p>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes animate-about-in {
+        from { opacity: 0; transform: scale(0.95) translateY(12px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-about-in {
+        animation: animate-about-in 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+</style>
+
+<script define:vars={{ values }}>
+    function initAboutModal() {
+        const modal = document.getElementById('about-modal');
+        const closeBtn = document.getElementById('about-modal-close');
+        const triggers = document.querySelectorAll('[data-about-trigger]');
+
+        triggers.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = parseInt(btn.getAttribute('data-about-trigger'));
+                const v = values[idx];
+                if (!v || !modal) return;
+
+                document.getElementById('about-modal-title').textContent = v.title;
+                document.getElementById('about-modal-short').textContent = v.short;
+                document.getElementById('about-modal-detail').textContent = v.detail;
+                const iconEl = document.getElementById('about-modal-icon');
+                iconEl.className = `w-14 h-14 rounded-2xl flex items-center justify-center mb-6 text-2xl ${v.bgColor} ${v.color}`;
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+        });
+
+        if (closeBtn && modal) {
+            closeBtn.onclick = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+        }
+        if (modal) {
+            modal.onclick = (e) => { if (e.target === modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } };
+        }
+    }
+    initAboutModal();
+</script>

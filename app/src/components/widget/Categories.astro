@@ -1,36 +1,51 @@
 ---
+import { Icon } from "astro-icon/components";
+import { categories as siteCategories } from "../../configs/site";
+import { getCategoryList } from "../../utils/content-utils";
 import WidgetLayout from "./WidgetLayout.astro";
 
-import I18nKey from "../../i18n/i18nKey";
-import { i18n } from "../../i18n/translation";
-import { getCategoryList } from "../../utils/content-utils";
-import ButtonLink from "../control/ButtonLink.astro";
-
-const categories = await getCategoryList();
+const contentCategories = await getCategoryList();
 
 const COLLAPSED_HEIGHT = "7.5rem";
 const COLLAPSE_THRESHOLD = 5;
-
-const isCollapsed = categories.length >= COLLAPSE_THRESHOLD;
+const isCollapsed = contentCategories.length >= COLLAPSE_THRESHOLD;
 
 interface Props {
-	class?: string;
-	style?: string;
+  class?: string;
+  style?: string;
 }
 const className = Astro.props.class;
 const style = Astro.props.style;
 ---
 
-<WidgetLayout name={i18n(I18nKey.categories)} id="categories" isCollapsed={isCollapsed} collapsedHeight={COLLAPSED_HEIGHT}
-                class={className} style={style}
->
-    {categories.map((c) =>
-        <ButtonLink
-            url={c.url}
-            badge={String(c.count)}
-            label={`View all posts in the ${c.name.trim()} category`}
-        >
-            {c.name.trim()}
-        </ButtonLink>
-    )}
+<WidgetLayout name="Categories" id="categories" isCollapsed={isCollapsed} collapsedHeight={COLLAPSED_HEIGHT}
+              class={className} style={style}>
+    <div class="flex flex-wrap gap-2">
+        {siteCategories.map((cat) => {
+            const matchingContent = contentCategories.find(c => c.name.trim().toLowerCase() === cat.name.toLowerCase());
+            return (
+                <a href={matchingContent?.url || '#'} 
+                   class="skeuo-tag group"
+                   style={`--tag-color: ${cat.color}`}>
+                    <Icon name={cat.icon} class="text-xs" style={`color: ${cat.color}`} />
+                    <span class="text-[var(--color-text)]/70 group-hover:text-white transition">{cat.name}</span>
+                    {matchingContent && (
+                        <span class="text-[9px] bg-white/[0.08] px-1.5 py-0 rounded-full text-[var(--color-text)]/40">
+                            {matchingContent.count}
+                        </span>
+                    )}
+                </a>
+            );
+        })}
+        {contentCategories
+            .filter(c => !siteCategories.some(sc => sc.name.toLowerCase() === c.name.trim().toLowerCase()))
+            .map(c => (
+                <a href={c.url} class="skeuo-tag group">
+                    <Icon name="fa6-solid:folder" class="text-xs text-gray-400" />
+                    <span class="text-[var(--color-text)]/70 group-hover:text-white transition">{c.name.trim()}</span>
+                    <span class="text-[9px] bg-white/[0.08] px-1.5 py-0 rounded-full text-[var(--color-text)]/40">{c.count}</span>
+                </a>
+            ))
+        }
+    </div>
 </WidgetLayout>

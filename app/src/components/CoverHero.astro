@@ -1,38 +1,80 @@
 ---
+import { Icon } from "astro-icon/components";
 import { url } from "../utils/url-utils";
+import { siteInfo } from "../configs/site";
 ---
 
-<header class="w-full min-h-[85vh] flex flex-col justify-center items-start relative overflow-hidden mt-8 mb-24 pointer-events-auto">
-    
-    <div class="z-10 w-full flex flex-col md:flex-row gap-8 lg:gap-16 items-start md:items-center">
-        <!-- Asymmetrical Left Block constraints -->
-        <div class="w-full md:w-[60%] flex flex-col gap-8">
-            <h1 class="text-[clamp(4rem,10vw,12rem)] leading-[0.85] font-serif italic tracking-tighter premium-text-gradient">
-                THE<br/>GAY<br/>CROSS.
-            </h1>
-            
-            <p class="text-2xl lg:text-3xl font-bold max-w-2xl bg-[var(--color-bg)] p-6 border-4 border-[var(--color-text)] shadow-[12px_12px_0px_#D35400] text-[var(--color-text)] relative z-20">
-                Resilient infrastructure for marginalized verification protocols. Natively decentralized.
-            </p>
-            
-            <div class="flex flex-col sm:flex-row gap-6 mt-4 relative z-20">
-                <a href={url('/live-cases/')} class="inline-block bg-[var(--color-text)] text-[var(--color-bg)] font-bold text-2xl lg:text-3xl px-12 py-6 uppercase tracking-widest hover:bg-[var(--color-accent-orange)] transition-colors border-4 border-[var(--color-text)] shadow-[8px_8px_0px_var(--color-accent-secondary)] hover:shadow-none hover:translate-x-2 hover:translate-y-2">
-                    Open Cases
-                </a>
-                <a href={url('/about/')} class="inline-block bg-transparent text-[var(--color-text)] font-bold text-2xl lg:text-3xl px-12 py-6 uppercase tracking-widest hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] transition-colors border-4 border-[var(--color-text)] shadow-[8px_8px_0px_var(--color-text)] hover:shadow-none hover:translate-x-2 hover:translate-y-2">
-                    The Mission
-                </a>
+<header class="w-full flex flex-col justify-center items-start relative overflow-hidden mb-16 pointer-events-auto">
+    <div class="skeuo-card w-full p-8 md:p-12 relative overflow-hidden">
+        <!-- Backdrop blur overlay -->
+        <div class="absolute inset-0 bg-gradient-to-br from-[#2E4032]/30 via-transparent to-[#8C3F23]/20 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 pointer-events-none"></div>
+        
+        <div class="relative z-10 flex flex-col md:flex-row gap-8 lg:gap-16 items-start md:items-center">
+            <!-- Left: Text Content -->
+            <div class="w-full md:w-[65%] flex flex-col gap-6">
+                <!-- HOPE Acronym -->
+                <div class="flex flex-col gap-1">
+                    <h1 class="text-[clamp(2.5rem,7vw,5rem)] leading-[0.9] font-serif italic tracking-tighter">
+                        <span class="premium-text-gradient">H</span><span class="text-[var(--color-text)]/80">elping</span><br/>
+                        <span class="premium-text-gradient">O</span><span class="text-[var(--color-text)]/80">ther</span><br/>
+                        <span class="premium-text-gradient">P</span><span class="text-[var(--color-text)]/80">eople</span><br/>
+                        <span class="premium-text-gradient">E</span><span class="text-[var(--color-text)]/80">xist</span>
+                    </h1>
+                </div>
+
+                <p class="text-lg md:text-xl text-[var(--color-text)]/70 max-w-xl leading-relaxed font-light">
+                    Resilient, zero-fee infrastructure for marginalized communities. 
+                    Funding critical needs through verifiable, decentralized protocols.
+                </p>
+
+                <!-- CTAs -->
+                <div class="flex flex-col sm:flex-row gap-3 mt-2">
+                    <a href={url('/submit/')} class="skeuo-btn skeuo-btn-primary px-8 py-3 text-center text-white font-bold rounded-xl tracking-wide hover:scale-[1.02] active:scale-95 transition-transform">
+                        Submit a Need
+                    </a>
+                    <a href={url('/about/')} class="skeuo-btn px-8 py-3 text-center text-[var(--color-text)]/80 font-medium rounded-xl hover:scale-[1.02] active:scale-95 transition-transform backdrop-blur-md">
+                        The Mission
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Decorative Cross / Globe -->
+            <div class="hidden md:flex w-full md:w-[35%] h-full justify-center items-center relative">
+                <div class="relative">
+                    <div class="text-[clamp(8rem,18vw,14rem)] font-serif italic text-[#8C3F23] leading-none opacity-20 select-none animate-pulse-slow">
+                        ✠
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-transparent via-[#8C3F23]/5 to-transparent rounded-full blur-3xl"></div>
+                </div>
             </div>
         </div>
 
-        <!-- 90/10 brutalist tension graphic -->
-        <div class="hidden md:flex w-full md:w-[40%] h-full justify-end items-center relative">
-            <div class="text-[clamp(10rem,25vw,30rem)] font-serif italic text-[var(--color-accent-secondary)] leading-none opacity-40 select-none">
-                ╬
-            </div>
+        <!-- Bottom: Meta Info Bar -->
+        <div class="relative z-10 flex flex-wrap items-center gap-x-4 gap-y-2 mt-8 pt-6 border-t border-white/[0.06]">
+            <span class="text-[10px] font-mono text-gray-500 bg-black/20 px-2 py-0.5 rounded">
+                <code>mach v{siteInfo.version}</code>
+            </span>
+            <a href={siteInfo.repo} target="_blank" rel="noopener" class="text-[10px] font-mono text-gray-500 hover:text-[#D4A574] transition-colors flex items-center gap-1">
+                <Icon name="fa6-brands:github" class="text-xs" />
+                <code>{siteInfo.repo.split('/').slice(-2).join('/')}</code>
+            </a>
+            <span class="text-[10px] font-mono text-gray-500 bg-black/20 px-2 py-0.5 rounded">
+                <code>{siteInfo.license}</code>
+            </span>
+            <span class="text-[10px] font-mono text-gray-500/50 ml-auto hidden sm:block">
+                {siteInfo.fullName}
+            </span>
         </div>
     </div>
-    
-    <!-- Extreme Geometry Border rules -->
-    <div class="absolute bottom-0 left-0 w-full h-4 bg-[var(--color-text)] opacity-10"></div>
 </header>
+
+<style>
+    @keyframes pulse-slow {
+        0%, 100% { opacity: 0.15; transform: scale(1); }
+        50% { opacity: 0.25; transform: scale(1.03); }
+    }
+    .animate-pulse-slow {
+        animation: pulse-slow 6s ease-in-out infinite;
+    }
+</style>

@@ -4,6 +4,7 @@ import Footer from "@components/Footer.astro";
 import Navbar from "@components/Navbar.astro";
 import BackToTop from "@components/control/BackToTop.astro";
 import SideBar from "@components/widget/SideBar.astro";
+import DynamicBackground from "@components/UI/DynamicBackground.astro";
 import type { MarkdownHeading } from "astro";
 import { Icon } from "astro-icon/components";
 import ImageWrapper from "../components/misc/ImageWrapper.astro";
@@ -51,6 +52,7 @@ const mainPanelTop = siteConfig.banner.enable
 <!-- Navbar -->
 <slot slot="head" name="head">
     <link rel="stylesheet" href="/src/css/hope.css" />
+    <link rel="stylesheet" href="/src/css/skeuomorphic.css" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#8C3F23" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -76,8 +78,7 @@ const mainPanelTop = siteConfig.banner.enable
         document.getElementById("scroll-progress").style.width = scrolled + "%";
     });
 </script>
-<div class="global-bg-image pointer-events-none"></div>
-<div class="ambient-mesh-bg fixed inset-0 -z-50 pointer-events-none opacity-40 dark:opacity-20 blur-3xl transition-opacity duration-1000"></div>
+<DynamicBackground />
 <div id="top-row" class="z-50 pointer-events-none relative transition-all duration-700 max-w-[var(--page-width)] px-0 md:px-4 mx-auto" class:list={[""]}>
     <div id="navbar-wrapper" class="pointer-events-auto sticky top-0 transition-all">
         <Navbar></Navbar>

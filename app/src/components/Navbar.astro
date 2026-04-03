@@ -1,137 +1,200 @@
 ---
 import { Icon } from "astro-icon/components";
 import { navBarConfig, siteConfig } from "../config";
+import { navLinks } from "../configs/site";
 import { LinkPresets } from "../constants/link-presets";
 import { LinkPreset, type NavBarLink } from "../types/config";
 import { url } from "../utils/url-utils";
 
 import NavMenuPanel from "./widget/NavMenuPanel.astro";
-import WalletDirector from "./solid/WalletDirector";
+
 const className = Astro.props.class;
 
 let links: NavBarLink[] = navBarConfig.links.map(
-	(item: NavBarLink | LinkPreset): NavBarLink => {
-		if (typeof item === "number") {
-			return LinkPresets[item];
-		}
-		return item;
-	},
+  (item: NavBarLink | LinkPreset): NavBarLink => {
+    if (typeof item === "number") {
+      return LinkPresets[item];
+    }
+    return item;
+  },
 );
 ---
-<div id="navbar" class="z-50 onload-animation">
-    <div class="absolute h-8 left-0 right-0 -top-8 bg-[var(--card-bg)] transition"></div> <!-- used for onload animation -->
-    <div class:list={[
-        className,
-        "glassmorphism card-base !overflow-visible max-w-[var(--page-width)] h-[5rem] !rounded-none mx-auto flex items-center justify-between px-6 border-x-4 border-b-4 border-t-0 border-[var(--color-text)]"]}>
-        <a href={url('/')} class="btn-plain scale-animation rounded-none h-[3.25rem] px-5 font-bold active:scale-95">
-            <div class="flex flex-row premium-text-gradient items-center text-3xl font-serif italic tracking-tighter">
-                <Icon name="fa6-solid:cross" class="text-[1.8rem] mr-3 text-white/80 drop-shadow-md" />
-                {siteConfig.title}
+<div id="navbar" class="skeuo-floating-nav z-50 onload-animation">
+    <div class="max-w-[var(--page-width)] mx-auto h-[4rem] flex items-center justify-between px-4 md:px-6">
+        <!-- Logo -->
+        <a href={url('/')} class="flex items-center gap-2 group transition-all duration-300 hover:scale-[1.02] active:scale-95">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#8C3F23] to-[#2E4032] flex items-center justify-center shadow-lg group-hover:shadow-[0_0_16px_rgba(140,63,35,0.4)] transition-shadow">
+                <Icon name="fa6-solid:cross" class="text-white/90 text-lg" />
             </div>
+            <span class="text-xl font-bold tracking-tight font-serif italic premium-text-gradient hidden sm:block">
+                {siteConfig.title}
+            </span>
         </a>
-        <div class="hidden md:flex">
-            {links.map((l) => {
-                return <a aria-label={l.name} href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null}
-                          class="btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95"
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-1">
+            {links.map((l) => (
+                <a aria-label={l.name} href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null}
+                   class="skeuo-btn text-sm px-4 py-2 text-[var(--color-text)]/75 hover:text-white font-medium rounded-xl border-0 bg-transparent shadow-none hover:bg-white/[0.06] transition-all"
                 >
-                    <div class="flex items-center">
+                    <span class="flex items-center gap-1.5">
                         {l.name}
-                        {l.external && <Icon name="fa6-solid:arrow-up-right-from-square" class="text-[0.875rem] transition -translate-y-[1px] ml-1 text-black/[0.2] dark:text-white/[0.2]"></Icon>}
-                    </div>
-                </a>;
-            })}
-        </div>
-        <div class="flex items-center gap-4">
-            <WalletDirector client:load />
-            <!--<SearchPanel client:load>-->
-            <!--<Search client:only="svelte"></Search>-->
+                        {l.external && <Icon name="fa6-solid:arrow-up-right-from-square" class="text-[0.625rem] opacity-40" />}
+                    </span>
+                </a>
+            ))}
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+            <!-- Dark mode toggle -->
+            <button aria-label="Toggle Dark Mode" id="skeuo-theme-toggle"
+                    class="skeuo-darkmode-toggle hidden sm:block">
+                <span class="knob"></span>
+            </button>
+
+            <!-- Wallet Connect Icon -->
+            <button aria-label="Connect Wallet" id="wallet-connect-trigger"
+                    class="w-10 h-10 rounded-xl flex items-center justify-center skeuo-btn border-0 bg-transparent shadow-none hover:bg-white/[0.08] transition-all group">
+                <Icon name="fa6-solid:wallet" class="text-lg text-[var(--color-text)]/60 group-hover:text-[#D4A574] transition-colors" />
+            </button>
+
+            <!-- Color Picker (display settings) -->
             {!siteConfig.themeColor.fixed && (
-                    <button aria-label="Display Settings" class="btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90" id="display-settings-switch">
-                        <Icon name="material-symbols:palette-outline" class="text-[1.25rem]"></Icon>
-                    </button>
+                <button aria-label="Display Settings" class="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-white/[0.08] transition-all" id="display-settings-switch">
+                    <Icon name="material-symbols:palette-outline" class="text-xl text-[var(--color-text)]/60" />
+                </button>
             )}
-            <!--<LightDarkSwitch client:only="svelte"></LightDarkSwitch>-->
-            <button aria-label="Menu" name="Nav Menu" class="btn-plain scale-animation rounded-lg w-11 h-11 active:scale-90 md:!hidden" id="nav-menu-switch">
-                <Icon name="material-symbols:menu-rounded" class="text-[1.25rem]"></Icon>
+
+            <!-- Mobile Hamburger -->
+            <button aria-label="Menu" name="Nav Menu" id="nav-menu-switch"
+                    class="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-white/[0.08] transition-all md:!hidden">
+                <Icon name="material-symbols:menu-rounded" class="text-xl text-[var(--color-text)]/75" />
             </button>
         </div>
+
         <NavMenuPanel links={links}></NavMenuPanel>
-        <!--<DisplaySettings client:only="svelte"></DisplaySettings>-->
     </div>
 </div>
 
+<!-- Wallet Connect Modal -->
+<div id="wallet-modal" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/60 backdrop-blur-sm">
+    <div class="skeuo-card p-8 max-w-sm w-full mx-4 relative animate-in">
+        <button id="wallet-modal-close" class="absolute top-4 right-4 w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center transition-colors">
+            <Icon name="fa6-solid:xmark" class="text-white/60" />
+        </button>
+        <h3 class="text-xl font-bold font-serif text-white mb-6">Connect Wallet</h3>
+        <div class="space-y-3">
+            <button class="skeuo-btn w-full flex items-center gap-3 px-4 py-3 text-left text-white/80 hover:text-white">
+                <span class="w-8 h-8 rounded-lg bg-orange-500/20 flex items-center justify-center text-orange-400">🦊</span>
+                MetaMask
+            </button>
+            <button class="skeuo-btn w-full flex items-center gap-3 px-4 py-3 text-left text-white/80 hover:text-white">
+                <span class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400">
+                    <Icon name="fa6-solid:link" class="text-sm" />
+                </span>
+                WalletConnect
+            </button>
+            <button class="skeuo-btn w-full flex items-center gap-3 px-4 py-3 text-left text-white/80 hover:text-white">
+                <span class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400">
+                    <Icon name="fa6-solid:coins" class="text-sm" />
+                </span>
+                Coinbase Wallet
+            </button>
+        </div>
+        <p class="text-xs text-gray-500 mt-6 text-center">Your keys, your funds. We never take custody.</p>
+    </div>
+</div>
+
+<style>
+    @keyframes animate-in {
+        from { opacity: 0; transform: scale(0.95) translateY(8px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-in {
+        animation: animate-in 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+</style>
+
 <script>
-function switchTheme() {
-    if (localStorage.theme === 'dark') {
-        document.documentElement.classList.remove('dark');
-        localStorage.theme = 'light';
-    } else {
-        document.documentElement.classList.add('dark');
-        localStorage.theme = 'dark';
-    }
-}
-
-function loadButtonScript() {
-    let switchBtn = document.getElementById("scheme-switch");
-    if (switchBtn) {
-        switchBtn.onclick = function () {
-            switchTheme()
+/* Dark mode toggle */
+function initSkeuoNav() {
+    const themeToggle = document.getElementById("skeuo-theme-toggle");
+    if (themeToggle) {
+        themeToggle.onclick = () => {
+            if (localStorage.theme === 'dark') {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
         };
     }
 
-    let settingBtn = document.getElementById("display-settings-switch");
+    /* Display settings panel */
+    const settingBtn = document.getElementById("display-settings-switch");
     if (settingBtn) {
-        settingBtn.onclick = function () {
-            let settingPanel = document.getElementById("display-setting");
-            if (settingPanel) {
-                settingPanel.classList.toggle("float-panel-closed");
-            }
+        settingBtn.onclick = () => {
+            const panel = document.getElementById("display-setting");
+            if (panel) panel.classList.toggle("float-panel-closed");
         };
     }
 
-    let menuBtn = document.getElementById("nav-menu-switch");
+    /* Mobile menu */
+    const menuBtn = document.getElementById("nav-menu-switch");
     if (menuBtn) {
-        menuBtn.onclick = function () {
-            let menuPanel = document.getElementById("nav-menu-panel");
-            if (menuPanel) {
-                menuPanel.classList.toggle("float-panel-closed");
+        menuBtn.onclick = () => {
+            const panel = document.getElementById("nav-menu-panel");
+            if (panel) panel.classList.toggle("float-panel-closed");
+        };
+    }
+
+    /* Wallet modal */
+    const walletTrigger = document.getElementById("wallet-connect-trigger");
+    const walletModal = document.getElementById("wallet-modal");
+    const walletClose = document.getElementById("wallet-modal-close");
+
+    if (walletTrigger && walletModal) {
+        walletTrigger.onclick = () => {
+            walletModal.classList.remove("hidden");
+            walletModal.classList.add("flex");
+        };
+    }
+    if (walletClose && walletModal) {
+        walletClose.onclick = () => {
+            walletModal.classList.add("hidden");
+            walletModal.classList.remove("flex");
+        };
+    }
+    if (walletModal) {
+        walletModal.onclick = (e) => {
+            if (e.target === walletModal) {
+                walletModal.classList.add("hidden");
+                walletModal.classList.remove("flex");
             }
         };
     }
 }
 
-loadButtonScript();
+initSkeuoNav();
 </script>
 
 {import.meta.env.PROD && <script is:inline define:vars={{scriptUrl: url('/pagefind/pagefind.js')}}>
 async function loadPagefind() {
     try {
         const response = await fetch(scriptUrl, { method: 'HEAD' });
-        if (!response.ok) {
-            throw new Error(`Pagefind script not found: ${response.status}`);
-        }
-
+        if (!response.ok) throw new Error(`Pagefind script not found: ${response.status}`);
         const pagefind = await import(scriptUrl);
-
-        await pagefind.options({
-            excerptLength: 20
-        });
-
+        await pagefind.options({ excerptLength: 20 });
         window.pagefind = pagefind;
-
         document.dispatchEvent(new CustomEvent('pagefindready'));
-        console.log('Pagefind loaded and initialized successfully, event dispatched.');
     } catch (error) {
         console.error('Failed to load Pagefind:', error);
-        window.pagefind = {
-            search: () => Promise.resolve({ results: [] }),
-            options: () => Promise.resolve(),
-        };
+        window.pagefind = { search: () => Promise.resolve({ results: [] }), options: () => Promise.resolve() };
         document.dispatchEvent(new CustomEvent('pagefindloaderror'));
-        console.log('Pagefind load error, event dispatched.');
     }
 }
-
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', loadPagefind);
 } else {

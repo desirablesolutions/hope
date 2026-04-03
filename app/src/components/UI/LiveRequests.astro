@@ -1,0 +1,109 @@
+---
+/**
+ * LiveRequests.astro
+ * Live / Recent requests list with load-more
+ * Source: LIFT_TO_MVP.edn :: f_live
+ */
+import { Icon } from "astro-icon/components";
+import { url } from "../../utils/url-utils";
+
+interface Props {
+    campaigns?: any[];
+}
+const { campaigns = [] } = Astro.props;
+const INITIAL_SHOW = 5;
+---
+
+<section class="mb-12">
+    <h2 class="skeuo-heading text-2xl font-bold flex items-center gap-3 text-[var(--color-text)]">
+        <span class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center text-green-400">
+            <Icon name="fa6-solid:bolt" class="text-sm" />
+        </span>
+        Live Requests
+    </h2>
+
+    <!-- Tag Cloud -->
+    <div class="flex flex-wrap gap-2 mb-6">
+        <button class="skeuo-tag text-xs bg-green-500/10 text-green-400 border-green-500/20">All</button>
+        <button class="skeuo-tag text-xs">Most Recent</button>
+        <button class="skeuo-tag text-xs">Highest Goal</button>
+        <button class="skeuo-tag text-xs">Near Complete</button>
+    </div>
+
+    <!-- Request Items -->
+    <div id="live-requests-list" class="space-y-2">
+        {campaigns.length === 0 ? (
+            <div class="skeuo-inset p-8 text-center text-[var(--color-text)]/30 text-sm rounded-2xl">
+                <Icon name="fa6-solid:satellite-dish" class="text-3xl mb-3 opacity-30" />
+                <p>No live campaigns yet. The signal is clear for yours.</p>
+            </div>
+        ) : campaigns.slice(0, INITIAL_SHOW).map((campaign: any, i: number) => (
+            <a href={`/campaign/${campaign.id}`} data-live-request 
+               class="block group skeuo-card hover:border-white/20 p-4 transition-all">
+                <div class="flex justify-between items-start mb-2">
+                    <div class="flex-1 mr-4">
+                        <h3 class="text-base font-bold text-[var(--color-text)]/90 group-hover:text-white transition-colors line-clamp-1">{campaign.data.title}</h3>
+                        <div class="flex items-center gap-2 mt-1 flex-wrap">
+                            <span class="text-[9px] font-mono text-[var(--color-text)]/30">
+                                {campaign.data.publishedDate.toLocaleDateString()}
+                            </span>
+                            <span class="skeuo-tag text-[8px] py-0">{campaign.data.priority || 'Standard'}</span>
+                            {campaign.data.tags?.slice(0, 2).map((tag: string) => (
+                                <span class="skeuo-tag text-[8px] py-0 bg-[#2E4032]/20 text-[#2E4032] border-[#2E4032]/20">{tag}</span>
+                            ))}
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <p class="text-lg font-bold font-mono text-green-400">${campaign.data.goalUsd}</p>
+                        {campaign.data.verified && (
+                            <span class="text-[8px] text-green-400/60 flex items-center justify-end gap-0.5">
+                                <Icon name="fa6-solid:circle-check" class="text-[7px]" /> verified
+                            </span>
+                        )}
+                    </div>
+                </div>
+                <div class="flex items-center justify-between text-[10px] text-[var(--color-text)]/30">
+                    <span>{campaign.data.author}</span>
+                    <span class="font-mono">{campaign.data.classification || 'General'}</span>
+                </div>
+            </a>
+        ))}
+    </div>
+
+    {campaigns.length > INITIAL_SHOW && (
+        <div id="live-requests-more" class="hidden space-y-2 mt-2">
+            {campaigns.slice(INITIAL_SHOW).map((campaign: any) => (
+                <a href={`/campaign/${campaign.id}`} class="block group skeuo-card hover:border-white/20 p-4 transition-all">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-sm font-bold text-[var(--color-text)]/80 group-hover:text-white transition">{campaign.data.title}</h3>
+                        <span class="text-sm font-mono text-green-400">${campaign.data.goalUsd}</span>
+                    </div>
+                    <div class="text-[10px] text-[var(--color-text)]/30 mt-1">{campaign.data.author} • {campaign.data.publishedDate.toLocaleDateString()}</div>
+                </a>
+            ))}
+        </div>
+    )}
+
+    <!-- Footer Buttons -->
+    <div class="flex items-center gap-3 mt-6">
+        {campaigns.length > INITIAL_SHOW && (
+            <button id="load-more-requests" class="skeuo-btn text-sm px-6 py-2 text-[var(--color-text)]/60 hover:text-white">
+                Show More
+            </button>
+        )}
+        <a href={url('/submit/')} class="skeuo-btn skeuo-btn-primary text-sm px-6 py-2 rounded-xl ml-auto">
+            All Requests →
+        </a>
+    </div>
+</section>
+
+<script>
+    const loadMoreBtn = document.getElementById('load-more-requests');
+    const morePanel = document.getElementById('live-requests-more');
+    if (loadMoreBtn && morePanel) {
+        loadMoreBtn.onclick = () => {
+            morePanel.classList.toggle('hidden');
+            loadMoreBtn.textContent = morePanel.classList.contains('hidden') ? 'Show More' : 'Show Less';
+        };
+    }
+</script>

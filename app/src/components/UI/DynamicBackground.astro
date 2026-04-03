@@ -1,0 +1,84 @@
+---
+/**
+ * DynamicBackground.astro
+ * Full-screen optimized background with preloaded, cached GIF-like imagery
+ * Source: LIFT_TO_MVP.edn :: f_bg
+ */
+---
+
+<div class="dynamic-bg fixed inset-0 -z-50 pointer-events-none" aria-hidden="true">
+    <!-- Primary nature/humanity image layer -->
+    <div class="dynamic-bg-layer layer-1"></div>
+    <!-- Ambient gradient overlay -->
+    <div class="dynamic-bg-layer layer-2"></div>
+    <!-- Noise texture -->
+    <div class="dynamic-bg-noise"></div>
+</div>
+
+<style>
+    .dynamic-bg {
+        overflow: hidden;
+    }
+
+    .dynamic-bg-layer {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        will-change: opacity;
+    }
+
+    .layer-1 {
+        /* Inspiring humanism — warmth, care, community */
+        background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2000&auto=format&fit=crop');
+        opacity: 0.12;
+        animation: bgFade 30s ease-in-out infinite alternate;
+    }
+
+    .dark .layer-1 {
+        opacity: 0.08;
+    }
+
+    .layer-2 {
+        background: radial-gradient(ellipse at 20% 60%, rgba(46, 64, 50, 0.15), transparent 60%),
+                    radial-gradient(ellipse at 80% 30%, rgba(140, 63, 35, 0.1), transparent 50%);
+        opacity: 0.6;
+        animation: ambientDrift 25s ease-in-out infinite alternate;
+    }
+
+    .dynamic-bg-noise {
+        position: absolute;
+        inset: 0;
+        background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+        opacity: 0.03;
+        pointer-events: none;
+    }
+
+    @keyframes bgFade {
+        0% { opacity: 0.12; transform: scale(1); }
+        50% { opacity: 0.16; transform: scale(1.02); }
+        100% { opacity: 0.12; transform: scale(1); }
+    }
+
+    .dark @keyframes bgFade {
+        0% { opacity: 0.08; }
+        50% { opacity: 0.1; }
+        100% { opacity: 0.08; }
+    }
+
+    @keyframes ambientDrift {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(15px, 10px) scale(1.05); }
+    }
+</style>
+
+<script>
+    // Preload background image for fast LCP
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'image';
+    link.href = 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2000&auto=format&fit=crop';
+    document.head.appendChild(link);
+</script>
