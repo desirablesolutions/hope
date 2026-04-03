@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import { categories as siteCategories } from "../../configs/site";
 import { getCategoryList } from "../../utils/content-utils";
+import { url } from "../../utils/url-utils";
 import WidgetLayout from "./WidgetLayout.astro";
 
 const contentCategories = await getCategoryList();

@@ -17,7 +17,7 @@ import { url } from "../utils/url-utils";
     </p>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       {categories.map((cat) => (
-        <a href={url(`/tags/?cat=${cat.name.toLowerCase()}`)}
+        <a href={url(`/category/${cat.name.toLowerCase().replace(/\s+/g, '-')}/`)}
            class="skeuo-card flex items-center gap-4 p-5 group hover:border-white/20 transition-all">
           <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
                style={`background: ${cat.color}18; color: ${cat.color};`}>

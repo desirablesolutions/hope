@@ -23,6 +23,11 @@ export interface CategoryConfig {
   color: string;
 }
 
+export interface TagConfig {
+  name: string;
+  count?: number;
+}
+
 export const navLinks: NavLink[] = [
   { name: "Home",          url: "/",              icon: "fa6-solid:house" },
   { name: "Get Help",      url: "/help/",          icon: "fa6-solid:hand-holding-heart" },
@@ -55,6 +60,25 @@ export const categories: CategoryConfig[] = [
   { name: "Emergency", icon: "fa6-solid:triangle-exclamation", color: "#e74c3c" },
   { name: "Mental Health", icon: "fa6-solid:brain", color: "#1abc9c" },
   { name: "Transportation", icon: "fa6-solid:car", color: "#f39c12" },
+  { name: "Utilities", icon: "fa6-solid:plug", color: "#8e44ad" },
+  { name: "Community", icon: "fa6-solid:users", color: "#e84393" },
+  { name: "Pets & Animals", icon: "fa6-solid:paw", color: "#d35400" },
+  { name: "Accessibility", icon: "fa6-solid:wheelchair", color: "#2980b9" },
+];
+
+export const tags: TagConfig[] = [
+  { name: "Surgery" },
+  { name: "Evacuation" },
+  { name: "Rent Assistance" },
+  { name: "Groceries" },
+  { name: "Service Dog" },
+  { name: "Wheelchair" },
+  { name: "Prescriptions" },
+  { name: "Therapy" },
+  { name: "Immigration" },
+  { name: "Disaster Relief" },
+  { name: "Funeral" },
+  { name: "Utility Bills" }
 ];
 
 export const theme = {

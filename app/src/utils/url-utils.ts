@@ -17,18 +17,14 @@ export function getPostUrlBySlug(slug: string): string {
 }
 
 export function getTagUrl(tag: string): string {
-	if (!tag) return url("/archive/");
-	return url(`/archive/?tag=${encodeURIComponent(tag.trim())}`);
+	if (!tag) return url("/tags/");
+	return url(`/tag/${tag.toLowerCase().replace(/\\s+/g, '-')}/`);
 }
 
 export function getCategoryUrl(category: string | null): string {
-	if (
-		!category ||
-		category.trim() === "" ||
-		category.trim().toLowerCase() === i18n(I18nKey.uncategorized).toLowerCase()
-	)
-		return url("/archive/?uncategorized=true");
-	return url(`/archive/?category=${encodeURIComponent(category.trim())}`);
+	if (!category || category.trim() === "")
+		return url("/categories/");
+	return url(`/category/${category.toLowerCase().replace(/\\s+/g, '-')}/`);
 }
 
 export function getDir(path: string): string {
