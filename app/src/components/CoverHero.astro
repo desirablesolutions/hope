@@ -2,14 +2,10 @@
 import { Icon } from "astro-icon/components";
 import { url } from "../utils/url-utils";
 import { siteInfo } from "../configs/site";
-import GlobeCanvas from "./UI/GlobeCanvas.astro";
 ---
 
 <header class="w-full mb-12 pointer-events-auto">
   <div class="skeuo-card hero-card w-full p-8 md:p-12 relative overflow-hidden">
-
-    <!-- Noise / grain texture -->
-    <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.04] pointer-events-none rounded-[20px]"></div>
 
     <!-- Corner gradient accents -->
     <div class="absolute top-0 left-0 w-64 h-64 bg-gradient-to-br from-[#2E4032]/20 to-transparent rounded-tl-[20px] pointer-events-none"></div>
@@ -17,21 +13,21 @@ import GlobeCanvas from "./UI/GlobeCanvas.astro";
 
     <div class="relative z-10 flex flex-col md:flex-row gap-8 lg:gap-12 items-center">
 
-      <!-- ── Left: HOPE Acronym + CTAs ── -->
-      <div class="w-full md:w-[58%] flex flex-col gap-5">
+      <!-- Left: HOPE Acronym + CTAs -->
+      <div class="w-full md:w-[55%] flex flex-col gap-5">
 
-        <div class="flex flex-col leading-[0.88] tracking-tighter">
-          <h1 class="text-[clamp(2.8rem,7.5vw,5.5rem)] font-serif italic">
-            <span class="premium-text-gradient">H</span><span class="text-[var(--color-text)]/85">elp</span>
+        <div class="hope-acronym flex flex-col leading-[0.88] tracking-tighter">
+          <h1 class="hope-letter-line text-[clamp(2.8rem,7.5vw,5.5rem)] font-serif italic">
+            <span class="hope-letter" data-letter="H">H</span><span class="hope-rest">elp</span>
           </h1>
-          <h1 class="text-[clamp(2.8rem,7.5vw,5.5rem)] font-serif italic">
-            <span class="premium-text-gradient">O</span><span class="text-[var(--color-text)]/85">ther</span>
+          <h1 class="hope-letter-line text-[clamp(2.8rem,7.5vw,5.5rem)] font-serif italic">
+            <span class="hope-letter" data-letter="O">O</span><span class="hope-rest">ther</span>
           </h1>
-          <h1 class="text-[clamp(2.8rem,7.5vw,5.5rem)] font-serif italic">
-            <span class="premium-text-gradient">P</span><span class="text-[var(--color-text)]/85">eople</span>
+          <h1 class="hope-letter-line text-[clamp(2.8rem,7.5vw,5.5rem)] font-serif italic">
+            <span class="hope-letter" data-letter="P">P</span><span class="hope-rest">eople</span>
           </h1>
-          <h1 class="text-[clamp(2.8rem,7.5vw,5.5rem)] font-serif italic">
-            <span class="premium-text-gradient">E</span><span class="text-[var(--color-text)]/85">xist</span>
+          <h1 class="hope-letter-line text-[clamp(2.8rem,7.5vw,5.5rem)] font-serif italic">
+            <span class="hope-letter" data-letter="E">E</span><span class="hope-rest">xist</span>
           </h1>
         </div>
 
@@ -56,14 +52,17 @@ import GlobeCanvas from "./UI/GlobeCanvas.astro";
         </div>
       </div>
 
-      <!-- ── Right: Rotating Globe ── -->
-      <div class="w-full md:w-[42%] flex justify-center items-center py-4">
-        <GlobeCanvas />
+      <!-- Right: Rotating Globe -->
+      <div class="w-full md:w-[45%] flex justify-center items-center" style="min-height: 280px;">
+        <div id="globe-mount" class="globe-container" aria-hidden="true">
+          <canvas id="globe-canvas"></canvas>
+          <div class="globe-hint">drag to rotate</div>
+        </div>
       </div>
     </div>
 
-    <!-- ── Meta Bar ── -->
-    <div class="relative z-10 flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-8 pt-5 border-t border-white/[0.05]">
+    <!-- Meta Bar -->
+    <div class="relative z-10 flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-8 pt-5 border-t border-[var(--color-text)]/[0.06]">
       <span class="text-[9px] font-mono text-[var(--color-text)]/25 bg-black/15 px-2 py-0.5 rounded">
         mach v{siteInfo.version}
       </span>
@@ -83,14 +82,169 @@ import GlobeCanvas from "./UI/GlobeCanvas.astro";
 </header>
 
 <style>
-  /* Hero card with hover: subtle blur of the background through medium radius */
-  .hero-card {
-    transition: box-shadow 0.4s ease, border-color 0.4s ease;
-  }
+  .hero-card { transition: box-shadow 0.4s ease, border-color 0.4s ease; }
   .hero-card:hover {
-    box-shadow:
-      0 16px 64px rgba(0, 0, 0, 0.35),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    border-color: rgba(212, 165, 116, 0.12);
+    box-shadow: 0 16px 64px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+    border-color: rgba(212,165,116,0.12);
+  }
+
+  /* ── HOPE Letter Styling ─────────────────── */
+  .hope-letter {
+    display: inline-block;
+    background: linear-gradient(135deg, #D4A574 0%, #8C3F23 50%, #2E4032 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    cursor: default;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: drop-shadow(0 0 0px transparent);
+  }
+
+  .hope-letter:hover {
+    filter: drop-shadow(0 0 12px rgba(212,165,116,0.5)) drop-shadow(0 0 4px rgba(140,63,35,0.35));
+    transform: scale(1.08) translateY(-2px);
+    background: linear-gradient(135deg, #E8C9A0 0%, #D4A574 40%, #8C3F23 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  /* Glassy shimmer on idle — subtle animation */
+  .hope-letter::after {
+    content: attr(data-letter);
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      120deg,
+      transparent 30%,
+      rgba(255,255,255,0.15) 50%,
+      transparent 70%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% 100%;
+    animation: shimmer 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .hope-rest {
+    color: var(--color-text);
+    opacity: 0.85;
+  }
+
+  .hope-letter-line {
+    transition: transform 0.3s ease;
+  }
+  .hope-letter-line:hover {
+    transform: translateX(4px);
+  }
+
+  /* ── Globe ─────────────────────── */
+  .globe-container {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 1/1;
+    cursor: grab;
+    user-select: none;
+    margin: 0 auto;
+  }
+  .globe-container:active { cursor: grabbing; }
+  #globe-canvas {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50%;
+    display: block;
+    filter: drop-shadow(0 0 28px rgba(140,63,35,0.3));
+  }
+  .globe-hint {
+    position: absolute;
+    bottom: -1.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    opacity: 0.2;
+    pointer-events: none;
+    white-space: nowrap;
   }
 </style>
+
+<script>
+// Three.js Globe — loaded inline as module
+(async () => {
+  const container = document.getElementById('globe-mount');
+  const canvas = document.getElementById('globe-canvas') as HTMLCanvasElement;
+  if (!container || !canvas) return;
+
+  let THREE: any;
+  try {
+    THREE = await import('https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js');
+  } catch {
+    // Fallback: show a static cross symbol
+    container.innerHTML = '<div style="font-size:8rem;opacity:0.15;text-align:center;line-height:1;font-family:serif;color:#8C3F23;">✠</div>';
+    return;
+  }
+
+  const W = container.clientWidth || 300;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(W, W);
+  renderer.setClearColor(0x000000, 0);
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.z = 2.6;
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  const sun = new THREE.DirectionalLight(0xffd4a0, 1.4);
+  sun.position.set(3, 2, 4);
+  scene.add(sun);
+
+  const geo = new THREE.SphereGeometry(1, 64, 64);
+  const loader = new THREE.TextureLoader();
+
+  let globe: any;
+  try {
+    const tex = await loader.loadAsync('https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_atmos_2048.jpg');
+    globe = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({ map: tex, shininess: 18, specular: new THREE.Color(0x4488aa) }));
+  } catch {
+    globe = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({ color: 0x4a7c5e, wireframe: true }));
+  }
+  scene.add(globe);
+
+  // Atmosphere
+  const atm = new THREE.Mesh(
+    new THREE.SphereGeometry(1.03, 64, 64),
+    new THREE.MeshPhongMaterial({ color: 0x8CC8E8, transparent: true, opacity: 0.12, side: THREE.BackSide })
+  );
+  scene.add(atm);
+
+  // Drag
+  let dragging = false, px = 0, py = 0, vx = 0, vy = 0;
+  const auto = 0.0018;
+
+  canvas.addEventListener('pointerdown', e => { dragging = true; px = e.clientX; py = e.clientY; vx = vy = 0; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => { if (!dragging) return; vx = (e.clientX - px) * 0.008; vy = (e.clientY - py) * 0.008; globe.rotation.y += vx; globe.rotation.x += vy; px = e.clientX; py = e.clientY; });
+  canvas.addEventListener('pointerup', () => dragging = false);
+  canvas.addEventListener('pointercancel', () => dragging = false);
+
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!dragging) { vx *= 0.92; vy *= 0.92; globe.rotation.y += auto + vx; globe.rotation.x += vy; globe.rotation.x = Math.max(-0.4, Math.min(0.4, globe.rotation.x)); }
+    renderer.render(scene, camera);
+  }
+  tick();
+
+  const ro = new ResizeObserver(() => { const w = container.clientWidth || 300; renderer.setSize(w, w); camera.aspect = 1; camera.updateProjectionMatrix(); });
+  ro.observe(container);
+})();
+</script>

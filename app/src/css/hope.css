@@ -16,13 +16,24 @@
 
 :root.dark {
     /* DARK MODE Palettes */
-    --color-bg: #1B1E1C; /* Deep brownish black / Forest shadow */
-    --color-text: #E8E4D9; /* Dusty silver/parchment */
+    --color-bg: #1B1E1C;
+    --color-text: #F0EDE6; /* Pure warm white — maximum readability */
     --color-glass-bg: rgba(20, 24, 21, 0.65);
     --color-glass-border: rgba(232, 228, 217, 0.15);
     
     --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.5);
     --shadow-glow: 0 0 20px rgba(140, 63, 35, 0.4);
+}
+
+/* Force white text everywhere in dark mode */
+.dark body,
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6,
+.dark p, .dark span, .dark a, .dark li, .dark label, .dark div {
+    color: var(--color-text);
+}
+.dark .prose, .dark .prose p, .dark .prose h1, .dark .prose h2,
+.dark .prose h3, .dark .prose h4, .dark .prose strong {
+    color: var(--color-text) !important;
 }
 
 body.hope-theme {

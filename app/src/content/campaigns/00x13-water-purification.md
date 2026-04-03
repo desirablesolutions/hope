@@ -6,7 +6,7 @@ walletAddress: "0x2F51A3c7a2B11BdA91Cd6f082eD23A001B4c92e1"
 signature: "0xd9cf...8a1b [VERIFIED EDGE SIG]"
 goalUsd: 8200
 priority: "High"
-topics: ["Water Security", "Infrastructure"]
+topics: ["Water Security", "Infrastructure", "Environmental Justice", "Community Resilience"]
 verifiedBy: ["CWN", "TXFC"]
 ledger:
   - item: "Reverse Osmosis Commercial Units (x3)"

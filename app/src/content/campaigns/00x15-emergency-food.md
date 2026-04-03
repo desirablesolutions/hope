@@ -6,7 +6,7 @@ walletAddress: "0xBb5a6Cd7E8F90a1b2c3d4e5f6A7b8c9d0e1f2a3b"
 signature: "0xa1b2...c3d4 [VERIFIED EDGE SIG]"
 goalUsd: 9500
 priority: "High"
-topics: ["Food Security", "Logistics"]
+topics: ["Food Security", "Logistics", "Mutual Aid", "Poverty Relief", "Supply Chain"]
 verifiedBy: ["AERO", "GRN"]
 ledger:
   - item: "MRE Pallets (5,000 units)"

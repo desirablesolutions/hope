@@ -6,7 +6,7 @@ walletAddress: "0x71C7656EC7ab88b098defB751B7401B5f6d8976F"
 signature: "0x5c4f2...3a9b1"
 goalUsd: 5000
 priority: "Critical"
-topics: ["Medical", "Emergency"]
+topics: ["Medical", "Emergency", "Hospital Crisis", "Healthcare Access", "Community Health"]
 verifiedBy: ["MSF", "RC"]
 isPinned: true
 ledger:

@@ -3,34 +3,30 @@ import { Icon } from "astro-icon/components";
 import { profileConfig } from "../../config";
 import { socialLinks } from "../../configs/site";
 import { url } from "../../utils/url-utils";
-import ImageWrapper from "../misc/ImageWrapper.astro";
-
-const config = profileConfig;
 ---
 <div class="skeuo-card p-4">
-    <!-- Avatar with animated hover -->
+    <!-- Cross Logo — 3D Y-axis rotate on hover -->
     <a aria-label="Go to About Page" href={url('/about/')}
-       class="group block relative mx-auto mt-1 lg:mx-0 lg:mt-0 mb-4
-       max-w-[12rem] lg:max-w-none overflow-hidden rounded-2xl active:scale-95 transition-transform duration-300">
-        <div class="absolute transition-all duration-300 pointer-events-none group-hover:bg-black/30 group-active:bg-black/50
-        w-full h-full z-50 flex items-center justify-center">
-            <Icon name="fa6-regular:address-card"
-                  class="transition-all duration-300 opacity-0 scale-90 group-hover:scale-100 group-hover:opacity-100 text-white text-4xl drop-shadow-lg">
-            </Icon>
+       class="cross-logo-wrap block mx-auto mt-1 lg:mx-0 lg:mt-0 mb-4 max-w-[10rem] lg:max-w-none">
+        <div class="cross-logo-inner">
+            <span class="cross-logo-glyph">✠</span>
         </div>
-        <ImageWrapper src={config.avatar || ""} alt="Profile Image" class="mx-auto lg:w-full h-full lg:mt-0 transition-transform duration-500 group-hover:scale-105"></ImageWrapper>
     </a>
 
     <div class="px-2">
-        <!-- Name -->
-        <div class="font-bold text-xl text-center mb-1 text-[var(--color-text)] font-serif transition">{config.name}</div>
+        <!-- Welcome greeting (not personal name) -->
+        <div class="font-bold text-lg text-center mb-1 text-[var(--color-text)] font-serif italic transition">
+            Welcome to HOPE
+        </div>
         <div class="h-1 w-8 bg-gradient-to-r from-[#8C3F23] to-[#2E4032] mx-auto rounded-full mb-2"></div>
-        <div class="text-center text-[var(--color-text)]/50 text-sm mb-4 transition">{config.bio}</div>
+        <div class="text-center text-[var(--color-text)]/50 text-sm mb-4 leading-relaxed transition">
+            A zero-fee, peer-to-peer platform for connecting people in urgent need with verified community support. No intermediaries. No barriers.
+        </div>
 
-        <!-- Social Links (7+ platforms) -->
+        <!-- Social Links -->
         <div class="flex flex-wrap gap-2 justify-center mb-4">
             {socialLinks.map(item => (
-                <a rel="me" aria-label={item.name} href={item.url} target="_blank" 
+                <a rel="me" aria-label={item.name} href={item.url} target="_blank"
                    class="w-9 h-9 rounded-xl flex items-center justify-center text-[var(--color-text)]/50 hover:text-[#D4A574] hover:bg-white/[0.08] transition-all duration-200 active:scale-90"
                    title={item.name}>
                     <Icon name={item.icon} class="text-[1.1rem]" />
@@ -46,19 +42,18 @@ const config = profileConfig;
     </div>
 
     <!-- Sponsor / Social Proof Accordion -->
-    <div class="mt-4 border-t border-white/[0.06] pt-3">
+    <div class="mt-4 border-t border-[var(--color-text)]/[0.06] pt-3">
         <div class="skeuo-accordion-trigger" id="proof-accordion-trigger" aria-expanded="false">
             <span class="text-xs font-bold text-[var(--color-text)]/40 uppercase tracking-widest">Verified References</span>
             <Icon name="fa6-solid:chevron-down" class="arrow text-xs text-[var(--color-text)]/30" />
         </div>
         <div id="proof-accordion-panel" class="skeuo-accordion overflow-hidden" style="max-height: 0;">
             <div class="pt-3 space-y-3">
-                <!-- Reference avatars (placeholders for real data) -->
                 <a href="#" class="flex items-center gap-3 p-2 rounded-xl hover:bg-white/[0.04] transition-colors group">
                     <div class="skeuo-indicator active"></div>
                     <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#8C3F23] to-[#2E4032] flex items-center justify-center text-white text-xs font-bold font-serif shadow-md">AD</div>
                     <div>
-                        <div class="text-xs font-bold text-[var(--color-text)]/70 group-hover:text-white transition">Arepo Desir</div>
+                        <div class="text-xs font-bold text-[var(--color-text)]/70 group-hover:text-[var(--color-text)] transition">Arepo Desir</div>
                         <div class="text-[9px] text-[var(--color-text)]/30">Creator • Verified</div>
                     </div>
                 </a>
@@ -66,7 +61,7 @@ const config = profileConfig;
                     <div class="skeuo-indicator pending"></div>
                     <div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center text-white text-xs font-bold shadow-md">?</div>
                     <div>
-                        <div class="text-xs font-bold text-[var(--color-text)]/70 group-hover:text-white transition">Become a Sponsor</div>
+                        <div class="text-xs font-bold text-[var(--color-text)]/70 group-hover:text-[var(--color-text)] transition">Become a Sponsor</div>
                         <div class="text-[9px] text-[var(--color-text)]/30">Verify & Endorse</div>
                     </div>
                 </a>
@@ -74,6 +69,55 @@ const config = profileConfig;
         </div>
     </div>
 </div>
+
+<style>
+  .cross-logo-wrap {
+    perspective: 600px;
+    display: flex;
+    justify-content: center;
+  }
+  .cross-logo-inner {
+    width: 100%;
+    aspect-ratio: 4/3;
+    max-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(140,63,35,0.12) 0%, rgba(46,64,50,0.08) 100%);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    border: 1px solid rgba(212,165,116,0.15);
+    box-shadow:
+      0 6px 20px rgba(0,0,0,0.15),
+      inset 0 1px 0 rgba(255,255,255,0.1);
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+  .cross-logo-inner:hover {
+    transform: rotateY(25deg) scale(1.03);
+    box-shadow:
+      0 12px 40px rgba(140,63,35,0.25),
+      inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+  .cross-logo-glyph {
+    font-size: 5rem;
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-style: italic;
+    background: linear-gradient(135deg, #D4A574 0%, #8C3F23 40%, #2E4032 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    filter: drop-shadow(0 2px 8px rgba(140,63,35,0.3));
+    transition: filter 0.4s, transform 0.4s;
+  }
+  .cross-logo-inner:hover .cross-logo-glyph {
+    filter: drop-shadow(0 0 16px rgba(212,165,116,0.5)) drop-shadow(0 4px 12px rgba(140,63,35,0.4));
+    transform: scale(1.1);
+  }
+</style>
 
 <script>
 function initProfileCard() {
@@ -86,21 +130,19 @@ function initProfileCard() {
             panel.style.maxHeight = isOpen ? "0" : `${panel.scrollHeight}px`;
         };
     }
-
     const shareBtn = document.getElementById("share-site-btn");
     if (shareBtn) {
         shareBtn.onclick = async () => {
             if (navigator.share) {
-                try {
-                    await navigator.share({ title: "HOPE", text: "Help Our People Exist", url: window.location.href });
-                } catch {}
+                try { await navigator.share({ title: "HOPE", text: "Help Other People Exist", url: window.location.href }); } catch {}
             } else {
                 await navigator.clipboard.writeText(window.location.href);
                 shareBtn.textContent = "Link copied!";
-                setTimeout(() => { shareBtn.innerHTML = '<span class="flex items-center gap-2"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 448 512"><path d="..."/></svg>Share this page</span>'; }, 2000);
+                setTimeout(() => { shareBtn.innerHTML = '<span class="flex items-center gap-2">Share this page</span>'; }, 2000);
             }
         };
     }
 }
 initProfileCard();
+document.addEventListener('astro:after-swap', initProfileCard);
 </script>

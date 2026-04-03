@@ -6,7 +6,7 @@ walletAddress: "0x1A2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b"
 signature: "0xe5f6...7g8h [VERIFIED EDGE SIG]"
 goalUsd: 24500
 priority: "Critical"
-topics: ["Shelter", "Disaster Relief"]
+topics: ["Shelter", "Disaster Relief", "Emergency Housing", "Unhoused Support", "Climate Crisis"]
 verifiedBy: ["ARC", "TXFC"]
 ledger:
   - item: "Modular Framing Materials (Lumber/Steel)"

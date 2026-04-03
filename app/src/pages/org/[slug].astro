@@ -1,0 +1,179 @@
+---
+import MainGridLayout from "../../layouts/MainGridLayout.astro";
+import { Icon } from "astro-icon/components";
+import { url } from "../../utils/url-utils";
+
+export function getStaticPaths() {
+    const orgData: Record<string, any> = {
+        msf: {
+            name: 'Doctors Without Borders', short: 'MSF', type: 'Medical Verification', icon: 'fa6-solid:staff-snake', color: '#e74c3c',
+            description: 'Médecins Sans Frontières provides independent, impartial medical humanitarian assistance. On HOPE, MSF field officers verify medical supply, evacuation, and pharmaceutical requests through cryptographic co-signing.',
+            services: ['Medical Supply Verification', 'Field Hospital Endorsement', 'Evacuation Coordination', 'Pharmaceutical Need Assessment'],
+            contact: { email: 'verify@msf.org', phone: '+1-212-679-6800', website: 'https://msf.org' },
+            lastUpdated: '2026-03-28', status: 'Active', reviewCount: 47,
+            reviews: [
+                { author: 'Dr. Sarah Chen', rating: 5, text: 'MSF verified our portable ultrasound request within 4 hours.', date: '2026-03-24' },
+                { author: 'Ranger Alpha', rating: 5, text: 'Critical evac request co-signed immediately. Lifesaving.', date: '2026-03-23' },
+            ],
+            resources: ['Emergency Medical Guidelines (WHO)', 'Field Surgery Manual', 'Trauma Kit Standards'],
+        },
+        arc: {
+            name: 'American Red Cross', short: 'ARC', type: 'Shelter & Disaster Verification', icon: 'fa6-solid:house-medical', color: '#3498db',
+            description: 'The American Red Cross verifies shelter, housing, and disaster relief requests. Local chapter managers co-sign after on-site needs assessment.',
+            services: ['Shelter Assessment', 'Disaster Relief Coordination', 'Temporary Housing Endorsement', 'Emergency Supply Verification'],
+            contact: { email: 'partnerships@redcross.org', phone: '+1-800-733-2767', website: 'https://redcross.org' },
+            lastUpdated: '2026-03-30', status: 'Active', reviewCount: 31,
+            reviews: [
+                { author: 'Hayes, D4 Engineer', rating: 5, text: 'Rapid assessment for our shelter rebuild. Professional and compassionate.', date: '2026-03-26' },
+            ],
+            resources: ['Shelter Design Standards', 'Disaster Preparedness Guide', 'FEMA Coordination Handbook'],
+        },
+        cwn: {
+            name: 'ClearWater NGO', short: 'CWN', type: 'Water & Environmental Verification', icon: 'fa6-solid:glass-water', color: '#1abc9c',
+            description: 'ClearWater NGO specializes in water security and environmental infrastructure.',
+            services: ['Water System Verification', 'Environmental Impact Assessment', 'Sanitation Endorsement', 'Well-Drilling Oversight'],
+            contact: { email: 'info@clearwaterngo.org', phone: '+1-555-CLEAN-H2O', website: 'https://clearwaterngo.org' },
+            lastUpdated: '2026-03-25', status: 'Active', reviewCount: 12,
+            reviews: [
+                { author: 'Commander Miller', rating: 4, text: 'Thorough verification of our RO units. Documentation was excellent.', date: '2026-03-24' },
+            ],
+            resources: ['WHO Water Quality Standards', 'RO System Specs', 'Community Water Management Guide'],
+        },
+        aero: {
+            name: 'AeroDrop DAO', short: 'AERO', type: 'Logistics & Supply Chain Verification', icon: 'fa6-solid:plane-departure', color: '#8e44ad',
+            description: 'Decentralized autonomous logistics network for remote/inaccessible locations using on-chain tracking.',
+            services: ['Cargo Drone Contracts', 'Supply Chain Tracking', 'Remote Delivery Verification', 'On-chain Manifest Logging'],
+            contact: { email: 'ops@aerodrop.dao', phone: 'N/A (DAO)', website: 'https://aerodrop.dao' },
+            lastUpdated: '2026-04-01', status: 'Active', reviewCount: 8,
+            reviews: [],
+            resources: ['Drone Delivery Safety Protocols', 'DAO Governance Docs'],
+        },
+        txfc: {
+            name: 'Texas Freight Co-op', short: 'TXFC', type: 'Ground Transport Verification', icon: 'fa6-solid:truck', color: '#2ecc71',
+            description: 'Regional freight cooperative providing overland supply delivery verification with manifest tracking.',
+            services: ['Freight Manifest Verification', 'Proof of Delivery', 'Heavy Equipment Transport', 'Cold Chain Logistics'],
+            contact: { email: 'dispatch@txfc.coop', phone: '+1-800-555-TXFC', website: 'https://txfc.coop' },
+            lastUpdated: '2026-03-27', status: 'Active', reviewCount: 19,
+            reviews: [
+                { author: 'Miller, RG Outpost', rating: 5, text: 'Heavy freight delivered on time. Excellent documentation.', date: '2026-03-25' },
+            ],
+            resources: ['DOT Freight Guidelines', 'Cooperative Bylaws', 'Supply Chain Security Handbook'],
+        },
+        grn: {
+            name: 'Global RescueNet', short: 'GRN', type: 'Emergency Evacuation Verification', icon: 'fa6-solid:truck-medical', color: '#e67e22',
+            description: 'International emergency response network verifying evacuation, rescue, and emergency transport requests.',
+            services: ['Evacuation Authorization', 'Emergency Transport Verification', 'Crisis Assessment', 'Cross-Border Coordination'],
+            contact: { email: 'command@rescuenet.global', phone: '+44-20-7946-0958', website: 'https://rescuenet.global' },
+            lastUpdated: '2026-04-02', status: 'Active', reviewCount: 24,
+            reviews: [
+                { author: 'Ranger Alpha', rating: 5, text: 'GRN co-signed our helivac within the hour. Incredible response.', date: '2026-03-23' },
+            ],
+            resources: ['Emergency Evacuation Protocols', 'Field Communication Standards', 'Triage Assessment Guide'],
+        },
+    };
+
+    return Object.keys(orgData).map(slug => ({ params: { slug }, props: { org: orgData[slug], slug } }));
+}
+
+const { org } = Astro.props;
+---
+
+<MainGridLayout title={`${org.name} | HOPE Resources`}>
+    <div class="py-8 space-y-5">
+
+        <!-- Header Card -->
+        <div class="skeuo-card p-6 md:p-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-[3px]" style={`background: ${org.color};`}></div>
+            <div class="flex items-start gap-4 mb-4">
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0"
+                     style={`background: ${org.color}15; color: ${org.color};`}>
+                    <Icon name={org.icon} />
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-2xl md:text-3xl font-bold font-serif italic text-[var(--color-text)]">{org.name}</h1>
+                        <span class="skeuo-tag text-xs">{org.short}</span>
+                        <span class="skeuo-tag text-[9px] py-0 px-2" style={`background:${org.color}15;color:${org.color};border-color:${org.color}30;`}>{org.status}</span>
+                    </div>
+                    <p class="text-sm text-[var(--color-text)]/40 mt-1">{org.type}</p>
+                </div>
+            </div>
+            <p class="text-[var(--color-text)]/60 text-sm leading-relaxed">{org.description}</p>
+            <div class="text-[9px] text-[var(--color-text)]/20 font-mono mt-4">Last updated: {org.lastUpdated}</div>
+        </div>
+
+        <!-- Services + Contact Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="skeuo-card p-5">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-[var(--color-text)]/35 mb-3">Services Offered</h3>
+                <ul class="space-y-2">
+                    {org.services.map((s: string) => (
+                        <li class="flex items-center gap-2 text-sm text-[var(--color-text)]/70">
+                            <Icon name="fa6-solid:check" class="text-green-400 text-[0.6rem] flex-shrink-0" />
+                            {s}
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            <div class="skeuo-card p-5">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-[var(--color-text)]/35 mb-3">Contact Information</h3>
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-center gap-2 text-[var(--color-text)]/60">
+                        <Icon name="fa6-solid:envelope" class="text-[#D4A574] text-xs" />
+                        <a href={`mailto:${org.contact.email}`} class="hover:text-[#D4A574] transition-colors">{org.contact.email}</a>
+                    </div>
+                    <div class="flex items-center gap-2 text-[var(--color-text)]/60">
+                        <Icon name="fa6-solid:phone" class="text-[#D4A574] text-xs" />
+                        <span>{org.contact.phone}</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-[var(--color-text)]/60">
+                        <Icon name="fa6-solid:globe" class="text-[#D4A574] text-xs" />
+                        <a href={org.contact.website} target="_blank" rel="noopener" class="hover:text-[#D4A574] transition-colors">{org.contact.website}</a>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-[var(--color-text)]/[0.06]">
+                    <div class="flex items-center gap-2 text-[9px] text-[var(--color-text)]/25 font-mono">
+                        <span class="skeuo-indicator active" style="width:6px;height:6px;"></span>
+                        {org.reviewCount} verifications completed
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews -->
+        {org.reviews.length > 0 && (
+            <div class="skeuo-card p-5">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-[var(--color-text)]/35 mb-4">Verification Reviews</h3>
+                <div class="space-y-3">
+                    {org.reviews.map((r: any) => (
+                        <div class="p-3 rounded-xl bg-[var(--color-text)]/[0.03] border border-[var(--color-text)]/[0.04]">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="text-amber-400 text-xs">{'★'.repeat(r.rating)}{'☆'.repeat(5-r.rating)}</span>
+                                <span class="text-[9px] text-[var(--color-text)]/30 font-mono ml-auto">{r.date}</span>
+                            </div>
+                            <p class="text-sm text-[var(--color-text)]/60 italic">"{r.text}"</p>
+                            <p class="text-[10px] text-[var(--color-text)]/30 mt-1">— {r.author}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        )}
+
+        <!-- Resources -->
+        <div class="skeuo-card p-5">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-[var(--color-text)]/35 mb-3">Related Resources</h3>
+            <div class="flex flex-wrap gap-2">
+                {org.resources.map((r: string) => (
+                    <span class="skeuo-tag text-xs">{r}</span>
+                ))}
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href={url('/orgs/')} class="skeuo-btn-ghost text-sm text-[var(--color-text)]/40 hover:text-[#D4A574] px-6 py-2.5 rounded-xl inline-flex items-center gap-2">
+                <Icon name="fa6-solid:arrow-left" class="text-[0.7rem]" /> All Resources
+            </a>
+        </div>
+    </div>
+</MainGridLayout>

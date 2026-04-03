@@ -75,7 +75,7 @@ export const theme = {
 
 export const siteInfo = {
   name: "HOPE",
-  fullName: "Help Our People Excel",
+  fullName: "Help Other People Exist",
   version: "0.1.0-mach",
   tagline: "Helping Other People Exist",
   author: "Arepo Desir",

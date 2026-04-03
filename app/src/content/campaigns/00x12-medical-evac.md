@@ -6,7 +6,7 @@ walletAddress: "0x89205A3A3b2A69De6Dbf7f01ED13B2108B2c43e7"
 signature: "0xa2b4...3f4e [VERIFIED EDGE SIG]"
 goalUsd: 15400
 priority: "Critical"
-topics: ["Evacuation", "Medical"]
+topics: ["Evacuation", "Medical", "Life-Threatening", "Trans Healthcare", "Disability Access"]
 verifiedBy: ["MSF", "GRN"]
 ledger:
   - item: "Helivac Charter Fees"

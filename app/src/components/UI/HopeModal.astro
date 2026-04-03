@@ -1,0 +1,140 @@
+---
+/**
+ * HopeModal.astro — Unified modal system for HOPE
+ * 
+ * Usage: Add data-modal-open="modalId" to any trigger button.
+ *        Add data-modal-close="modalId" inside the modal to close.
+ *        The modal will be ESC-closable, backdrop-click closable, mobile-first.
+ *
+ * Example:
+ *   <button data-modal-open="give-modal">Give</button>
+ *   <HopeModal id="give-modal" title="Give to HOPE">
+ *     ...content...
+ *   </HopeModal>
+ */
+
+interface Props {
+    id: string;
+    title?: string;
+    subtitle?: string;
+    emoji?: string;
+}
+
+const { id, title, subtitle, emoji = '🤲' } = Astro.props;
+---
+
+<div id={id} class="hope-modal-overlay" role="dialog" aria-modal="true" aria-labelledby={`${id}-title`} data-modal-id={id}>
+    <div class="hope-modal-content skeuo-card">
+        <button class="hope-modal-close" data-modal-close={id} aria-label="Close">&times;</button>
+        {emoji && <div class="hope-modal-emoji">{emoji}</div>}
+        {title && <h3 id={`${id}-title`} class="hope-modal-title">{title}</h3>}
+        {subtitle && <p class="hope-modal-subtitle">{subtitle}</p>}
+        <div class="hope-modal-body">
+            <slot />
+        </div>
+    </div>
+</div>
+
+<style>
+    .hope-modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 300;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background: rgba(0,0,0,0.55);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+    }
+    .hope-modal-overlay.open {
+        display: flex;
+        opacity: 1;
+    }
+    .hope-modal-content {
+        position: relative;
+        max-width: 420px;
+        width: 100%;
+        padding: 2rem;
+        animation: modal-slide-in 0.3s cubic-bezier(0.4,0,0.2,1) both;
+    }
+    @keyframes modal-slide-in {
+        from { opacity: 0; transform: scale(0.94) translateY(12px); }
+        to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .hope-modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        width: 2rem;
+        height: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        font-size: 1.25rem;
+        color: var(--color-text);
+        opacity: 0.4;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .hope-modal-close:hover { opacity: 1; background: rgba(255,255,255,0.08); }
+    .hope-modal-emoji { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .hope-modal-title { font-size: 1.25rem; font-weight: 700; font-family: 'Libre Baskerville', serif; color: var(--color-text); margin-bottom: 0.25rem; }
+    .hope-modal-subtitle { font-size: 0.75rem; color: var(--color-text); opacity: 0.35; margin-bottom: 1.5rem; }
+    .hope-modal-body { width: 100%; }
+</style>
+
+<script>
+function initModals() {
+    // Open buttons
+    document.querySelectorAll<HTMLElement>('[data-modal-open]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-modal-open');
+            const modal = document.querySelector<HTMLElement>(`[data-modal-id="${id}"]`);
+            if (modal) { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+        });
+    });
+
+    // Close buttons
+    document.querySelectorAll<HTMLElement>('[data-modal-close]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-modal-close');
+            closeModal(id);
+        });
+    });
+
+    // Backdrop click
+    document.querySelectorAll<HTMLElement>('.hope-modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeModal(overlay.getAttribute('data-modal-id'));
+        });
+    });
+
+    // ESC key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            document.querySelectorAll<HTMLElement>('.hope-modal-overlay.open').forEach(m => {
+                closeModal(m.getAttribute('data-modal-id'));
+            });
+        }
+    });
+}
+
+function closeModal(id: string | null) {
+    if (!id) return;
+    const modal = document.querySelector<HTMLElement>(`[data-modal-id="${id}"]`);
+    if (modal) {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+}
+
+initModals();
+document.addEventListener('astro:after-swap', initModals);
+</script>
