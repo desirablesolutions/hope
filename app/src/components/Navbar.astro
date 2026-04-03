@@ -1,203 +1,369 @@
 ---
 import { Icon } from "astro-icon/components";
 import { navBarConfig, siteConfig } from "../config";
-import { navLinks } from "../configs/site";
 import { LinkPresets } from "../constants/link-presets";
 import { LinkPreset, type NavBarLink } from "../types/config";
 import { url } from "../utils/url-utils";
-
 import NavMenuPanel from "./widget/NavMenuPanel.astro";
-
-const className = Astro.props.class;
 
 let links: NavBarLink[] = navBarConfig.links.map(
   (item: NavBarLink | LinkPreset): NavBarLink => {
-    if (typeof item === "number") {
-      return LinkPresets[item];
-    }
+    if (typeof item === "number") return LinkPresets[item];
     return item;
   },
 );
 ---
-<div id="navbar" class="skeuo-floating-nav z-50 onload-animation">
-    <div class="max-w-[var(--page-width)] mx-auto h-[4rem] flex items-center justify-between px-4 md:px-6">
-        <!-- Logo -->
-        <a href={url('/')} class="flex items-center gap-2 group transition-all duration-300 hover:scale-[1.02] active:scale-95">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#8C3F23] to-[#2E4032] flex items-center justify-center shadow-lg group-hover:shadow-[0_0_16px_rgba(140,63,35,0.4)] transition-shadow">
-                <Icon name="fa6-solid:cross" class="text-white/90 text-lg" />
-            </div>
-            <span class="text-xl font-bold tracking-tight font-serif italic premium-text-gradient hidden sm:block">
-                {siteConfig.title}
-            </span>
+
+<!-- Floating Navbar -->
+<div id="navbar" class="skeuo-floating-nav onload-animation">
+  <div class="h-[3.5rem] flex items-center justify-between px-4 md:px-6 gap-3">
+
+    <!-- ── LOGO ──────────────────────────────── -->
+    <a href={url('/')} class="flex items-center gap-2.5 group shrink-0" aria-label="HOPE home">
+      <!-- Glassy wordmark badge -->
+      <div class="hope-wordmark">
+        <span>HOPE</span>
+      </div>
+    </a>
+
+    <!-- ── DESKTOP LINKS ─────────────────────── -->
+    <nav class="hidden lg:flex items-center gap-0.5 flex-1 justify-center overflow-x-auto hide-scrollbar">
+      {links.map((l) => (
+        <a
+          aria-label={l.name}
+          href={l.external ? l.url : url(l.url)}
+          target={l.external ? "_blank" : undefined}
+          class="nav-ghost-link text-sm whitespace-nowrap"
+        >
+          {l.name}
+          {l.external && <Icon name="fa6-solid:arrow-up-right-from-square" class="inline ml-1 text-[0.6rem] opacity-40" />}
         </a>
+      ))}
+    </nav>
 
-        <!-- Desktop Nav Links -->
-        <nav class="hidden md:flex items-center gap-1">
-            {links.map((l) => (
-                <a aria-label={l.name} href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null}
-                   class="skeuo-btn-ghost text-sm text-[var(--color-text)]/75 hover:text-[var(--color-text)] transition-all"
-                >
-                    <span class="flex items-center gap-1.5">
-                        {l.name}
-                        {l.external && <Icon name="fa6-solid:arrow-up-right-from-square" class="text-[0.625rem] opacity-40" />}
-                    </span>
-                </a>
-            ))}
-        </nav>
+    <!-- ── RIGHT CONTROLS ────────────────────── -->
+    <div class="flex items-center gap-1.5 shrink-0">
 
-        <!-- Right Controls -->
-        <div class="flex items-center gap-2">
-            <!-- Dark mode toggle -->
-            <button aria-label="Toggle Dark Mode" id="skeuo-theme-toggle"
-                    class="skeuo-darkmode-toggle hidden sm:block">
-                <span class="knob"></span>
-            </button>
+      <!-- Dark/Light Mode Toggle (icon-based) -->
+      <button
+        id="hope-theme-toggle"
+        aria-label="Toggle dark/light mode"
+        class="nav-icon-btn group"
+        title="Toggle theme"
+      >
+        <!-- Sun icon — shown in dark mode, click to go light -->
+        <Icon id="theme-icon-sun" name="fa6-solid:sun" class="text-base text-amber-300/80 group-hover:text-amber-300 transition-all hidden" />
+        <!-- Moon icon — shown in light mode, click to go dark -->
+        <Icon id="theme-icon-moon" name="fa6-solid:moon" class="text-base text-[var(--color-text)]/60 group-hover:text-[var(--color-text)] transition-all" />
+      </button>
 
-            <!-- Wallet Connect Icon -->
-            <button aria-label="Connect Wallet" id="wallet-connect-trigger"
-                    class="w-10 h-10 rounded-xl flex items-center justify-center skeuo-btn-ghost transition-all group">
-                <Icon name="fa6-solid:wallet" class="text-lg text-[var(--color-text)]/60 group-hover:text-[#D4A574] transition-colors" />
-            </button>
+      <!-- Display Settings (color picker) -->
+      {!siteConfig.themeColor.fixed && (
+        <button
+          id="display-settings-switch"
+          aria-label="Display settings"
+          class="nav-icon-btn"
+          title="Color settings"
+        >
+          <Icon name="material-symbols:palette-outline" class="text-[1.15rem] text-[var(--color-text)]/55" />
+        </button>
+      )}
 
-            <!-- Color Picker (display settings) -->
-            {!siteConfig.themeColor.fixed && (
-                <button aria-label="Display Settings" class="w-10 h-10 rounded-xl flex items-center justify-center skeuo-btn-ghost transition-all" id="display-settings-switch">
-                    <Icon name="material-symbols:palette-outline" class="text-xl text-[var(--color-text)]/60" />
-                </button>
-            )}
+      <!-- ❤️🤲 Wallet / Donate CTA -->
+      <button
+        id="wallet-connect-trigger"
+        aria-label="Support a request — connect wallet"
+        class="hope-give-btn"
+        title="Give — Connect Wallet"
+      >
+        <span class="give-emoji" aria-hidden="true">🤲</span>
+        <span class="give-label hidden sm:block">Give</span>
+      </button>
 
-            <!-- Mobile Hamburger -->
-            <button aria-label="Menu" name="Nav Menu" id="nav-menu-switch"
-                    class="w-10 h-10 rounded-xl flex items-center justify-center skeuo-btn-ghost transition-all md:!hidden">
-                <Icon name="material-symbols:menu-rounded" class="text-xl text-[var(--color-text)]/75" />
-            </button>
-        </div>
-
-        <NavMenuPanel links={links}></NavMenuPanel>
+      <!-- Mobile hamburger -->
+      <button
+        id="nav-menu-switch"
+        aria-label="Open navigation menu"
+        class="nav-icon-btn lg:!hidden"
+      >
+        <Icon name="material-symbols:menu-rounded" class="text-xl text-[var(--color-text)]/70" />
+      </button>
     </div>
+
+    <NavMenuPanel links={links} />
+  </div>
 </div>
 
-<!-- Wallet Connect Modal -->
-<div id="wallet-modal" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/60 backdrop-blur-sm">
-    <div class="skeuo-card p-8 max-w-sm w-full mx-4 relative animate-in">
-        <button id="wallet-modal-close" class="absolute top-4 right-4 w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center transition-colors">
-            <Icon name="fa6-solid:xmark" class="text-white/60" />
-        </button>
-        <h3 class="text-xl font-bold font-serif text-white mb-6">Connect Wallet</h3>
-        <div class="space-y-3">
-            <button class="skeuo-btn w-full flex items-center gap-3 px-4 py-3 text-left text-white/80 hover:text-white">
-                <span class="w-8 h-8 rounded-lg bg-orange-500/20 flex items-center justify-center text-orange-400">🦊</span>
-                MetaMask
-            </button>
-            <button class="skeuo-btn w-full flex items-center gap-3 px-4 py-3 text-left text-white/80 hover:text-white">
-                <span class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400">
-                    <Icon name="fa6-solid:link" class="text-sm" />
-                </span>
-                WalletConnect
-            </button>
-            <button class="skeuo-btn w-full flex items-center gap-3 px-4 py-3 text-left text-white/80 hover:text-white">
-                <span class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400">
-                    <Icon name="fa6-solid:coins" class="text-sm" />
-                </span>
-                Coinbase Wallet
-            </button>
-        </div>
-        <p class="text-xs text-gray-500 mt-6 text-center">Your keys, your funds. We never take custody.</p>
+<!-- ── Wallet Modal ─────────────────────────────── -->
+<div id="wallet-modal" class="fixed inset-0 z-[300] hidden items-center justify-center bg-black/60 backdrop-blur-sm">
+  <div class="skeuo-card p-8 max-w-sm w-full mx-4 relative animate-modal-in">
+    <button id="wallet-modal-close" class="absolute top-4 right-4 nav-icon-btn" aria-label="Close">
+      <Icon name="fa6-solid:xmark" class="text-[var(--color-text)]/60" />
+    </button>
+    <div class="text-3xl mb-4">🤲❤️</div>
+    <h3 class="text-xl font-bold font-serif text-[var(--color-text)] mb-1">Give to a Request</h3>
+    <p class="text-xs text-[var(--color-text)]/40 mb-6">Connect your wallet. 100% reaches the person in need — no fees, no middlemen.</p>
+    <div class="space-y-3">
+      <button class="skeuo-btn w-full flex items-center gap-3 px-4 py-3 text-left text-[var(--color-text)]/80 hover:text-[var(--color-text)]">
+        <span class="w-8 h-8 rounded-lg bg-orange-500/20 flex items-center justify-center">🦊</span>
+        MetaMask
+      </button>
+      <button class="skeuo-btn w-full flex items-center gap-3 px-4 py-3 text-left text-[var(--color-text)]/80 hover:text-[var(--color-text)]">
+        <span class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400">
+          <Icon name="fa6-solid:link" class="text-sm" />
+        </span>
+        WalletConnect
+      </button>
+      <button class="skeuo-btn w-full flex items-center gap-3 px-4 py-3 text-left text-[var(--color-text)]/80 hover:text-[var(--color-text)]">
+        <span class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400">
+          <Icon name="fa6-solid:coins" class="text-sm" />
+        </span>
+        Coinbase Wallet
+      </button>
     </div>
+    <p class="text-[10px] text-[var(--color-text)]/25 mt-6 text-center tracking-wide">
+      HOPE never takes custody of your funds.
+    </p>
+  </div>
 </div>
 
 <style>
-    @keyframes animate-in {
-        from { opacity: 0; transform: scale(0.95) translateY(8px); }
-        to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .animate-in {
-        animation: animate-in 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    }
+/* ── Wordmark ─────────────────────────────────── */
+.hope-wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 1rem;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(140, 63, 35, 0.25) 0%,
+    rgba(46, 64, 50, 0.20) 50%,
+    rgba(212, 165, 116, 0.10) 100%
+  );
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(212, 165, 116, 0.25);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+  transition: all 0.3s ease;
+}
+.hope-wordmark:hover {
+  border-color: rgba(212, 165, 116, 0.4);
+  box-shadow:
+    0 6px 24px rgba(140, 63, 35, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.hope-wordmark span {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.12em;
+  background: linear-gradient(135deg, #D4A574 0%, #8C3F23 40%, #2E4032 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+}
+
+/* Light mode wordmark */
+:root:not(.dark) .hope-wordmark {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.4) 100%
+  );
+  border-color: rgba(140, 63, 35, 0.2);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* ── Nav ghost links ──────────────────────────── */
+.nav-ghost-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  color: var(--color-text);
+  opacity: 0.6;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+.nav-ghost-link:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+:root:not(.dark) .nav-ghost-link:hover {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+/* ── Icon buttons ─────────────────────────────── */
+.nav-icon-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.nav-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+:root:not(.dark) .nav-icon-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.07);
+}
+
+/* ── Give / Wallet button ─────────────────────── */
+.hope-give-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  transition: all 0.25s ease;
+  /* Warm coral gradient — readable on both light & dark */
+  background: linear-gradient(135deg, #8C3F23 0%, #B5512D 100%);
+  border: 1px solid rgba(212, 165, 116, 0.35);
+  color: #fff;
+  box-shadow:
+    0 4px 14px rgba(140, 63, 35, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.hope-give-btn:hover {
+  background: linear-gradient(135deg, #a0491f 0%, #C96030 100%);
+  box-shadow:
+    0 6px 22px rgba(140, 63, 35, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+.hope-give-btn:active {
+  transform: translateY(0);
+}
+.give-emoji {
+  font-size: 1rem;
+  line-height: 1;
+}
+.give-label {
+  color: #fff;
+}
+
+/* ── Modal animation ──────────────────────────── */
+@keyframes animate-modal-in {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-modal-in {
+  animation: animate-modal-in 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ── Scrollbar hide ───────────────────────────── */
+.hide-scrollbar { scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
 </style>
 
 <script>
-/* Dark mode toggle */
-function initSkeuoNav() {
-    const themeToggle = document.getElementById("skeuo-theme-toggle");
-    if (themeToggle) {
-        themeToggle.onclick = () => {
-            if (localStorage.theme === 'dark') {
-                document.documentElement.classList.remove('dark');
-                localStorage.theme = 'light';
-            } else {
-                document.documentElement.classList.add('dark');
-                localStorage.theme = 'dark';
-            }
-        };
-    }
+function initHopeNav() {
+  /* ── Dark/Light mode toggle ── */
+  const toggleBtn   = document.getElementById('hope-theme-toggle');
+  const iconSun     = document.getElementById('theme-icon-sun');
+  const iconMoon    = document.getElementById('theme-icon-moon');
 
-    /* Display settings panel */
-    const settingBtn = document.getElementById("display-settings-switch");
-    if (settingBtn) {
-        settingBtn.onclick = () => {
-            const panel = document.getElementById("display-setting");
-            if (panel) panel.classList.toggle("float-panel-closed");
-        };
-    }
+  function applyThemeIcons() {
+    const isDark = document.documentElement.classList.contains('dark');
+    if (iconSun)  iconSun.classList.toggle('hidden', !isDark);
+    if (iconMoon) iconMoon.classList.toggle('hidden', isDark);
+  }
+  applyThemeIcons();
 
-    /* Mobile menu */
-    const menuBtn = document.getElementById("nav-menu-switch");
-    if (menuBtn) {
-        menuBtn.onclick = () => {
-            const panel = document.getElementById("nav-menu-panel");
-            if (panel) panel.classList.toggle("float-panel-closed");
-        };
-    }
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      if (isDark) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      applyThemeIcons();
+    });
+  }
 
-    /* Wallet modal */
-    const walletTrigger = document.getElementById("wallet-connect-trigger");
-    const walletModal = document.getElementById("wallet-modal");
-    const walletClose = document.getElementById("wallet-modal-close");
+  /* ── Display settings panel ── */
+  const settingsBtn = document.getElementById('display-settings-switch');
+  if (settingsBtn) {
+    settingsBtn.addEventListener('click', () => {
+      const panel = document.getElementById('display-setting');
+      if (panel) panel.classList.toggle('float-panel-closed');
+    });
+  }
 
-    if (walletTrigger && walletModal) {
-        walletTrigger.onclick = () => {
-            walletModal.classList.remove("hidden");
-            walletModal.classList.add("flex");
-        };
-    }
-    if (walletClose && walletModal) {
-        walletClose.onclick = () => {
-            walletModal.classList.add("hidden");
-            walletModal.classList.remove("flex");
-        };
-    }
-    if (walletModal) {
-        walletModal.onclick = (e) => {
-            if (e.target === walletModal) {
-                walletModal.classList.add("hidden");
-                walletModal.classList.remove("flex");
-            }
-        };
-    }
+  /* ── Mobile menu ── */
+  const menuBtn = document.getElementById('nav-menu-switch');
+  if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      const panel = document.getElementById('nav-menu-panel');
+      if (panel) panel.classList.toggle('float-panel-closed');
+    });
+  }
+
+  /* ── Wallet modal ── */
+  const walletBtn   = document.getElementById('wallet-connect-trigger');
+  const walletModal = document.getElementById('wallet-modal');
+  const walletClose = document.getElementById('wallet-modal-close');
+
+  function openWallet() {
+    if (walletModal) { walletModal.classList.remove('hidden'); walletModal.classList.add('flex'); }
+  }
+  function closeWallet() {
+    if (walletModal) { walletModal.classList.add('hidden'); walletModal.classList.remove('flex'); }
+  }
+  walletBtn?.addEventListener('click', openWallet);
+  walletClose?.addEventListener('click', closeWallet);
+  walletModal?.addEventListener('click', (e) => { if (e.target === walletModal) closeWallet(); });
+
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeWallet(); });
 }
 
-initSkeuoNav();
+// Init on first load and after view transitions
+initHopeNav();
+document.addEventListener('astro:after-swap', initHopeNav);
 </script>
 
 {import.meta.env.PROD && <script is:inline define:vars={{scriptUrl: url('/pagefind/pagefind.js')}}>
 async function loadPagefind() {
-    try {
-        const response = await fetch(scriptUrl, { method: 'HEAD' });
-        if (!response.ok) throw new Error(`Pagefind script not found: ${response.status}`);
-        const pagefind = await import(scriptUrl);
-        await pagefind.options({ excerptLength: 20 });
-        window.pagefind = pagefind;
-        document.dispatchEvent(new CustomEvent('pagefindready'));
-    } catch (error) {
-        console.error('Failed to load Pagefind:', error);
-        window.pagefind = { search: () => Promise.resolve({ results: [] }), options: () => Promise.resolve() };
-        document.dispatchEvent(new CustomEvent('pagefindloaderror'));
-    }
+  try {
+    const r = await fetch(scriptUrl, { method: 'HEAD' });
+    if (!r.ok) throw new Error();
+    const pf = await import(scriptUrl);
+    await pf.options({ excerptLength: 20 });
+    window.pagefind = pf;
+    document.dispatchEvent(new CustomEvent('pagefindready'));
+  } catch {
+    window.pagefind = { search: () => Promise.resolve({ results: [] }), options: () => Promise.resolve() };
+    document.dispatchEvent(new CustomEvent('pagefindloaderror'));
+  }
 }
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadPagefind);
-} else {
-    loadPagefind();
-}
+document.readyState === 'loading'
+  ? document.addEventListener('DOMContentLoaded', loadPagefind)
+  : loadPagefind();
 </script>}

@@ -2,79 +2,95 @@
 import { Icon } from "astro-icon/components";
 import { url } from "../utils/url-utils";
 import { siteInfo } from "../configs/site";
+import GlobeCanvas from "./UI/GlobeCanvas.astro";
 ---
 
-<header class="w-full flex flex-col justify-center items-start relative overflow-hidden mb-16 pointer-events-auto">
-    <div class="skeuo-card w-full p-8 md:p-12 relative overflow-hidden">
-        <!-- Backdrop blur overlay -->
-        <div class="absolute inset-0 bg-gradient-to-br from-[#2E4032]/30 via-transparent to-[#8C3F23]/20 pointer-events-none"></div>
-        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 pointer-events-none"></div>
-        
-        <div class="relative z-10 flex flex-col md:flex-row gap-8 lg:gap-16 items-start md:items-center">
-            <!-- Left: Text Content -->
-            <div class="w-full md:w-[65%] flex flex-col gap-6">
-                <!-- HOPE Acronym -->
-                <div class="flex flex-col gap-1">
-                    <h1 class="text-[clamp(2.5rem,7vw,5rem)] leading-[0.9] font-serif italic tracking-tighter">
-                        <span class="premium-text-gradient">H</span><span class="text-[var(--color-text)]/80">elping</span><br/>
-                        <span class="premium-text-gradient">O</span><span class="text-[var(--color-text)]/80">ther</span><br/>
-                        <span class="premium-text-gradient">P</span><span class="text-[var(--color-text)]/80">eople</span><br/>
-                        <span class="premium-text-gradient">E</span><span class="text-[var(--color-text)]/80">xist</span>
-                    </h1>
-                </div>
+<header class="w-full mb-12 pointer-events-auto">
+  <div class="skeuo-card hero-card w-full p-8 md:p-12 relative overflow-hidden">
 
-                <p class="text-lg md:text-xl text-[var(--color-text)]/70 max-w-xl leading-relaxed font-light">
-                    Resilient, zero-fee infrastructure for marginalized communities. 
-                    Funding critical needs through verifiable, decentralized protocols.
-                </p>
+    <!-- Noise / grain texture -->
+    <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.04] pointer-events-none rounded-[20px]"></div>
 
-                <!-- CTAs -->
-                <div class="flex flex-col sm:flex-row gap-3 mt-2">
-                    <a href={url('/submit/')} class="skeuo-btn skeuo-btn-primary px-8 py-3 text-center text-white font-bold rounded-xl tracking-wide hover:scale-[1.02] active:scale-95 transition-transform">
-                        Submit a Need
-                    </a>
-                    <a href={url('/about/')} class="skeuo-btn px-8 py-3 text-center text-[var(--color-text)]/80 font-medium rounded-xl hover:scale-[1.02] active:scale-95 transition-transform backdrop-blur-md">
-                        The Mission
-                    </a>
-                </div>
-            </div>
+    <!-- Corner gradient accents -->
+    <div class="absolute top-0 left-0 w-64 h-64 bg-gradient-to-br from-[#2E4032]/20 to-transparent rounded-tl-[20px] pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-64 h-64 bg-gradient-to-tl from-[#8C3F23]/15 to-transparent rounded-br-[20px] pointer-events-none"></div>
 
-            <!-- Right: Decorative Cross / Globe -->
-            <div class="hidden md:flex w-full md:w-[35%] h-full justify-center items-center relative">
-                <div class="relative">
-                    <div class="text-[clamp(8rem,18vw,14rem)] font-serif italic text-[#8C3F23] leading-none opacity-20 select-none animate-pulse-slow">
-                        ✠
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-transparent via-[#8C3F23]/5 to-transparent rounded-full blur-3xl"></div>
-                </div>
-            </div>
+    <div class="relative z-10 flex flex-col md:flex-row gap-8 lg:gap-12 items-center">
+
+      <!-- ── Left: HOPE Acronym + CTAs ── -->
+      <div class="w-full md:w-[58%] flex flex-col gap-5">
+
+        <div class="flex flex-col leading-[0.88] tracking-tighter">
+          <h1 class="text-[clamp(2.8rem,7.5vw,5.5rem)] font-serif italic">
+            <span class="premium-text-gradient">H</span><span class="text-[var(--color-text)]/85">elping</span>
+          </h1>
+          <h1 class="text-[clamp(2.8rem,7.5vw,5.5rem)] font-serif italic">
+            <span class="premium-text-gradient">O</span><span class="text-[var(--color-text)]/85">ther</span>
+          </h1>
+          <h1 class="text-[clamp(2.8rem,7.5vw,5.5rem)] font-serif italic">
+            <span class="premium-text-gradient">P</span><span class="text-[var(--color-text)]/85">eople</span>
+          </h1>
+          <h1 class="text-[clamp(2.8rem,7.5vw,5.5rem)] font-serif italic">
+            <span class="premium-text-gradient">E</span><span class="text-[var(--color-text)]/85">xcel</span>
+          </h1>
         </div>
 
-        <!-- Bottom: Meta Info Bar -->
-        <div class="relative z-10 flex flex-wrap items-center gap-x-4 gap-y-2 mt-8 pt-6 border-t border-white/[0.06]">
-            <span class="text-[10px] font-mono text-gray-500 bg-black/20 px-2 py-0.5 rounded">
-                <code>mach v{siteInfo.version}</code>
-            </span>
-            <a href={siteInfo.repo} target="_blank" rel="noopener" class="text-[10px] font-mono text-gray-500 hover:text-[#D4A574] transition-colors flex items-center gap-1">
-                <Icon name="fa6-brands:github" class="text-xs" />
-                <code>{siteInfo.repo.split('/').slice(-2).join('/')}</code>
-            </a>
-            <span class="text-[10px] font-mono text-gray-500 bg-black/20 px-2 py-0.5 rounded">
-                <code>{siteInfo.license}</code>
-            </span>
-            <span class="text-[10px] font-mono text-gray-500/50 ml-auto hidden sm:block">
-                {siteInfo.fullName}
-            </span>
+        <p class="text-base md:text-lg text-[var(--color-text)]/60 max-w-lg leading-relaxed font-light">
+          A resilient, zero-fee platform connecting urgent human needs with verified community support.
+          No intermediaries. No barriers.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 mt-1">
+          <a href={url('/requests/')}
+             class="skeuo-btn skeuo-btn-primary px-7 py-3 text-center text-white font-bold rounded-xl tracking-wide hover:scale-[1.02] active:scale-95 transition-transform">
+            View Requests
+          </a>
+          <a href={url('/help/')}
+             class="skeuo-btn px-7 py-3 text-center text-[var(--color-text)]/80 font-medium rounded-xl hover:scale-[1.02] active:scale-95 transition-transform">
+            Get Help Now
+          </a>
+          <a href={url('/about/')}
+             class="skeuo-btn-ghost px-7 py-3 text-center text-[var(--color-text)]/60 font-medium rounded-xl hover:scale-[1.02] active:scale-95 transition-transform hidden sm:flex items-center">
+            Our Mission
+          </a>
         </div>
+      </div>
+
+      <!-- ── Right: Rotating Globe ── -->
+      <div class="w-full md:w-[42%] flex justify-center items-center py-4">
+        <GlobeCanvas />
+      </div>
     </div>
+
+    <!-- ── Meta Bar ── -->
+    <div class="relative z-10 flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-8 pt-5 border-t border-white/[0.05]">
+      <span class="text-[9px] font-mono text-[var(--color-text)]/25 bg-black/15 px-2 py-0.5 rounded">
+        mach v{siteInfo.version}
+      </span>
+      <a href={siteInfo.repo} target="_blank" rel="noopener"
+         class="text-[9px] font-mono text-[var(--color-text)]/25 hover:text-[#D4A574] transition-colors flex items-center gap-1">
+        <Icon name="fa6-brands:github" class="text-[0.6rem]" />
+        {siteInfo.repo.split('/').slice(-2).join('/')}
+      </a>
+      <span class="text-[9px] font-mono text-[var(--color-text)]/20 bg-black/10 px-2 py-0.5 rounded">
+        {siteInfo.license}
+      </span>
+      <span class="text-[9px] font-mono text-[var(--color-text)]/15 ml-auto hidden sm:block tracking-wide uppercase">
+        {siteInfo.fullName}
+      </span>
+    </div>
+  </div>
 </header>
 
 <style>
-    @keyframes pulse-slow {
-        0%, 100% { opacity: 0.15; transform: scale(1); }
-        50% { opacity: 0.25; transform: scale(1.03); }
-    }
-    .animate-pulse-slow {
-        animation: pulse-slow 6s ease-in-out infinite;
-    }
+  /* Hero card with hover: subtle blur of the background through medium radius */
+  .hero-card {
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+  .hero-card:hover {
+    box-shadow:
+      0 16px 64px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    border-color: rgba(212, 165, 116, 0.12);
+  }
 </style>

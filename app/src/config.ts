@@ -9,26 +9,26 @@ import type {
 import { LinkPreset } from "./types/config";
 
 export const siteConfig: SiteConfig = {
-	title: "HelpMe",
-	subtitle: "Zero-Server P2P Funding Protocol",
+	title: "HOPE",
+	subtitle: "Help Our People Excel",
 	lang: "en", 
 	themeColor: {
-		hue: 250, // Default hue for the theme color, from 0 to 360. e.g. red: 0, teal: 200, cyan: 250, pink: 345
-		fixed: false, // Hide the theme color picker for visitors
+		hue: 250,
+		fixed: false,
 	},
 	banner: {
 		enable: false,
-		src: "assets/images/demo-banner.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
-		position: "center", // Equivalent to object-position, only supports 'top', 'center', 'bottom'. 'center' by default
+		src: "assets/images/demo-banner.png",
+		position: "center",
 		credit: {
-			enable: false, // Display the credit text of the banner image
-			text: "", // Credit text to be displayed
-			url: "", // (Optional) URL link to the original artwork or artist's page
+			enable: false,
+			text: "",
+			url: "",
 		},
 	},
 	toc: {
-		enable: true, // Display the table of contents on the right side of the post
-		depth: 2, // Maximum heading depth to show in the table, from 1 to 3
+		enable: true,
+		depth: 2,
 	},
 	favicon: [
 		{
@@ -40,11 +40,13 @@ export const siteConfig: SiteConfig = {
 export const navBarConfig: NavBarConfig = {
 	links: [
 		LinkPreset.Home,
-		{ name: "Call a Ranger", url: "/submit/", external: false },
-		{ name: "Outpost", url: "/support/", external: false },
-		{ name: "Ranger Stations", url: "/orgs/", external: false },
-		{ name: "Missions", url: "/topics/", external: false },
-		{ name: "Bounties", url: "/stats/", external: false },
+		{ name: "Get Help",       url: "/help/",          external: false },
+		{ name: "Categories",    url: "/categories/",    external: false },
+		{ name: "Resources",     url: "/resources/",     external: false },
+		{ name: "Organizations", url: "/organizations/", external: false },
+		{ name: "About",         url: "/about/",         external: false },
+		{ name: "Tags",          url: "/tags/",          external: false },
+		{ name: "Requests",      url: "/requests/",      external: false },
 	],
 };
 

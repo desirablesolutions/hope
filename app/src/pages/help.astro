@@ -1,0 +1,48 @@
+---
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { Icon } from "astro-icon/components";
+import { url } from "../utils/url-utils";
+---
+<MainGridLayout title="Get Help — HOPE">
+  <div class="max-w-3xl mx-auto py-10 px-2">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="w-10 h-10 rounded-xl bg-[#8C3F23]/20 flex items-center justify-center text-[#D4A574]">
+        <Icon name="fa6-solid:hand-holding-heart" class="text-lg" />
+      </span>
+      <h1 class="text-3xl font-bold font-serif italic text-[var(--color-text)]">Get Help</h1>
+    </div>
+    <p class="text-[var(--color-text)]/60 text-lg leading-relaxed mb-8">
+      HOPE connects individuals in urgent need with verified community support — medical, housing, legal, and more.
+      Submit your request below and our network will respond.
+    </p>
+
+    <div class="space-y-4">
+      <a href={url('/requests/')} class="skeuo-card flex items-center gap-4 p-5 group hover:border-[#8C3F23]/30 transition-all">
+        <Icon name="fa6-solid:inbox" class="text-2xl text-[#D4A574]" />
+        <div>
+          <div class="font-bold text-[var(--color-text)] group-hover:text-[#D4A574] transition-colors">Browse Active Requests</div>
+          <div class="text-sm text-[var(--color-text)]/40">See what others are requesting and offer support.</div>
+        </div>
+        <Icon name="fa6-solid:arrow-right" class="ml-auto text-[var(--color-text)]/20 group-hover:text-[#D4A574] transition-colors" />
+      </a>
+
+      <a href={url('/submit/')} class="skeuo-card flex items-center gap-4 p-5 group hover:border-[#8C3F23]/30 transition-all">
+        <Icon name="fa6-solid:paper-plane" class="text-2xl text-[#D4A574]" />
+        <div>
+          <div class="font-bold text-[var(--color-text)] group-hover:text-[#D4A574] transition-colors">Submit a Request</div>
+          <div class="text-sm text-[var(--color-text)]/40">Describe your situation. Our community will review and respond.</div>
+        </div>
+        <Icon name="fa6-solid:arrow-right" class="ml-auto text-[var(--color-text)]/20 group-hover:text-[#D4A574] transition-colors" />
+      </a>
+
+      <a href={url('/resources/')} class="skeuo-card flex items-center gap-4 p-5 group hover:border-[#8C3F23]/30 transition-all">
+        <Icon name="fa6-solid:book-open" class="text-2xl text-[#D4A574]" />
+        <div>
+          <div class="font-bold text-[var(--color-text)] group-hover:text-[#D4A574] transition-colors">Community Resources</div>
+          <div class="text-sm text-[var(--color-text)]/40">Curated external resources — shelters, clinics, legal aid, and more.</div>
+        </div>
+        <Icon name="fa6-solid:arrow-right" class="ml-auto text-[var(--color-text)]/20 group-hover:text-[#D4A574] transition-colors" />
+      </a>
+    </div>
+  </div>
+</MainGridLayout>

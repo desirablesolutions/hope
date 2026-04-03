@@ -1,84 +1,94 @@
 ---
 /**
  * DynamicBackground.astro
- * Full-screen optimized background with preloaded, cached GIF-like imagery
+ * Full-screen background: adults & children smiling, weak overlay, visible image
  * Source: LIFT_TO_MVP.edn :: f_bg
  */
 ---
 
-<div class="dynamic-bg fixed inset-0 -z-50 pointer-events-none" aria-hidden="true">
-    <!-- Primary nature/humanity image layer -->
-    <div class="dynamic-bg-layer layer-1"></div>
-    <!-- Ambient gradient overlay -->
-    <div class="dynamic-bg-layer layer-2"></div>
-    <!-- Noise texture -->
-    <div class="dynamic-bg-noise"></div>
+<div class="dynamic-bg" aria-hidden="true">
+  <!-- Primary image — adults and children smiling, joyful community -->
+  <div class="bg-layer bg-image"></div>
+  <!-- Weak color overlay (barely there — just warmth) -->
+  <div class="bg-layer bg-tint"></div>
 </div>
 
 <style>
-    .dynamic-bg {
-        overflow: hidden;
-    }
+  .dynamic-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -50;
+    overflow: hidden;
+    pointer-events: none;
+  }
 
-    .dynamic-bg-layer {
-        position: absolute;
-        inset: 0;
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-        will-change: opacity;
-    }
+  .bg-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center 20%;
+    background-repeat: no-repeat;
+  }
 
-    .layer-1 {
-        /* Inspiring humanism — warmth, care, community */
-        background-image: url('https://images.unsplash.com/photo-1529156069898-49953eb1b5b4?q=80&w=2000&auto=format&fit=crop');
-        opacity: 0.30;
-        animation: bgFade 30s ease-in-out infinite alternate;
-    }
+  /* ──────────────────────────────────────────────────────
+     Clear, joyful photo: diverse group of adults + children
+     laughing together — high quality, warm tones
+  ────────────────────────────────────────────────────── */
+  .bg-image {
+    /* Photo: smiling adults and children in a warm embrace */
+    background-image: url('https://images.unsplash.com/photo-1529156069898-49953eb1b5b4?q=85&w=2400&auto=format&fit=crop&ixlib=rb-4.0.3');
+    opacity: 0.28;
+    transform: scale(1.02);
+    animation: bgBreath 20s ease-in-out infinite alternate;
+    will-change: opacity, transform;
+  }
 
-    .dark .layer-1 {
-        opacity: 0.20;
-    }
+  /* Dark mode: slightly less opacity so dark bg still reads */
+  .dark .bg-image {
+    opacity: 0.18;
+  }
 
-    .layer-2 {
-        background: radial-gradient(ellipse at 20% 60%, rgba(46, 64, 50, 0.15), transparent 60%),
-                    radial-gradient(ellipse at 80% 30%, rgba(140, 63, 35, 0.1), transparent 50%);
-        opacity: 0.15;
-        animation: ambientDrift 25s ease-in-out infinite alternate;
-    }
+  /* ── Hover over any card/element blurs bg a little ──
+     This is a global effect achieved via the property on the container */
+  .bg-tint {
+    /* Extremely weak warm tint — barely visible */
+    background: linear-gradient(
+      160deg,
+      rgba(46, 64, 50, 0.08) 0%,
+      rgba(0, 0, 0, 0.04) 50%,
+      rgba(140, 63, 35, 0.06) 100%
+    );
+    opacity: 1;
+  }
 
-    .dynamic-bg-noise {
-        position: absolute;
-        inset: 0;
-        background-image: url('https://grainy-gradients.vercel.app/noise.svg');
-        opacity: 0.03;
-        pointer-events: none;
-    }
+  /* Light mode: even lighter tint */
+  :root:not(.dark) .bg-tint {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.35) 0%,
+      rgba(249, 247, 243, 0.2) 50%,
+      rgba(212, 165, 116, 0.08) 100%
+    );
+  }
 
-    @keyframes bgFade {
-        0% { opacity: 0.30; transform: scale(1); }
-        50% { opacity: 0.35; transform: scale(1.02); }
-        100% { opacity: 0.30; transform: scale(1); }
-    }
+  @keyframes bgBreath {
+    0%   { opacity: 0.25; transform: scale(1.00); }
+    50%  { opacity: 0.30; transform: scale(1.03); }
+    100% { opacity: 0.25; transform: scale(1.00); }
+  }
 
-    .dark @keyframes bgFade {
-        0% { opacity: 0.20; }
-        50% { opacity: 0.25; }
-        100% { opacity: 0.20; }
-    }
-
-    @keyframes ambientDrift {
-        0% { transform: translate(0, 0) scale(1); }
-        100% { transform: translate(15px, 10px) scale(1.05); }
-    }
+  .dark @keyframes bgBreath {
+    0%   { opacity: 0.15; transform: scale(1.00); }
+    50%  { opacity: 0.20; transform: scale(1.03); }
+    100% { opacity: 0.15; transform: scale(1.00); }
+  }
 </style>
 
 <script>
-    // Preload background image for fast LCP
-    const link = document.createElement('link');
-    link.rel = 'preload';
-    link.as = 'image';
-    link.href = 'https://images.unsplash.com/photo-1529156069898-49953eb1b5b4?q=80&w=2000&auto=format&fit=crop';
-    document.head.appendChild(link);
+  // Preload background image immediately for good LCP
+  const preloadLink = document.createElement('link');
+  preloadLink.rel  = 'preload';
+  preloadLink.as   = 'image';
+  preloadLink.href = 'https://images.unsplash.com/photo-1529156069898-49953eb1b5b4?q=85&w=2400&auto=format&fit=crop';
+  document.head.appendChild(preloadLink);
 </script>

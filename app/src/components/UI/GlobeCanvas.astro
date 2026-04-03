@@ -1,0 +1,182 @@
+---
+/**
+ * GlobeCanvas.astro — Draggable, auto-rotating WebGL globe
+ * Uses Three.js from CDN. Lightweight, no npm dep needed.
+ */
+---
+
+<div id="globe-container" class="globe-wrap" aria-hidden="true">
+  <canvas id="globe-canvas"></canvas>
+  <div class="globe-hint">drag to rotate</div>
+</div>
+
+<style>
+  .globe-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 1 / 1;
+    cursor: grab;
+    user-select: none;
+    margin: 0 auto;
+  }
+  .globe-wrap:active { cursor: grabbing; }
+  #globe-canvas {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50%;
+    display: block;
+    filter: drop-shadow(0 0 32px rgba(140, 63, 35, 0.35));
+  }
+  .globe-hint {
+    position: absolute;
+    bottom: -1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text, #e8e4d9);
+    opacity: 0.25;
+    pointer-events: none;
+    white-space: nowrap;
+    transition: opacity 0.4s;
+  }
+  .globe-wrap:hover .globe-hint,
+  .globe-wrap:active .globe-hint {
+    opacity: 0.5;
+  }
+</style>
+
+<script>
+(async () => {
+  // Dynamically load Three.js from CDN
+  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js');
+
+  const container = document.getElementById('globe-container');
+  const canvas    = document.getElementById('globe-canvas') as HTMLCanvasElement;
+  if (!container || !canvas) return;
+
+  const W = container.clientWidth;
+  const H = container.clientHeight;
+
+  // ── Renderer ──────────────────────────────
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(W, H);
+  renderer.setClearColor(0x000000, 0);
+
+  // ── Scene + Camera ─────────────────────────
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.z = 2.6;
+
+  // ── Lights ─────────────────────────────────
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  const sun = new THREE.DirectionalLight(0xffd4a0, 1.4);
+  sun.position.set(3, 2, 4);
+  scene.add(sun);
+
+  // ── Globe geometry ─────────────────────────
+  const geo = new THREE.SphereGeometry(1, 64, 64);
+
+  // Load Earth texture from a reliable URL
+  const loader = new THREE.TextureLoader();
+
+  function buildGlobe(texture?: THREE.Texture) {
+    const mat = new THREE.MeshPhongMaterial({
+      map: texture ?? undefined,
+      color: texture ? 0xffffff : 0x2E4032,
+      shininess: 18,
+      specular: new THREE.Color(0x4488aa),
+    });
+
+    if (!texture) {
+      // Fallback: wireframe globe with HOPE green
+      mat.wireframe = true;
+      mat.color.set(0x4a7c5e);
+    }
+
+    const globe = new THREE.Mesh(geo, mat);
+    scene.add(globe);
+
+    // Atmosphere glow
+    const atmGeo = new THREE.SphereGeometry(1.03, 64, 64);
+    const atmMat = new THREE.MeshPhongMaterial({
+      color: 0x8CC8E8,
+      transparent: true,
+      opacity: 0.12,
+      side: THREE.BackSide,
+    });
+    scene.add(new THREE.Mesh(atmGeo, atmMat));
+
+    return globe;
+  }
+
+  let globe: THREE.Mesh;
+  try {
+    const texture = await loader.loadAsync(
+      'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_atmos_2048.jpg'
+    );
+    globe = buildGlobe(texture);
+  } catch {
+    globe = buildGlobe();
+  }
+
+  // ── Drag state ─────────────────────────────
+  let isDragging   = false;
+  let prevX        = 0;
+  let prevY        = 0;
+  let velX         = 0;
+  let velY         = 0;
+  const autoSpeed  = 0.0018;
+
+  canvas.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    prevX = e.clientX;
+    prevY = e.clientY;
+    velX = velY = 0;
+    canvas.setPointerCapture(e.pointerId);
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - prevX;
+    const dy = e.clientY - prevY;
+    velX = dx * 0.008;
+    velY = dy * 0.008;
+    globe.rotation.y += velX;
+    globe.rotation.x += velY;
+    prevX = e.clientX;
+    prevY = e.clientY;
+  });
+
+  canvas.addEventListener('pointerup', () => { isDragging = false; });
+  canvas.addEventListener('pointercancel', () => { isDragging = false; });
+
+  // ── Animate ────────────────────────────────
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!isDragging) {
+      // Auto-rotate + momentum decay
+      velX *= 0.92;
+      velY *= 0.92;
+      globe.rotation.y += autoSpeed + velX;
+      globe.rotation.x += velY;
+      // Clamp tilt
+      globe.rotation.x = Math.max(-0.4, Math.min(0.4, globe.rotation.x));
+    }
+    renderer.render(scene, camera);
+  }
+  tick();
+
+  // ── Resize ─────────────────────────────────
+  const ro = new ResizeObserver(() => {
+    const w = container.clientWidth;
+    renderer.setSize(w, w);
+    camera.aspect = 1;
+    camera.updateProjectionMatrix();
+  });
+  ro.observe(container);
+})();
+</script>

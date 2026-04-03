@@ -1,0 +1,40 @@
+---
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { Icon } from "astro-icon/components";
+---
+<MainGridLayout title="Resources — HOPE">
+  <div class="max-w-3xl mx-auto py-10 px-2">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+        <Icon name="fa6-solid:book-open" class="text-lg" />
+      </span>
+      <h1 class="text-3xl font-bold font-serif italic text-[var(--color-text)]">Resources</h1>
+    </div>
+    <p class="text-[var(--color-text)]/60 text-base leading-relaxed mb-8">
+      A curated directory of vetted external resources — emergency shelters, free clinics, legal aid organizations, food banks, and crisis hotlines.
+    </p>
+
+    <div class="space-y-3">
+      {[
+        { title: "Crisis Text Line", desc: "Text HOME to 741741 — free, 24/7 crisis support.", url: "https://crisistextline.org", icon: "fa6-solid:message", color: "#3498db" },
+        { title: "National Legal Aid", desc: "Find free civil legal assistance in your area.", url: "https://lawhelp.org", icon: "fa6-solid:scale-balanced", color: "#9b59b6" },
+        { title: "SNAP / Food Assistance", desc: "Apply for federal food assistance programs.", url: "https://fns.usda.gov/snap", icon: "fa6-solid:utensils", color: "#e67e22" },
+        { title: "HUD Housing Resources", desc: "Emergency housing, rental assistance, and shelters.", url: "https://hudexchange.info", icon: "fa6-solid:house-chimney", color: "#2ecc71" },
+        { title: "Trans Lifeline", desc: "Peer support hotline run by and for trans people.", url: "https://translifeline.org", icon: "fa6-solid:rainbow", color: "#e056c1" },
+      ].map(r => (
+        <a href={r.url} target="_blank" rel="noopener"
+           class="skeuo-card flex items-center gap-4 p-5 group hover:border-white/20 transition-all">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+               style={`background: ${r.color}18; color: ${r.color};`}>
+            <Icon name={r.icon} class="text-xl" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-[var(--color-text)]/85 group-hover:text-[var(--color-text)] transition-colors">{r.title}</div>
+            <div class="text-xs text-[var(--color-text)]/40 mt-0.5 leading-snug">{r.desc}</div>
+          </div>
+          <Icon name="fa6-solid:arrow-up-right-from-square" class="ml-auto text-[var(--color-text)]/15 group-hover:text-[var(--color-text)]/40 transition-colors shrink-0" />
+        </a>
+      ))}
+    </div>
+  </div>
+</MainGridLayout>

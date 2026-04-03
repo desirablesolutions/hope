@@ -1,0 +1,39 @@
+---
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { Icon } from "astro-icon/components";
+import { categories } from "../configs/site";
+import { url } from "../utils/url-utils";
+
+const searchTag = Astro.url.searchParams.get('cat') ?? '';
+---
+<MainGridLayout title="Tags — HOPE">
+  <div class="max-w-3xl mx-auto py-10 px-2">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400">
+        <Icon name="fa6-solid:tags" class="text-lg" />
+      </span>
+      <h1 class="text-3xl font-bold font-serif italic text-[var(--color-text)]">Tags</h1>
+    </div>
+    <p class="text-[var(--color-text)]/60 text-base leading-relaxed mb-8">
+      Browse all request tags and categories. Use tags to filter requests by type of need.
+    </p>
+
+    <div class="flex flex-wrap gap-2">
+      {categories.map((cat) => (
+        <a href={url(`/tags/?cat=${cat.name.toLowerCase()}`)}
+           class={`skeuo-tag text-sm transition-all ${searchTag === cat.name.toLowerCase() ? 'bg-[#8C3F23]/30 border-[#8C3F23]/50 text-[#D4A574]' : ''}`}>
+          <Icon name={cat.icon} class="text-xs" style={`color: ${cat.color}`} />
+          {cat.name}
+        </a>
+      ))}
+    </div>
+
+    {searchTag && (
+      <div class="mt-8 skeuo-inset p-6 rounded-2xl text-center text-[var(--color-text)]/40 text-sm">
+        <Icon name="fa6-solid:filter" class="text-2xl mb-2 opacity-30" />
+        <p>Filtering by: <strong class="text-[#D4A574]">{searchTag}</strong></p>
+        <p class="text-xs mt-1">Request filtering by tag is coming soon.</p>
+      </div>
+    )}
+  </div>
+</MainGridLayout>

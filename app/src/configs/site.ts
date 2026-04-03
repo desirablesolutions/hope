@@ -24,12 +24,15 @@ export interface CategoryConfig {
 }
 
 export const navLinks: NavLink[] = [
-  { name: "Home", url: "/", icon: "fa6-solid:house" },
-  { name: "Submit Need", url: "/submit/", icon: "fa6-solid:paper-plane" },
-  { name: "Support", url: "/support/", icon: "fa6-solid:hand-holding-heart" },
-  { name: "Organizations", url: "/orgs/", icon: "fa6-solid:building-columns" },
-  { name: "Topics", url: "/topics/", icon: "fa6-solid:tags" },
-  { name: "Stats", url: "/stats/", icon: "fa6-solid:chart-line" },
+  { name: "Home",          url: "/",              icon: "fa6-solid:house" },
+  { name: "Get Help",      url: "/help/",          icon: "fa6-solid:hand-holding-heart" },
+  { name: "Categories",   url: "/categories/",    icon: "fa6-solid:table-cells" },
+  { name: "Resources",    url: "/resources/",     icon: "fa6-solid:book-open" },
+  { name: "Organizations",url: "/organizations/", icon: "fa6-solid:building-columns" },
+  { name: "About",        url: "/about/",         icon: "fa6-solid:circle-info" },
+  { name: "Tags",         url: "/tags/",          icon: "fa6-solid:tags" },
+  { name: "Requests",     url: "/requests/",      icon: "fa6-solid:inbox" },
+  { name: "Profile",      url: "/profile/",       icon: "fa6-solid:user" },
 ];
 
 export const socialLinks: SocialLink[] = [
