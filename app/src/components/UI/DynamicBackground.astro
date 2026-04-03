@@ -1,94 +1,108 @@
 ---
 /**
  * DynamicBackground.astro
- * Full-screen background: adults & children smiling, weak overlay, visible image
- * Source: LIFT_TO_MVP.edn :: f_bg
+ * Full-bleed background: hopeful, human, community imagery
+ * Fix: uses position:fixed inside body, bypasses html bg-color override
  */
 ---
 
-<div class="dynamic-bg" aria-hidden="true">
-  <!-- Primary image — adults and children smiling, joyful community -->
-  <div class="bg-layer bg-image"></div>
-  <!-- Weak color overlay (barely there — just warmth) -->
-  <div class="bg-layer bg-tint"></div>
+<!-- Appended directly to body flow — sits behind everything -->
+<div id="hope-bg" aria-hidden="true">
+  <div class="hope-bg-photo"></div>
+  <div class="hope-bg-tint"></div>
 </div>
 
 <style>
-  .dynamic-bg {
+  #hope-bg {
     position: fixed;
     inset: 0;
-    z-index: -50;
-    overflow: hidden;
+    z-index: 0; /* above html bg, below all content */
     pointer-events: none;
+    overflow: hidden;
   }
 
-  .bg-layer {
+  /* All content must be z-index >= 1 to appear above this */
+  body > *:not(#hope-bg) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hope-bg-photo {
     position: absolute;
     inset: 0;
+    /* Adults + children smiling — warm, multi-generational, hopeful community */
+    background-image: url('https://images.unsplash.com/photo-1529156069898-49953eb1b5b4?auto=format&fit=crop&w=2400&q=85');
     background-size: cover;
-    background-position: center 20%;
+    background-position: center 25%;
     background-repeat: no-repeat;
-  }
-
-  /* ──────────────────────────────────────────────────────
-     Clear, joyful photo: diverse group of adults + children
-     laughing together — high quality, warm tones
-  ────────────────────────────────────────────────────── */
-  .bg-image {
-    /* Photo: smiling adults and children in a warm embrace */
-    background-image: url('https://images.unsplash.com/photo-1529156069898-49953eb1b5b4?q=85&w=2400&auto=format&fit=crop&ixlib=rb-4.0.3');
-    opacity: 0.28;
+    /* No fixed attachment — causes issues on mobile and inside scroll containers */
+    opacity: 0.32;
     transform: scale(1.02);
-    animation: bgBreath 20s ease-in-out infinite alternate;
+    animation: bgBreathe 22s ease-in-out infinite alternate;
     will-change: opacity, transform;
   }
 
-  /* Dark mode: slightly less opacity so dark bg still reads */
-  .dark .bg-image {
-    opacity: 0.18;
+  /* Slightly lower opacity in dark mode (backgrounds are already dark) */
+  :global(.dark) .hope-bg-photo {
+    opacity: 0.20;
   }
 
-  /* ── Hover over any card/element blurs bg a little ──
-     This is a global effect achieved via the property on the container */
-  .bg-tint {
-    /* Extremely weak warm tint — barely visible */
-    background: linear-gradient(
-      160deg,
-      rgba(46, 64, 50, 0.08) 0%,
-      rgba(0, 0, 0, 0.04) 50%,
-      rgba(140, 63, 35, 0.06) 100%
-    );
+  /* Warm, barely-there tint — gives depth without obscuring the photo */
+  .hope-bg-tint {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 60%, rgba(46, 64, 50, 0.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 25%, rgba(140, 63, 35, 0.12) 0%, transparent 50%);
     opacity: 1;
   }
 
-  /* Light mode: even lighter tint */
-  :root:not(.dark) .bg-tint {
-    background: linear-gradient(
-      160deg,
-      rgba(255, 255, 255, 0.35) 0%,
-      rgba(249, 247, 243, 0.2) 50%,
-      rgba(212, 165, 116, 0.08) 100%
-    );
+  /* Light mode: add a very soft white wash to keep light bg readable */
+  :global(:root:not(.dark)) .hope-bg-tint {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(249,247,243,0.55) 0%, rgba(249,247,243,0.2) 60%, transparent 100%),
+      radial-gradient(ellipse at 15% 60%, rgba(46, 64, 50, 0.10) 0%, transparent 55%);
   }
 
-  @keyframes bgBreath {
-    0%   { opacity: 0.25; transform: scale(1.00); }
-    50%  { opacity: 0.30; transform: scale(1.03); }
-    100% { opacity: 0.25; transform: scale(1.00); }
+  @keyframes bgBreathe {
+    0%   { opacity: 0.28; transform: scale(1.00); }
+    50%  { opacity: 0.34; transform: scale(1.03); }
+    100% { opacity: 0.28; transform: scale(1.00); }
   }
 
-  .dark @keyframes bgBreath {
-    0%   { opacity: 0.15; transform: scale(1.00); }
-    50%  { opacity: 0.20; transform: scale(1.03); }
-    100% { opacity: 0.15; transform: scale(1.00); }
+  :global(.dark) .hope-bg-photo {
+    animation: bgBreatheDark 22s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgBreatheDark {
+    0%   { opacity: 0.18; transform: scale(1.00); }
+    50%  { opacity: 0.22; transform: scale(1.03); }
+    100% { opacity: 0.18; transform: scale(1.00); }
+  }
+
+  /* Ensure the Fuwari page-bg variable doesn't paint over our background */
+  :global(html) {
+    background-color: transparent !important;
+  }
+  :global(body) {
+    background-color: transparent !important;
+    min-height: 100vh;
+  }
+
+  /* Dark mode body base (fallback if photo fails to load) */
+  :global(.dark body) {
+    background-color: #1B1E1C !important;
+  }
+  :global(:root:not(.dark) body) {
+    background-color: #F9F7F3 !important;
   }
 </style>
 
 <script>
-  // Preload background image immediately for good LCP
-  const preloadLink = document.createElement('link');
-  preloadLink.rel  = 'preload';
-  preloadLink.as   = 'image';
-  preloadLink.href = 'https://images.unsplash.com/photo-1529156069898-49953eb1b5b4?q=85&w=2400&auto=format&fit=crop';
-  document.head.appendChild(preloadLink);
+  // Preload the background image immediately for LCP
+  const link = document.createElement('link');
+  link.rel  = 'preload';
+  link.as   = 'image';
+  link.href = 'https://images.unsplash.com/photo-1529156069898-49953eb1b5b4?auto=format&fit=crop&w=2400&q=85';
+  document.head.appendChild(link);
 </script>

@@ -3,8 +3,9 @@ import MainGridLayout from "../../layouts/MainGridLayout.astro";
 import LedgerAccordion from "../../components/solid/LedgerAccordion";
 import TrustMatrix from "../../components/solid/TrustMatrix";
 import Web3Signer from "../../components/solid/Web3Signer";
-import InteractiveHeatmap from "../../components/solid/InteractiveHeatmap";
+import { Icon } from "astro-icon/components";
 import { getCollection, render } from 'astro:content';
+import { url } from "../../utils/url-utils";
 
 export async function getStaticPaths() {
   const campaigns = await getCollection('campaigns');
@@ -17,78 +18,134 @@ export async function getStaticPaths() {
 const { campaign } = Astro.props;
 const { Content } = await render(campaign);
 
-// Extract intelligent contextual sidebar data
+const priorityColor = {
+  'Critical': '#e74c3c',
+  'High':     '#e67e22',
+  'Standard': '#2ecc71',
+}[campaign.data.priority] ?? '#7f8c8d';
+
 const sidebarData = {
     name: "Beneficiary ID: " + campaign.id.split('-')[0].toUpperCase(),
     address: campaign.data.walletAddress,
-    priority: campaign.data.priority, 
+    priority: campaign.data.priority,
     avatar: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=400&h=400&fit=crop'
 };
 ---
 
 <MainGridLayout title={`${campaign.data.title} | HOPE`} sidebarType="campaign" sidebarData={sidebarData}>
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 py-8">
-        <!-- Main Content -->
-        <div class="lg:col-span-2 space-y-8">
-            <div class="glassmorphism p-8 shadow-2xl relative overflow-hidden">
-                <div class={`absolute top-0 left-0 w-full h-1 ${campaign.data.priority === 'Critical' ? 'bg-red-500' : campaign.data.priority === 'High' ? 'bg-orange-500' : 'bg-green-500'}`}></div>
-                <div class="flex items-center gap-2 mb-6">
-                    {campaign.data.topics.map((topic: string) => (
-                        <span class="px-3 py-1 text-xs uppercase tracking-widest font-bold bg-white/10 text-gray-300 rounded border border-white/20">
-                           {topic}
-                        </span>
+    <div class="py-6 space-y-6">
+
+        <!-- Campaign Header Card -->
+        <div class="skeuo-card p-6 md:p-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-[3px] rounded-t-[20px]"
+                 style={`background: ${priorityColor};`}></div>
+
+            <div class="flex items-center flex-wrap gap-2 mb-5">
+                {campaign.data.topics.map((topic: string) => (
+                    <span class="skeuo-tag text-xs">{topic}</span>
+                ))}
+                {campaign.data.verified && (
+                    <span class="skeuo-tag text-xs" style="background:rgba(46,204,113,0.1);color:#2ecc71;border-color:rgba(46,204,113,0.2);">
+                        ✓ Verified
+                    </span>
+                )}
+                <span class="ml-auto text-xs font-mono text-[var(--color-text)]/30">
+                    {campaign.data.publishedDate.toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' })}
+                </span>
+            </div>
+
+            <h1 class="text-3xl md:text-4xl font-bold font-serif italic text-[var(--color-text)] leading-tight mb-4">
+                {campaign.data.title}
+            </h1>
+
+            {campaign.data.verifiedBy?.length > 0 && (
+                <div class="flex items-center gap-2 flex-wrap mb-6">
+                    <span class="text-xs text-[var(--color-text)]/35 uppercase tracking-widest font-bold">Endorsed by:</span>
+                    {campaign.data.verifiedBy.map((org: string) => (
+                        <span class="skeuo-tag text-xs" style="background:rgba(52,152,219,0.1);color:#74b9ff;border-color:rgba(52,152,219,0.2);">{org}</span>
                     ))}
-                    <span class="ml-auto text-sm font-mono text-gray-500">{campaign.data.publishedDate.toLocaleDateString()}</span>
                 </div>
-                
-                <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-6">
-                    {campaign.data.title}
-                </h1>
-                
-                <div class="prose prose-invert prose-lg max-w-none text-gray-300">
-                    <Content />
-                </div>
-            </div>
+            )}
 
-            <LedgerAccordion client:load items={campaign.data.ledger} />
+            <div class="prose prose-sm md:prose-base max-w-none
+                        prose-headings:font-serif prose-headings:font-bold prose-headings:italic
+                        prose-headings:text-[var(--color-text)]
+                        prose-p:text-[var(--color-text)] prose-p:opacity-70 prose-p:leading-relaxed
+                        prose-strong:text-[var(--color-text)]
+                        prose-a:text-[#D4A574] prose-a:no-underline hover:prose-a:underline">
+                <Content />
+            </div>
         </div>
 
-        <!-- Sidebar / Action Panel -->
-        <div class="space-y-6">
-            <!-- Goal Card -->
-            <div class="glassmorphism bg-gradient-to-b from-[#8C3F23]/20 to-black/50 border-orange-500/20 p-6">
-                <p class="text-gray-400 text-sm font-bold uppercase tracking-wider mb-2">Funding Goal</p>
-                <div class="text-5xl font-mono font-bold text-green-400 mb-6 drop-shadow-[0_0_10px_rgba(74,222,128,0.3)]">
-                    ${campaign.data.goalUsd}
+        <!-- Funding Summary Row -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+            <div class="skeuo-card p-4 text-center">
+                <div class="text-xl sm:text-3xl font-mono font-bold text-green-400 mb-1">
+                    ${campaign.data.goalUsd.toLocaleString()}
                 </div>
-                
-                <div class="space-y-4">
-                    <div class="flex items-center gap-3 text-sm text-gray-300 bg-white/5 p-3 rounded-xl border border-white/5">
-                        <span class="text-gray-500">To:</span>
-                        <span class="font-mono break-all">{campaign.data.walletAddress}</span>
-                    </div>
-
-                    <button class="w-full py-4 bg-green-500 hover:bg-green-400 text-black font-extrabold rounded-xl shadow-[0_0_20px_rgba(74,222,128,0.4)] transition-all transform hover:scale-[1.02] active:scale-[0.98]">
-                        Fund Campaign Now
-                    </button>
+                <div class="text-[9px] sm:text-xs uppercase tracking-widest text-[var(--color-text)]/35 font-bold">Total Goal</div>
+            </div>
+            <div class="skeuo-card p-4 text-center">
+                <div class="text-xl sm:text-2xl font-bold mb-1" style={`color: ${priorityColor}`}>
+                    {campaign.data.priority}
                 </div>
+                <div class="text-[9px] sm:text-xs uppercase tracking-widest text-[var(--color-text)]/35 font-bold">Priority</div>
             </div>
-
-            <!-- Trust Analytics -->
-            <TrustMatrix client:load score={85} />
-            
-            <InteractiveHeatmap client:load priority={campaign.data.priority} />
-
-            <!-- Ownership Proof -->
-            <div class="glassmorphism p-5">
-               <h4 class="text-xs uppercase tracking-widest font-bold text-gray-500 mb-3">Cryptographic Proof</h4>
-               <p class="text-xs text-gray-400 mb-2">This request was cryptographically signed by the recipient wallet.</p>
-               <div class="max-h-16 overflow-y-auto text-[10px] font-mono text-orange-200/60 bg-black/50 p-2 rounded outline outline-1 outline-white/5 break-all">
-                  {campaign.data.signature}
-               </div>
+            <div class="skeuo-card p-4 text-center">
+                <div class="text-xl sm:text-2xl font-bold text-[var(--color-text)] mb-1">
+                    {campaign.data.ledger?.length ?? 0}
+                </div>
+                <div class="text-[9px] sm:text-xs uppercase tracking-widest text-[var(--color-text)]/35 font-bold">Line Items</div>
             </div>
-            
-            <Web3Signer client:load onSign={() => {}} />
         </div>
+
+        <!-- Wallet + Fund CTA -->
+        <div class="skeuo-card p-5 space-y-3">
+            <div class="flex items-center gap-2">
+                <Icon name="fa6-solid:wallet" class="text-[#D4A574] text-sm" />
+                <span class="text-xs uppercase tracking-widest font-bold text-[var(--color-text)]/40">Recipient Wallet</span>
+            </div>
+            <div class="font-mono text-xs text-[var(--color-text)]/55 break-all bg-black/15 rounded-xl px-4 py-3 border border-white/[0.05]">
+                {campaign.data.walletAddress}
+            </div>
+            <button class="skeuo-btn skeuo-btn-primary w-full py-3.5 font-bold text-white rounded-xl tracking-wide text-base">
+                🤲 Fund This Request
+            </button>
+            <p class="text-[10px] text-[var(--color-text)]/25 text-center">
+                Direct wallet transfer · Zero platform fees · 100% to recipient
+            </p>
+        </div>
+
+        <!-- Ledger Table -->
+        <div class="skeuo-card p-4 md:p-6">
+            <LedgerAccordion
+                client:load
+                items={campaign.data.ledger ?? []}
+                goalUsd={campaign.data.goalUsd}
+                raisedUsd={0}
+            />
+        </div>
+
+        <!-- Trust + Signature -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="skeuo-card p-5">
+                <TrustMatrix client:load score={85} />
+            </div>
+            <div class="skeuo-card p-5">
+                <h4 class="text-xs uppercase tracking-widest font-bold text-[var(--color-text)]/30 mb-3">
+                    Cryptographic Proof
+                </h4>
+                <p class="text-xs text-[var(--color-text)]/45 mb-3 leading-relaxed">
+                    Signed by the recipient wallet via EIP-712. Verifiable on-chain.
+                </p>
+                <div class="bg-black/15 border border-white/[0.05] rounded-xl p-3 max-h-20 overflow-y-auto">
+                    <span class="text-[9px] font-mono text-[#D4A574]/60 break-all leading-relaxed">
+                        {campaign.data.signature}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <Web3Signer client:load onSign={() => {}} />
     </div>
 </MainGridLayout>
