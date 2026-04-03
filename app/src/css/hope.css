@@ -2,11 +2,22 @@
     --primary-serif: 'Libre Baskerville', serif;
     --primary-sans: 'Inter', sans-serif;
     
-    /* Walker Texas Ranger (Rugged/Western) Palettes */
+    /* LIGHT MODE (Default) Palettes */
+    --color-bg: #F9F7F3; /* Light parchment/sand */
+    --color-text: #2C2A29; /* Dark espresso brown/black */
+    --color-accent-orange: #8C3F23;
+    --color-accent-secondary: #2E4032;
+    --color-glass-bg: rgba(249, 247, 243, 0.2);
+    --color-glass-border: rgba(44, 42, 41, 0.08);
+    
+    --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --shadow-glow: 0 0 20px rgba(140, 63, 35, 0.15);
+}
+
+:root.dark {
+    /* DARK MODE Palettes */
     --color-bg: #1B1E1C; /* Deep brownish black / Forest shadow */
     --color-text: #E8E4D9; /* Dusty silver/parchment */
-    --color-accent-orange: #8C3F23; /* Rusty Texas red/brown */
-    --color-accent-secondary: #2E4032; /* Forest Ranger Green */
     --color-glass-bg: rgba(20, 24, 21, 0.65);
     --color-glass-border: rgba(232, 228, 217, 0.15);
     

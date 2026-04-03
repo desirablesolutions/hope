@@ -32,19 +32,19 @@
 
     .layer-1 {
         /* Inspiring humanism — warmth, care, community */
-        background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2000&auto=format&fit=crop');
-        opacity: 0.12;
+        background-image: url('https://images.unsplash.com/photo-1529156069898-49953eb1b5b4?q=80&w=2000&auto=format&fit=crop');
+        opacity: 0.30;
         animation: bgFade 30s ease-in-out infinite alternate;
     }
 
     .dark .layer-1 {
-        opacity: 0.08;
+        opacity: 0.20;
     }
 
     .layer-2 {
         background: radial-gradient(ellipse at 20% 60%, rgba(46, 64, 50, 0.15), transparent 60%),
                     radial-gradient(ellipse at 80% 30%, rgba(140, 63, 35, 0.1), transparent 50%);
-        opacity: 0.6;
+        opacity: 0.15;
         animation: ambientDrift 25s ease-in-out infinite alternate;
     }
 
@@ -57,15 +57,15 @@
     }
 
     @keyframes bgFade {
-        0% { opacity: 0.12; transform: scale(1); }
-        50% { opacity: 0.16; transform: scale(1.02); }
-        100% { opacity: 0.12; transform: scale(1); }
+        0% { opacity: 0.30; transform: scale(1); }
+        50% { opacity: 0.35; transform: scale(1.02); }
+        100% { opacity: 0.30; transform: scale(1); }
     }
 
     .dark @keyframes bgFade {
-        0% { opacity: 0.08; }
-        50% { opacity: 0.1; }
-        100% { opacity: 0.08; }
+        0% { opacity: 0.20; }
+        50% { opacity: 0.25; }
+        100% { opacity: 0.20; }
     }
 
     @keyframes ambientDrift {
@@ -79,6 +79,6 @@
     const link = document.createElement('link');
     link.rel = 'preload';
     link.as = 'image';
-    link.href = 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2000&auto=format&fit=crop';
+    link.href = 'https://images.unsplash.com/photo-1529156069898-49953eb1b5b4?q=80&w=2000&auto=format&fit=crop';
     document.head.appendChild(link);
 </script>

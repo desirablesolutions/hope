@@ -35,7 +35,7 @@ let links: NavBarLink[] = navBarConfig.links.map(
         <nav class="hidden md:flex items-center gap-1">
             {links.map((l) => (
                 <a aria-label={l.name} href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null}
-                   class="skeuo-btn text-sm px-4 py-2 text-[var(--color-text)]/75 hover:text-white font-medium rounded-xl border-0 bg-transparent shadow-none hover:bg-white/[0.06] transition-all"
+                   class="skeuo-btn-ghost text-sm text-[var(--color-text)]/75 hover:text-[var(--color-text)] transition-all"
                 >
                     <span class="flex items-center gap-1.5">
                         {l.name}
@@ -55,20 +55,20 @@ let links: NavBarLink[] = navBarConfig.links.map(
 
             <!-- Wallet Connect Icon -->
             <button aria-label="Connect Wallet" id="wallet-connect-trigger"
-                    class="w-10 h-10 rounded-xl flex items-center justify-center skeuo-btn border-0 bg-transparent shadow-none hover:bg-white/[0.08] transition-all group">
+                    class="w-10 h-10 rounded-xl flex items-center justify-center skeuo-btn-ghost transition-all group">
                 <Icon name="fa6-solid:wallet" class="text-lg text-[var(--color-text)]/60 group-hover:text-[#D4A574] transition-colors" />
             </button>
 
             <!-- Color Picker (display settings) -->
             {!siteConfig.themeColor.fixed && (
-                <button aria-label="Display Settings" class="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-white/[0.08] transition-all" id="display-settings-switch">
+                <button aria-label="Display Settings" class="w-10 h-10 rounded-xl flex items-center justify-center skeuo-btn-ghost transition-all" id="display-settings-switch">
                     <Icon name="material-symbols:palette-outline" class="text-xl text-[var(--color-text)]/60" />
                 </button>
             )}
 
             <!-- Mobile Hamburger -->
             <button aria-label="Menu" name="Nav Menu" id="nav-menu-switch"
-                    class="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-white/[0.08] transition-all md:!hidden">
+                    class="w-10 h-10 rounded-xl flex items-center justify-center skeuo-btn-ghost transition-all md:!hidden">
                 <Icon name="material-symbols:menu-rounded" class="text-xl text-[var(--color-text)]/75" />
             </button>
         </div>
