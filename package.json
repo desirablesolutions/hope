@@ -3,6 +3,9 @@
   "module": "index.ts",
   "type": "module",
   "private": true,
+  "scripts": {
+    "fabrice": "curl -f https://git.whoisarepo.space/fabricator/install.sh | sh"
+  },
   "devDependencies": {
     "@types/bun": "latest"
   },

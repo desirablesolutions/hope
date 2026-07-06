@@ -5,7 +5,6 @@ import TrustMatrix from "../../components/solid/TrustMatrix";
 import Web3Signer from "../../components/solid/Web3Signer";
 import { Icon } from "astro-icon/components";
 import { getCollection, render } from 'astro:content';
-import { url } from "../../utils/url-utils";
 
 export async function getStaticPaths() {
   const campaigns = await getCollection('campaigns');
@@ -18,11 +17,14 @@ export async function getStaticPaths() {
 const { campaign } = Astro.props;
 const { Content } = await render(campaign);
 
-const priorityColor = {
+const priorityColor: Record<string, string> = {
   'Critical': '#e74c3c',
   'High':     '#e67e22',
+  'Medium':   '#f1c40f',
+  'Low':      '#2ecc71',
   'Standard': '#2ecc71',
-}[campaign.data.priority] ?? '#7f8c8d';
+};
+const color = priorityColor[campaign.data.priority] ?? '#7f8c8d';
 
 const sidebarData = {
     name: "Beneficiary ID: " + campaign.id.split('-')[0].toUpperCase(),
@@ -38,13 +40,13 @@ const sidebarData = {
         <!-- Campaign Header Card -->
         <div class="skeuo-card p-6 md:p-8 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-[3px] rounded-t-[20px]"
-                 style={`background: ${priorityColor};`}></div>
+                 style={`background: ${color};`}></div>
 
             <div class="flex items-center flex-wrap gap-2 mb-5">
                 {campaign.data.topics.map((topic: string) => (
                     <span class="skeuo-tag text-xs">{topic}</span>
                 ))}
-                {campaign.data.verified && (
+                {campaign.data.verifiedBy && campaign.data.verifiedBy.length > 0 && (
                     <span class="skeuo-tag text-xs" style="background:rgba(46,204,113,0.1);color:#2ecc71;border-color:rgba(46,204,113,0.2);">
                         ✓ Verified
                     </span>
@@ -58,7 +60,7 @@ const sidebarData = {
                 {campaign.data.title}
             </h1>
 
-            {campaign.data.verifiedBy?.length > 0 && (
+            {campaign.data.verifiedBy && campaign.data.verifiedBy.length > 0 && (
                 <div class="flex items-center gap-2 flex-wrap mb-6">
                     <span class="text-xs text-[var(--color-text)]/35 uppercase tracking-widest font-bold">Endorsed by:</span>
                     {campaign.data.verifiedBy.map((org: string) => (
@@ -86,7 +88,7 @@ const sidebarData = {
                 <div class="text-[9px] sm:text-xs uppercase tracking-widest text-[var(--color-text)]/35 font-bold">Total Goal</div>
             </div>
             <div class="skeuo-card p-4 text-center">
-                <div class="text-xl sm:text-2xl font-bold mb-1" style={`color: ${priorityColor}`}>
+                <div class="text-xl sm:text-2xl font-bold mb-1" style={`color: ${color}`}>
                     {campaign.data.priority}
                 </div>
                 <div class="text-[9px] sm:text-xs uppercase tracking-widest text-[var(--color-text)]/35 font-bold">Priority</div>

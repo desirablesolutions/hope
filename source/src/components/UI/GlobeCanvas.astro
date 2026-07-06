@@ -49,15 +49,12 @@
 </style>
 
 <script>
-(async () => {
-  // Dynamically load Three.js from CDN
-  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js');
+  import * as THREE from 'three';
 
   const container = document.getElementById('globe-container');
   const canvas    = document.getElementById('globe-canvas') as HTMLCanvasElement;
-  if (!container || !canvas) return;
-
-  const W = container.clientWidth;
+  if (container && canvas) {
+    const W = container.clientWidth;
   const H = container.clientHeight;
 
   // ── Renderer ──────────────────────────────
@@ -178,5 +175,5 @@
     camera.updateProjectionMatrix();
   });
   ro.observe(container);
-})();
+  }
 </script>
