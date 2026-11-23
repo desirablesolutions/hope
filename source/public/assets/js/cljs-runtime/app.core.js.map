@@ -1,0 +1,1 @@
+{"version":3,"sources":["app/core.cljs"],"mappings":";AAIA,gBAAA,hBAAeA;AAAf,AACE,mBAAA,ZAACC","names":["app.core/init","js/console.log"],"sourcesContent":["(ns app.core\n  (:require [uix.core :as uix :refer [defui $]]\n            [uix.dom :as uix.dom]))\n\n(defn ^:export init []\n  (js/console.log \"HOPE UIx Framework Initialized on Bun / Shadow-CLJS.\"))\n"]}

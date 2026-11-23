@@ -8,10 +8,11 @@ import type {
 
 import { LinkPreset } from "./types/config";
 
+
 export const siteConfig: SiteConfig = {
 	title: "HOPE",
 	subtitle: "Help Our People Excel",
-	lang: "en", 
+	lang: "en",
 	themeColor: {
 		hue: 250,
 		fixed: false,

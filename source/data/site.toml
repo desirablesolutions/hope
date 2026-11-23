@@ -1,0 +1,20 @@
+[site]
+name = "HOPE"
+fullName = "Help Other People Exist"
+version = "0.1.0-mach"
+tagline = "Helping Other People Exist"
+author = "Arepo Desir"
+repo = "https://github.com/ArepoDesir/hope"
+license = "MIT-Functional"
+
+[theme.fonts]
+serif = "'Libre Baskerville', serif"
+sans = "'Inter', sans-serif"
+mono = "'JetBrains Mono Variable', monospace"
+
+[theme.colors]
+primary = "#8C3F23"
+secondary = "#2E4032"
+accent = "#D4A574"
+bg = "#1B1E1C"
+text = "#E8E4D9"

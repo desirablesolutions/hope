@@ -1,0 +1,37 @@
+@Namespace[hope:spec:pages]
+
+[[page home]]
+[:controller "app.pages.home"]
+
+[[page about]]
+[:controller "app.pages.about"]
+
+[[page campaign]]
+[:controller "app.pages.campaign"]
+
+[[page categories]]
+[:controller "app.pages.categories"]
+
+[[page donee]]
+[:controller "app.pages.donee"]
+
+[[page item]]
+[:controller "app.pages.item"]
+
+[[page orgs]]
+[:controller "app.pages.orgs"]
+
+[[page requests]]
+[:controller "app.pages.requests"]
+
+[[page resources]]
+[:controller "app.pages.resources"]
+
+[[page stats]]
+[:controller "app.pages.stats"]
+
+[[page submit]]
+[:controller "app.pages.submit"]
+
+[[page tags]]
+[:controller "app.pages.tags"]

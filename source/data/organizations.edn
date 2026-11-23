@@ -1,0 +1,72 @@
+{:msf {:name "Doctors Without Borders"
+       :short "MSF"
+       :type "Medical Verification"
+       :categories ["Medical" "Emergency" "Mental Health"]
+       :icon "fa6-solid:staff-snake"
+       :color "#e74c3c"
+       :description "Médecins Sans Frontières provides independent, impartial medical humanitarian assistance."
+       :services ["Medical Supply Verification" "Field Hospital Endorsement" "Evacuation Coordination"]
+       :contact {:email "verify@msf.org" :phone "+1-212-679-6800" :website "https://msf.org"}
+       :last-updated "2026-03-28"
+       :status "Active"
+       :review-count 47}
+ :arc {:name "American Red Cross"
+       :short "ARC"
+       :type "Shelter & Disaster Verification"
+       :categories ["Housing" "Emergency" "Food"]
+       :icon "fa6-solid:house-medical"
+       :color "#3498db"
+       :description "The American Red Cross verifies shelter, housing, and disaster relief requests."
+       :services ["Shelter Assessment" "Disaster Relief Coordination"]
+       :contact {:email "partnerships@redcross.org" :phone "+1-800-733-2767" :website "https://redcross.org"}
+       :last-updated "2026-03-30"
+       :status "Active"
+       :review-count 31}
+ :cwn {:name "ClearWater NGO"
+       :short "CWN"
+       :type "Water & Environmental Verification"
+       :categories ["Housing" "Emergency"]
+       :icon "fa6-solid:glass-water"
+       :color "#1abc9c"
+       :description "ClearWater NGO specializes in water security and environmental infrastructure."
+       :services ["Water System Verification" "Sanitation Endorsement"]
+       :contact {:email "info@clearwaterngo.org" :phone "+1-555-CLEAN-H2O" :website "https://clearwaterngo.org"}
+       :last-updated "2026-03-25"
+       :status "Active"
+       :review-count 12}
+ :aero {:name "AeroDrop DAO"
+        :short "AERO"
+        :type "Logistics & Supply Chain Verification"
+        :categories ["Transportation" "Food" "Medical"]
+        :icon "fa6-solid:plane-departure"
+        :color "#8e44ad"
+        :description "Decentralized autonomous logistics network for remote/inaccessible locations."
+        :services ["Cargo Drone Contracts" "Supply Chain Tracking"]
+        :contact {:email "ops@aerodrop.dao" :phone "N/A (DAO)" :website "https://aerodrop.dao"}
+        :last-updated "2026-04-01"
+        :status "Active"
+        :review-count 8}
+ :txfc {:name "Texas Freight Co-op"
+        :short "TXFC"
+        :type "Ground Transport Verification"
+        :categories ["Transportation" "Housing"]
+        :icon "fa6-solid:truck"
+        :color "#2ecc71"
+        :description "Regional freight cooperative providing overland supply delivery verification."
+        :services ["Freight Manifest Verification" "Heavy Equipment Transport"]
+        :contact {:email "dispatch@txfc.coop" :phone "+1-800-555-TXFC" :website "https://txfc.coop"}
+        :last-updated "2026-03-27"
+        :status "Active"
+        :review-count 19}
+ :grn {:name "Global RescueNet"
+       :short "GRN"
+       :type "Emergency Evacuation Verification"
+       :categories ["Emergency" "Transportation" "Medical"]
+       :icon "fa6-solid:truck-medical"
+       :color "#e67e22"
+       :description "International emergency response network verifying evacuation and rescue requests."
+       :services ["Evacuation Authorization" "Emergency Transport Verification"]
+       :contact {:email "command@rescuenet.global" :phone "+44-20-7946-0958" :website "https://rescuenet.global"}
+       :last-updated "2026-04-02"
+       :status "Active"
+       :review-count 24}}

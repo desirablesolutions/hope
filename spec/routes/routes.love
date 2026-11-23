@@ -1,0 +1,67 @@
+@Namespace[hope:spec:routes]
+
+[[route index]]
+[:path "/"]
+
+[[route about]]
+[:path "/about"]
+
+[[route campaign-detail]]
+[:path "/campaign/:slug"]
+
+[[route categories]]
+[:path "/categories"]
+
+[[route category-detail]]
+[:path "/category/:slug"]
+
+[[route donee-detail]]
+[:path "/donee/:wallet"]
+
+[[route help]]
+[:path "/help"]
+
+[[route item-detail]]
+[:path "/item/:id"]
+
+[[route organizations]]
+[:path "/organizations"]
+
+[[route orgs]]
+[:path "/orgs"]
+
+[[route org-detail]]
+[:path "/org/:slug"]
+
+[[route profile]]
+[:path "/profile"]
+
+[[route requests]]
+[:path "/requests"]
+
+[[route resources]]
+[:path "/resources"]
+
+[[route stats]]
+[:path "/stats"]
+
+[[route submit]]
+[:path "/submit"]
+
+[[route support]]
+[:path "/support"]
+
+[[route tags]]
+[:path "/tags"]
+
+[[route tag-detail]]
+[:path "/tag/:slug"]
+
+[[route topics]]
+[:path "/topics"]
+
+[[route not-found]]
+[:path "/404"]
+
+[[route robots]]
+[:path "/robots.txt"]

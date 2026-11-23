@@ -1,0 +1,196 @@
+:root {
+    --primary-serif: 'Libre Baskerville', serif;
+    --primary-sans: 'Inter', sans-serif;
+    
+    /* LIGHT MODE (Default) Palettes */
+    --color-bg: #EFECE6; /* Light parchment/sand */
+    --color-text: #2C2A29; /* Dark espresso brown/black */
+    --color-accent-orange: #8C3F23;
+    --color-accent-secondary: #2E4032;
+    --color-glass-bg: rgba(246, 244, 238, 0.45);
+    --color-glass-border: rgba(44, 42, 41, 0.08);
+    
+    --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.06);
+    --shadow-glow: 0 0 20px rgba(140, 63, 35, 0.15);
+}
+
+:root.dark {
+    /* DARK MODE Palettes */
+    --color-bg: #1B1E1C;
+    --color-text: #F0EDE6; /* Pure warm white — maximum readability */
+    --color-glass-bg: rgba(20, 24, 21, 0.65);
+    --color-glass-border: rgba(232, 228, 217, 0.15);
+    
+    --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 20px rgba(140, 63, 35, 0.4);
+}
+
+/* Force white text everywhere in dark mode */
+.dark body,
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6,
+.dark p, .dark span, .dark a, .dark li, .dark label, .dark div {
+    color: var(--color-text);
+}
+.dark .prose, .dark .prose p, .dark .prose h1, .dark .prose h2,
+.dark .prose h3, .dark .prose h4, .dark .prose strong {
+    color: var(--color-text) !important;
+}
+
+body.hope-theme {
+    font-family: var(--primary-sans);
+    background-color: var(--color-bg);
+}
+
+.serif-warm {
+    font-family: var(--primary-serif);
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+}
+
+/* --- GLASSMORPHISM UTILS --- */
+.glassmorphism, .card-base {
+    background: var(--color-glass-bg) !important;
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--color-glass-border) !important;
+    box-shadow: var(--shadow-soft) !important;
+    border-radius: 16px;
+}
+
+/* --- PREMIUM TYPOGRAPHY --- */
+.premium-text-gradient {
+    background: linear-gradient(135deg, var(--color-accent-orange), var(--color-accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* --- ACTION BUTTONS OVERRIDES --- */
+.cover-actions .btn-solid.large { padding: 1rem 2rem; font-size: 1.1rem; }
+
+/* --- MDX HELP CARDS --- */
+.campaign-list h2 {font-size: clamp(1.5rem, 4vw, 2.5rem); margin-top: 0;}
+
+.help-card {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+}
+
+.hover-scale { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.hover-scale:hover { transform: translateY(-5px); box-shadow: var(--shadow-glow); border-color: var(--color-accent-orange); }
+
+.help-card-content h3 { margin: 0; font-family: var(--primary-serif); font-size: 1.6rem; color: var(--color-accent-orange); }
+
+/* --- MEDIA CARD CHIPS --- */
+.media-card { margin-top: 1.5rem; }
+.media-row { display: flex; gap: 1rem; }
+.media-link-chip {
+    background: #f0edeb;
+    color: var(--color-text);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.media-link-chip:hover { background: var(--color-accent-orange); color: white; }
+
+/* --- WIDGET CARDS (Tags/Stats/Sponsor) --- */
+.widget-card {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 2rem;
+}
+
+.widget-card.stats-goals { background: rgba(255, 255, 255, 0.6); }
+.stat-progress { display: flex; flex-direction: column; }
+.stat-label { font-size: 0.9rem; color: var(--color-text); opacity: 0.7; }
+.stat-value { font-size: 2rem; font-weight: 800; color: var(--color-accent-orange); margin: 0.5rem 0;}
+
+.progress-bar { width: 100%; background: #eee; height: 12px; border-radius: 6px; overflow: hidden; border: 1px solid var(--color-text); }
+.progress-fill { background: linear-gradient(90deg, var(--color-accent-secondary), var(--color-accent-orange)); height: 100%; border-radius: 5px; }
+
+.sponsor-preview {
+    background: linear-gradient(135deg, var(--color-accent-orange), var(--color-accent-secondary));
+    color: white;
+    border-radius: 16px;
+}
+.sponsor-preview h3 { color: white; }
+.preview-content { display: flex; align-items: center; gap: 1rem; }
+.avatar { width: 50px; height: 50px; border-radius: 50%; background: white; color: var(--color-accent-orange); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; font-family: var(--primary-serif); border: 2px solid var(--color-text); }
+.sponsor-details h4 { margin: 0; font-size: 1.2rem; }
+.sponsor-details p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+
+.cloud-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cloud-wrap .tag { background: white; border: 1px solid var(--color-accent-orange); color: var(--color-accent-orange); padding: 0.2rem 0.8rem; border-radius: 12px; font-size: 0.85rem; font-weight: 600;}
+
+/* Global Cover Hero Injection */
+.cover-hero {
+    height: 60vh;
+    width: 100vw;
+    background: url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1600') no-repeat center center/cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -5.5rem; /* pull under the navbar */
+    margin-bottom: 2rem;
+    z-index: 10;
+}
+.cover-overlay {
+    background: rgba(44, 40, 37, 0.4);
+    backdrop-filter: blur(3px);
+    padding: 3rem 4rem;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.cover-overlay h1 {
+    color: white;
+    font-size: clamp(2rem, 6vw, 4rem);
+    margin: 0 0 1rem 0;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.cover-overlay p {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 2rem;
+}
+
+/* --- AMBIENT MESH BACKGROUND --- */
+.ambient-mesh-bg {
+    background: radial-gradient(circle at 15% 50%, rgba(211, 84, 0, 0.15), transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(243, 156, 18, 0.15), transparent 45%);
+    animation: ambientShift 20s ease-in-out infinite alternate;
+}
+@keyframes ambientShift {
+    0% { transform: scale(1) translate(0px, 0px); }
+    100% { transform: scale(1.1) translate(20px, 15px); }
+}
+
+/* --- SITEWIDE GLOBAL BACKGROUND --- */
+.global-bg-image {
+    position: fixed;
+    inset: 0;
+    z-index: -60;
+    /* Calming Parallax Texas Sunset/Nature landscape */
+    background: url('https://images.unsplash.com/photo-1549488344-1f9b8d2bd1f3?q=80&w=2000&auto=format&fit=crop') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    opacity: 0.25;
+}

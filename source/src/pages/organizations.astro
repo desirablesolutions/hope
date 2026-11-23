@@ -1,8 +1,0 @@
----
-import MainGridLayout from "../layouts/MainGridLayout.astro";
-import { Icon } from "astro-icon/components";
-import { url } from "../utils/url-utils";
-
-// Redirect /organizations to /orgs - keep the existing orgs page as canonical
-return Astro.redirect(url('/orgs/'), 301);
----

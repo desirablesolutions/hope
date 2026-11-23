@@ -1,0 +1,1 @@
+["^ ","~:resource-id",["~:shadow.build.modules/append","~:main"],"~:source","\ntry { app.core.init(); } catch (e) { console.error(\"An error occurred when calling (app.core/init)\"); console.error(e); }","~:js","\ntry { app.core.init(); } catch (e) { console.error(\"An error occurred when calling (app.core/init)\"); console.error(e); }"]
