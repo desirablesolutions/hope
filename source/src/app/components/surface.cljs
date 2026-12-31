@@ -1,7 +1,7 @@
 (ns app.components.surface
-  "Canonical DRY frosted glass surface primitives implementing the React Bits
-   SpotlightCard pattern with sitewide non-transparent invariance and Tailwind
-   composition."
+  "Canonical DRY rounded frosted glass surface primitives implementing a snappy
+   SpotlightCard pattern with sitewide non-transparent invariance and no-wrap
+   button/pill guarantees."
   (:require [clojure.string :as str]
             [uix.core :as uix :refer [defui $]]))
 
@@ -25,16 +25,15 @@
        (str/join " ")))
 
 (defn surface-classes
-  "Composes invariant frosted glass + Tailwind utility classes for any surface."
+  "Composes invariant rounded frosted glass + Tailwind utility classes."
   [{:keys [variant spotlight interactive? radius padding class]
     :or {variant :card
          spotlight :gold
          interactive? false
-         radius "rounded-3xl"
+         radius "rounded-[28px]"
          padding ""}}]
   (join-classes
    "hope-surface"
-   "backdrop-blur-glass"
    (get variant-classes variant "")
    (get spotlight-classes spotlight "hope-spot--gold")
    (when interactive? "hope-surface--interactive")
@@ -43,21 +42,20 @@
    class))
 
 (def inset-class
-  "Canonical recessed translucent glass container (never transparent)."
-  "hope-surface-inset backdrop-blur-md rounded-xl")
+  "Recessed translucent container (no nested backdrop-filter for 60fps)."
+  "hope-surface-inset rounded-2xl")
 
 (def pill-class
-  "Canonical glistening translucent pill / chip / badge."
-  "hope-surface-pill backdrop-blur-md")
+  "Glistening rounded-full pill/chip/badge (no-wrap, no nested blur)."
+  "hope-surface-pill rounded-full whitespace-nowrap shrink-0")
 
 (def btn-primary-class
-  "hope-btn-primary rounded-xl font-semibold tracking-wide")
+  "hope-btn-primary rounded-full whitespace-nowrap shrink-0 font-semibold tracking-wide")
 
 (def btn-ghost-class
-  "hope-btn-ghost rounded-xl font-semibold text-[#F2EFE8]/90 hover:text-white")
+  "hope-btn-ghost rounded-full whitespace-nowrap shrink-0 font-semibold text-[#F3EFE7]/90 hover:text-white")
 
 (defn priority->spotlight
-  "Maps campaign urgency level to a matching SpotlightCard glow preset."
   [priority]
   (case priority
     "Critical" :terracotta
@@ -66,9 +64,6 @@
     :emerald))
 
 (defui spotlight-card
-  "React Bits-style glassy SpotlightCard with glistening translucent border,
-   luminous center sheen, backdrop blur, and pointer-tracked hover gradient.
-   Non-transparent by invariant with pure CSS + accessibility fallbacks."
   [{:keys [as variant spotlight interactive? radius padding spotlight-color
            class style children]
     :as props
@@ -76,7 +71,7 @@
          variant :card
          spotlight :gold
          interactive? false
-         radius "rounded-3xl"
+         radius "rounded-[28px]"
          padding "p-6"}}]
   (let [dom-props (dissoc props
                           :as :variant :spotlight :interactive? :radius

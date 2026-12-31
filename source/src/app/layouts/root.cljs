@@ -8,11 +8,13 @@
       extend: {
         colors: {
           hope: {
-            canvas: '#171B18',
-            deep: '#111512',
-            surface: '#1F2421',
-            sand: '#F2EFE8',
-            gold: '#D4A574',
+            canvas: '#161A17',
+            deep: '#101411',
+            surface: '#1E2320',
+            sand: '#F3EFE7',
+            gold: '#E0B684',
+            blush: '#F2C4CF',
+            mint: '#A8E0CC',
             terracotta: '#8C3F23',
             forest: '#2E4032'
           }
@@ -23,25 +25,36 @@
           mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
         },
         backdropBlur: {
-          glass: '22px',
-          'glass-strong': '28px'
+          glass: '12px',
+          'glass-nav': '16px'
         }
       }
     }
   };")
 
-(defui ambient-background [{:keys [image] :or {image "/hope-community.jpg"}}]
-  ($ :div {:class "hope-ambient-shell" :aria-hidden "true"}
-     ($ :div {:class "hope-ambient-photo"
-              :style {"--hope-bg-image" (str "url('" image "')")}})
-     ($ :div {:class "hope-ambient-orb hope-ambient-orb--warm"})
-     ($ :div {:class "hope-ambient-orb hope-ambient-orb--earth"})
-     ($ :div {:class "hope-ambient-scrim"})))
+(def bg-slides
+  ["/hope-bg-1.jpg"
+   "/hope-bg-2.jpg"
+   "/hope-bg-3.jpg"
+   "/hope-bg-4.jpg"
+   "/hope-bg-5.jpg"
+   "/hope-bg-6.jpg"
+   "/hope-bg-7.jpg"])
 
-(defui root-layout [{:keys [title description bg-image children]
+(defui background-carousel []
+  ($ :div {:id "hope-bg" :class "hope-bg-carousel" :aria-hidden "true"}
+     (for [[idx src] (map-indexed vector bg-slides)]
+       ($ :img {:key src
+                :src src
+                :alt ""
+                :decoding "async"
+                :loading (if (zero? idx) "eager" "lazy")
+                :class (str "hope-bg-slide" (when (zero? idx) " active"))}))
+     ($ :div {:class "hope-bg-tint"})))
+
+(defui root-layout [{:keys [title description children]
                      :or {title "HOPE — Help Other People Exist"
-                          description "Mutual aid and transparent humanitarian coordination platform."
-                          bg-image "/hope-community.jpg"}}]
+                          description "Mutual aid and transparent humanitarian coordination platform."}}]
   ($ :html {:lang "en" :class "dark"}
      ($ :head
         ($ :meta {:char-set "UTF-8"})
@@ -57,7 +70,7 @@
         ($ :link {:rel "stylesheet" :href "/assets/css/hope.css"})
         ($ :link {:rel "stylesheet" :href "/assets/css/skeuomorphic.css"})
         ($ :script {:type "module" :src "/assets/js/main.js"}))
-     ($ :body {:class "min-h-screen bg-[#171B18] text-[#F2EFE8] antialiased selection:bg-[#8C3F23] selection:text-white font-sans relative"}
-        ($ ambient-background {:image bg-image})
+     ($ :body {:class "min-h-screen bg-[#161A17] text-[#F3EFE7] antialiased selection:bg-[#8C3F23] selection:text-white font-sans relative"}
+        ($ background-carousel)
         ($ :div#app {:class "relative z-0"}
            children))))

@@ -1,148 +1,129 @@
 /**
- * HOPE Invariant Frosted Glass Surface System & React Bits SpotlightCard
- * - Guaranteed non-transparent base fill sitewide (never washes out or disappears)
- * - Backdrop blur + glistening translucent masked gradient border + luminous center sheen
- * - Pointer-tracking glassy hover gradient (React Bits SpotlightCard pattern)
- * - Community-approved progressive enhancement fallbacks:
- *   @supports not (backdrop-filter), @supports not (mask-composite),
- *   prefers-reduced-transparency, prefers-reduced-motion, forced-colors, hover: none
+ * HOPE Snappy Rounded Frosted Glass Surface System
+ * - Single-layer lean backdrop-filter (zero nested blur readbacks -> buttery 60fps)
+ * - Guaranteed non-transparent base fill sitewide (never washes out)
+ * - Glistening translucent borders + soft luminous center sheen + SpotlightCard hover
+ * - Cute refined iridescent holographic cross emblem (3D hover tilt + soft sparkles)
+ * - Global no-wrap guarantee for buttons/pills/nav links
+ * - Community-approved fallbacks: @supports not, reduced-transparency, reduced-motion, forced-colors
  */
 
 :root {
-  /* Core invariant glass tokens */
-  --surface-blur: blur(22px) saturate(165%);
-  --surface-blur-strong: blur(28px) saturate(185%);
-  --surface-blur-subtle: blur(14px) saturate(150%);
+  /* Lean single-layer blur values for crisp glass without GPU lag */
+  --surface-blur: blur(12px) saturate(140%);
+  --surface-blur-nav: blur(16px) saturate(155%);
 
-  /* Dark mode default — high-craft translucent obsidian-sage glass (never transparent) */
+  /* Dark default — warm translucent obsidian-sage glass (never transparent) */
   --surface-fill:
-    radial-gradient(ellipse 90% 70% at 50% 38%, rgba(255, 244, 224, 0.085) 0%, rgba(212, 165, 116, 0.03) 48%, transparent 78%),
-    linear-gradient(145deg, rgba(38, 44, 40, 0.72) 0%, rgba(24, 29, 26, 0.62) 52%, rgba(30, 35, 31, 0.7) 100%);
+    radial-gradient(ellipse 85% 65% at 50% 34%, rgba(255, 246, 232, 0.08) 0%, transparent 72%),
+    linear-gradient(150deg, rgba(36, 42, 38, 0.76) 0%, rgba(23, 28, 25, 0.68) 54%, rgba(29, 34, 30, 0.74) 100%);
   --surface-fill-strong:
-    radial-gradient(ellipse 90% 70% at 50% 35%, rgba(255, 244, 224, 0.1) 0%, rgba(212, 165, 116, 0.04) 46%, transparent 76%),
-    linear-gradient(150deg, rgba(36, 42, 38, 0.8) 0%, rgba(22, 26, 23, 0.72) 54%, rgba(27, 32, 28, 0.78) 100%);
+    radial-gradient(ellipse 85% 65% at 50% 30%, rgba(255, 246, 232, 0.09) 0%, transparent 70%),
+    linear-gradient(150deg, rgba(34, 40, 36, 0.84) 0%, rgba(21, 26, 23, 0.78) 55%, rgba(27, 32, 28, 0.82) 100%);
   --surface-fill-hero:
-    radial-gradient(ellipse 80% 65% at 22% 18%, rgba(212, 165, 116, 0.14) 0%, transparent 56%),
-    radial-gradient(ellipse 70% 60% at 85% 80%, rgba(140, 63, 35, 0.13) 0%, transparent 58%),
-    radial-gradient(ellipse 90% 70% at 50% 42%, rgba(255, 248, 232, 0.09) 0%, transparent 70%),
-    linear-gradient(145deg, rgba(36, 42, 38, 0.76) 0%, rgba(22, 26, 23, 0.64) 50%, rgba(29, 34, 30, 0.74) 100%);
-  --surface-fill-solid-fallback: #1f2421;
-  --surface-fill-inset: linear-gradient(180deg, rgba(14, 18, 15, 0.68) 0%, rgba(18, 22, 19, 0.6) 100%);
-  --surface-fill-inset-fallback: #161a17;
-  --surface-fill-pill: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(28, 34, 30, 0.62) 100%);
+    radial-gradient(ellipse 70% 60% at 18% 18%, rgba(224, 182, 132, 0.14) 0%, transparent 56%),
+    radial-gradient(ellipse 64% 56% at 86% 24%, rgba(242, 196, 207, 0.11) 0%, transparent 58%),
+    radial-gradient(ellipse 60% 54% at 72% 88%, rgba(168, 224, 204, 0.09) 0%, transparent 58%),
+    linear-gradient(148deg, rgba(34, 40, 36, 0.78) 0%, rgba(22, 27, 24, 0.7) 52%, rgba(28, 34, 30, 0.76) 100%);
+  --surface-fill-solid-fallback: #1e2320;
+  --surface-fill-inset: linear-gradient(180deg, rgba(14, 18, 15, 0.68) 0%, rgba(19, 24, 20, 0.62) 100%);
+  --surface-fill-inset-fallback: #151916;
+  --surface-fill-pill: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(30, 36, 32, 0.68) 100%);
   --surface-fill-pill-fallback: #262c28;
   --surface-fill-footer:
-    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(212, 165, 116, 0.08) 0%, transparent 65%),
-    linear-gradient(180deg, rgba(22, 26, 23, 0.78) 0%, rgba(14, 17, 15, 0.88) 100%);
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(224, 182, 132, 0.08) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(22, 26, 23, 0.84) 0%, rgba(13, 16, 14, 0.92) 100%);
 
   /* Glistening translucent borders */
-  --surface-border-base: rgba(242, 237, 226, 0.16);
+  --surface-border-base: rgba(255, 246, 234, 0.18);
+  --surface-border-hover: rgba(242, 210, 172, 0.48);
   --surface-border-rim: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.4) 0%,
-    rgba(212, 165, 116, 0.28) 26%,
-    rgba(255, 255, 255, 0.08) 54%,
-    rgba(212, 165, 116, 0.2) 78%,
-    rgba(255, 255, 255, 0.34) 100%
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(242, 196, 207, 0.28) 28%,
+    rgba(255, 255, 255, 0.1) 54%,
+    rgba(168, 224, 204, 0.26) 78%,
+    rgba(255, 248, 232, 0.38) 100%
   );
-  --surface-inset-border: rgba(242, 237, 226, 0.12);
+  --surface-inset-border: rgba(255, 246, 234, 0.13);
 
-  /* Layered glass shadows (outer depth + inner specular lip + bottom rim) */
+  /* Crisp layered glass shadows */
   --surface-shadow:
-    0 14px 40px -10px rgba(0, 0, 0, 0.48),
-    0 2px 10px rgba(0, 0, 0, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 12px 32px -10px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
     inset 0 -1px 0 rgba(255, 255, 255, 0.05);
   --surface-shadow-hover:
-    0 20px 52px -12px rgba(0, 0, 0, 0.56),
-    0 0 28px -8px var(--spotlight-color),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 -1px 0 rgba(212, 165, 116, 0.12);
+    0 18px 40px -12px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
 
-  /* Default React Bits SpotlightCard glow tokens */
-  --spotlight-color: rgba(212, 165, 116, 0.24);
-  --spotlight-border-color: rgba(255, 236, 205, 0.68);
-  --spotlight-core-color: rgba(255, 250, 240, 0.16);
-  --spotlight-size: 440px;
+  /* SpotlightCard glow defaults (no mix-blend-mode -> super snappy!) */
+  --spotlight-color: rgba(224, 182, 132, 0.18);
+  --spotlight-core-color: rgba(255, 248, 238, 0.12);
+  --spotlight-size: 380px;
 }
 
-/* Light-mode surface invariance (if .dark is ever toggled off) */
 :root:not(.dark) {
   --surface-fill:
-    radial-gradient(ellipse 90% 70% at 50% 38%, rgba(255, 255, 255, 0.46) 0%, rgba(255, 248, 232, 0.18) 52%, transparent 80%),
-    linear-gradient(145deg, rgba(250, 248, 242, 0.78) 0%, rgba(242, 238, 229, 0.68) 52%, rgba(248, 244, 236, 0.76) 100%);
-  --surface-fill-strong:
-    linear-gradient(150deg, rgba(252, 250, 245, 0.86) 0%, rgba(242, 238, 229, 0.78) 100%);
+    radial-gradient(ellipse 85% 65% at 50% 34%, rgba(255, 255, 255, 0.5) 0%, transparent 72%),
+    linear-gradient(150deg, rgba(252, 249, 243, 0.82) 0%, rgba(244, 239, 230, 0.74) 100%);
+  --surface-fill-strong: linear-gradient(150deg, rgba(252, 250, 245, 0.88) 0%, rgba(244, 239, 230, 0.82) 100%);
   --surface-fill-hero:
-    radial-gradient(ellipse 80% 65% at 22% 18%, rgba(212, 165, 116, 0.22) 0%, transparent 56%),
-    linear-gradient(145deg, rgba(252, 250, 245, 0.84) 0%, rgba(242, 238, 229, 0.74) 100%);
+    radial-gradient(ellipse 70% 60% at 18% 18%, rgba(224, 182, 132, 0.2) 0%, transparent 56%),
+    radial-gradient(ellipse 64% 56% at 86% 24%, rgba(242, 196, 207, 0.16) 0%, transparent 58%),
+    linear-gradient(148deg, rgba(252, 250, 245, 0.86) 0%, rgba(244, 239, 230, 0.78) 100%);
   --surface-fill-solid-fallback: #f2eee5;
-  --surface-fill-inset: linear-gradient(180deg, rgba(226, 221, 210, 0.74) 0%, rgba(235, 230, 220, 0.66) 100%);
+  --surface-fill-inset: linear-gradient(180deg, rgba(228, 223, 212, 0.74) 0%, rgba(236, 231, 222, 0.68) 100%);
   --surface-fill-inset-fallback: #e5dfd3;
-  --surface-fill-pill: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(242, 238, 229, 0.68) 100%);
+  --surface-fill-pill: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(244, 239, 230, 0.72) 100%);
   --surface-fill-pill-fallback: #efeae0;
-  --surface-fill-footer: linear-gradient(180deg, rgba(244, 240, 232, 0.84) 0%, rgba(234, 229, 218, 0.92) 100%);
-  --surface-border-base: rgba(44, 42, 41, 0.14);
-  --surface-border-rim: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(212, 165, 116, 0.34) 30%,
-    rgba(44, 42, 41, 0.08) 60%,
-    rgba(255, 255, 255, 0.82) 100%
-  );
+  --surface-fill-footer: linear-gradient(180deg, rgba(246, 242, 234, 0.88) 0%, rgba(235, 230, 219, 0.94) 100%);
+  --surface-border-base: rgba(44, 42, 41, 0.13);
   --surface-inset-border: rgba(44, 42, 41, 0.12);
   --surface-shadow:
-    0 12px 32px -10px rgba(44, 42, 41, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -1px 0 rgba(44, 42, 41, 0.06);
+    0 10px 26px -10px rgba(44, 42, 41, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
   --surface-shadow-hover:
-    0 18px 42px -12px rgba(44, 42, 41, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 14px 34px -10px rgba(44, 42, 41, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
 /* =====================================================================
- * PRIMARY GLASS SURFACE + REACT BITS SPOTLIGHT CARD
- * Applies identically to `.hope-surface` and legacy `.skeuo-card`.
+ * PRIMARY ROUNDED GLASS SURFACE + SNAPPY SPOTLIGHT CARD
  * ===================================================================== */
 .hope-surface,
 .skeuo-card {
   --mx: 50%;
-  --my: 35%;
+  --my: 30%;
   --spot-opacity: 0;
-  --spot-border-opacity: 0.42;
 
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 1.25rem;
+  contain: layout style;
+  border-radius: 1.75rem; /* generous rounded default */
   border: 1px solid var(--surface-border-base);
   background-color: var(--surface-fill-solid-fallback); /* never transparent */
   background-image: var(--surface-fill);
   box-shadow: var(--surface-shadow);
   backdrop-filter: var(--surface-blur);
   -webkit-backdrop-filter: var(--surface-blur);
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.32s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
 }
 
-/* When backdrop-filter IS supported, let the translucent tint show blurred background light */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .hope-surface,
   .skeuo-card {
-    background-color: transparent; /* safe because background-image carries guaranteed alpha >= 0.62 */
+    background-color: transparent; /* safe: background-image carries guaranteed alpha >= 0.68 */
   }
 }
 
-/* Ensure all direct children stay crisply above the spotlight/border pseudo-elements */
 .hope-surface > *,
 .skeuo-card > * {
   position: relative;
   z-index: 1;
 }
 
-/* ::before — Glistening translucent gradient border ring (with cursor-lit edge flare) */
+/* ::before — Glistening translucent iridescent border rim (pure static mask = cheap!) */
 .hope-surface::before,
 .skeuo-card::before {
   content: "";
@@ -152,106 +133,81 @@
   padding: 1px;
   border-radius: inherit;
   pointer-events: none;
-  background:
-    radial-gradient(
-      280px circle at var(--mx) var(--my),
-      var(--spotlight-border-color),
-      transparent 65%
-    ),
-    var(--surface-border-rim);
-  opacity: var(--spot-border-opacity);
-  transition: opacity 0.35s ease;
-
-  /* Mask out the center so only the 1px glistening translucent border shows */
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
+  background: var(--surface-border-rim);
+  opacity: 0.56;
+  transition: opacity 0.26s ease;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
 }
 
-/* ::after — React Bits glassy hover gradient spotlight (lets background light bloom through) */
+/* ::after — Lightweight SpotlightCard hover gradient (compositor opacity only!) */
 .hope-surface::after,
 .skeuo-card::after {
   content: "";
   position: absolute;
-  inset: -1px;
+  inset: 0;
   z-index: 0;
   border-radius: inherit;
   pointer-events: none;
-  background:
-    radial-gradient(
-      var(--spotlight-size) circle at var(--mx) var(--my),
-      var(--spotlight-core-color) 0%,
-      var(--spotlight-color) 28%,
-      transparent 62%
-    ),
-    linear-gradient(
-      125deg,
-      rgba(255, 255, 255, 0.08) 0%,
-      transparent 38%,
-      rgba(212, 165, 116, 0.05) 100%
-    );
+  background: radial-gradient(
+    var(--spotlight-size) circle at var(--mx) var(--my),
+    var(--spotlight-core-color) 0%,
+    var(--spotlight-color) 32%,
+    transparent 68%
+  );
   opacity: var(--spot-opacity);
-  mix-blend-mode: screen;
-  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.26s ease;
 }
 
-:root:not(.dark) .hope-surface::after,
-:root:not(.dark) .skeuo-card::after {
-  mix-blend-mode: normal;
-}
-
-/* Pure CSS hover & keyboard focus-within fallback (works before/without JS!) */
 .hope-surface:hover,
 .hope-surface:focus-within,
 .skeuo-card:hover,
 .skeuo-card:focus-within,
 .hope-surface[data-spot-active="true"],
 .skeuo-card[data-spot-active="true"] {
-  --spot-opacity: 0.92;
-  --spot-border-opacity: 0.96;
-  box-shadow: var(--surface-shadow-hover);
+  --spot-opacity: 1;
+  border-color: var(--surface-border-hover);
+}
+
+.hope-surface:hover::before,
+.hope-surface:focus-within::before,
+.hope-surface[data-spot-active="true"]::before {
+  opacity: 1;
 }
 
 .hope-surface--interactive:hover,
 .hope-surface--interactive:focus-within {
-  transform: translateY(-2px);
+  transform: translate3d(0, -3px, 0);
 }
 
-/* Surface variants */
+/* Variants */
 .hope-surface--hero {
   background-image: var(--surface-fill-hero);
-  backdrop-filter: var(--surface-blur-strong);
-  -webkit-backdrop-filter: var(--surface-blur-strong);
-  --spotlight-size: 560px;
+  --spotlight-size: 520px;
 }
 
-.hope-surface--strong,
-.hope-surface-nav {
+.hope-surface--strong {
   background-image: var(--surface-fill-strong);
-  backdrop-filter: var(--surface-blur-strong);
-  -webkit-backdrop-filter: var(--surface-blur-strong);
 }
 
 .hope-surface--nav {
   background-image: var(--surface-fill-strong);
-  backdrop-filter: var(--surface-blur-strong);
-  -webkit-backdrop-filter: var(--surface-blur-strong);
-  --spotlight-size: 360px;
+  backdrop-filter: var(--surface-blur-nav);
+  -webkit-backdrop-filter: var(--surface-blur-nav);
+  border-radius: 9999px;
+  --spotlight-size: 320px;
 }
 
 .hope-surface--footer {
-  border-radius: 0;
+  border-radius: 2rem 2rem 0 0;
   border-left: 0;
   border-right: 0;
   border-bottom: 0;
   background-image: var(--surface-fill-footer);
-  backdrop-filter: var(--surface-blur-strong);
-  -webkit-backdrop-filter: var(--surface-blur-strong);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
   --spot-opacity: 0;
 }
 
@@ -259,9 +215,9 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.28) 25%,
-    rgba(212, 165, 116, 0.34) 50%,
-    rgba(255, 255, 255, 0.28) 75%,
+    rgba(255, 255, 255, 0.32) 25%,
+    rgba(242, 196, 207, 0.34) 50%,
+    rgba(168, 224, 204, 0.32) 75%,
     transparent 100%
   );
   padding: 1px 0 0 0;
@@ -269,69 +225,55 @@
 
 /* Spotlight color presets */
 .hope-spot--gold {
-  --spotlight-color: rgba(212, 165, 116, 0.26);
-  --spotlight-border-color: rgba(255, 234, 196, 0.72);
-  --spotlight-core-color: rgba(255, 249, 235, 0.16);
+  --spotlight-color: rgba(224, 182, 132, 0.22);
+  --spotlight-core-color: rgba(255, 248, 232, 0.14);
 }
 
 .hope-spot--terracotta {
-  --spotlight-color: rgba(196, 98, 56, 0.26);
-  --spotlight-border-color: rgba(244, 178, 138, 0.72);
-  --spotlight-core-color: rgba(255, 236, 224, 0.14);
+  --spotlight-color: rgba(214, 112, 74, 0.22);
+  --spotlight-core-color: rgba(255, 236, 224, 0.13);
 }
 
 .hope-spot--emerald {
-  --spotlight-color: rgba(52, 211, 153, 0.2);
-  --spotlight-border-color: rgba(167, 243, 208, 0.68);
-  --spotlight-core-color: rgba(236, 253, 245, 0.12);
+  --spotlight-color: rgba(120, 220, 184, 0.18);
+  --spotlight-core-color: rgba(232, 255, 246, 0.12);
 }
 
 .hope-spot--amber {
-  --spotlight-color: rgba(245, 158, 11, 0.22);
-  --spotlight-border-color: rgba(253, 230, 138, 0.68);
-  --spotlight-core-color: rgba(255, 251, 235, 0.12);
+  --spotlight-color: rgba(245, 178, 72, 0.2);
+  --spotlight-core-color: rgba(255, 250, 232, 0.12);
 }
 
 .hope-spot--pearl {
-  --spotlight-color: rgba(255, 255, 255, 0.18);
-  --spotlight-border-color: rgba(255, 255, 255, 0.7);
+  --spotlight-color: rgba(242, 196, 207, 0.16);
   --spotlight-core-color: rgba(255, 255, 255, 0.14);
 }
 
 /* =====================================================================
- * RECESSED / INSET TRANSLUCENT SURFACE (wallet boxes, inputs, tracks)
+ * RECESSED INSET SURFACE (NO nested backdrop-filter -> buttery fast!)
  * ===================================================================== */
 .hope-surface-inset,
 .skeuo-inset {
   background-color: var(--surface-fill-inset-fallback);
   background-image: var(--surface-fill-inset);
   border: 1px solid var(--surface-inset-border);
-  border-radius: 0.875rem;
-  backdrop-filter: var(--surface-blur-subtle);
-  -webkit-backdrop-filter: var(--surface-blur-subtle);
+  border-radius: 1.125rem;
   box-shadow:
-    inset 0 2px 8px rgba(0, 0, 0, 0.28),
+    inset 0 2px 6px rgba(0, 0, 0, 0.24),
     inset 0 -1px 0 rgba(255, 255, 255, 0.08);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .hope-surface-inset,
-  .skeuo-inset {
-    background-color: transparent;
-  }
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .hope-surface-inset:focus,
 .hope-surface-inset:focus-within {
-  border-color: rgba(212, 165, 116, 0.62);
+  border-color: rgba(224, 182, 132, 0.65);
   box-shadow:
-    inset 0 2px 8px rgba(0, 0, 0, 0.28),
-    0 0 0 3px rgba(212, 165, 116, 0.16);
+    inset 0 2px 6px rgba(0, 0, 0, 0.24),
+    0 0 0 3px rgba(224, 182, 132, 0.16);
 }
 
 /* =====================================================================
- * TRANSLUCENT PILLS / TAGS / CHIPS
+ * TRANSLUCENT ROUNDED PILLS / TAGS / CHIPS (NO nested backdrop-filter!)
  * ===================================================================== */
 .hope-surface-pill,
 .skeuo-tag {
@@ -339,76 +281,233 @@
   align-items: center;
   gap: 0.375rem;
   border-radius: 9999px;
-  border: 1px solid rgba(245, 240, 230, 0.18);
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 246, 234, 0.2);
   background-color: var(--surface-fill-pill-fallback);
   background-image: var(--surface-fill-pill);
-  backdrop-filter: var(--surface-blur-subtle);
-  -webkit-backdrop-filter: var(--surface-blur-subtle);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  transition: border-color 0.22s ease, background-image 0.22s ease, transform 0.22s ease, color 0.22s ease;
-}
-
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .hope-surface-pill,
-  .skeuo-tag {
-    background-color: transparent;
-  }
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 
 .hope-surface-pill:hover,
 .skeuo-tag:hover {
-  border-color: rgba(212, 165, 116, 0.56);
-  transform: translateY(-1px);
+  border-color: rgba(224, 182, 132, 0.62);
+  transform: translate3d(0, -1px, 0);
 }
 
 /* =====================================================================
- * GLISTENING BUTTONS
+ * ROUNDED GLISTENING PILL BUTTONS (NEVER WRAP!)
  * ===================================================================== */
 .hope-btn-primary,
 .skeuo-btn-primary {
-  background: linear-gradient(135deg, rgba(164, 74, 40, 0.94) 0%, rgba(140, 63, 35, 0.92) 52%, rgba(212, 165, 116, 0.88) 100%);
-  border: 1px solid rgba(255, 232, 200, 0.34);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: linear-gradient(125deg, #a84d2c 0%, #8c3f23 48%, #d4a574 100%);
+  border: 1px solid rgba(255, 238, 214, 0.38);
   color: #fff;
   box-shadow:
-    0 8px 24px -6px rgba(140, 63, 35, 0.52),
-    inset 0 1px 0 rgba(255, 255, 255, 0.34);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    0 8px 20px -6px rgba(140, 63, 35, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .hope-btn-primary:hover,
 .skeuo-btn-primary:hover {
-  filter: brightness(1.06);
-  box-shadow:
-    0 12px 30px -6px rgba(140, 63, 35, 0.62),
-    inset 0 1px 0 rgba(255, 255, 255, 0.44);
-  transform: translateY(-1px);
+  filter: brightness(1.07);
+  transform: translate3d(0, -1px, 0);
 }
 
 .hope-btn-primary:active,
 .skeuo-btn-primary:active {
-  transform: translateY(0) scale(0.985);
+  transform: translate3d(0, 0, 0) scale(0.98);
 }
 
 .hope-btn-ghost,
 .skeuo-btn-ghost {
-  background-color: rgba(28, 34, 30, 0.62);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
-  border: 1px solid rgba(245, 240, 230, 0.22);
-  backdrop-filter: var(--surface-blur-subtle);
-  -webkit-backdrop-filter: var(--surface-blur-subtle);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: rgba(28, 34, 30, 0.72);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(255, 246, 234, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .hope-btn-ghost:hover,
 .skeuo-btn-ghost:hover {
-  background-color: rgba(40, 48, 42, 0.78);
-  border-color: rgba(212, 165, 116, 0.56);
-  transform: translateY(-1px);
+  background-color: rgba(40, 48, 42, 0.86);
+  border-color: rgba(224, 182, 132, 0.62);
+  transform: translate3d(0, -1px, 0);
 }
 
 /* =====================================================================
- * HEADINGS & PROGRESS BAR
+ * CUTE REFINED HOLOGRAPHIC CROSS EMBLEM (Sidebar + Mini Nav/Footer)
+ * ===================================================================== */
+.holo-cross-stage {
+  perspective: 720px;
+  display: flex;
+  justify-content: center;
+}
+
+.holo-cross-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 152px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  border: 1px solid rgba(255, 248, 240, 0.32);
+  background:
+    radial-gradient(circle at 22% 22%, rgba(255, 214, 224, 0.34) 0%, transparent 52%),
+    radial-gradient(circle at 80% 78%, rgba(168, 232, 214, 0.28) 0%, transparent 54%),
+    radial-gradient(circle at 50% 48%, rgba(255, 242, 212, 0.26) 0%, transparent 62%),
+    linear-gradient(135deg, rgba(46, 52, 48, 0.72) 0%, rgba(28, 32, 30, 0.72) 100%);
+  box-shadow:
+    0 12px 28px -8px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(242, 196, 207, 0.25);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+/* Soft pearlescent holographic foil sweep */
+.holo-cross-foil {
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 210deg at 50% 50%,
+    rgba(255, 200, 218, 0.32),
+    rgba(255, 234, 190, 0.34),
+    rgba(176, 238, 220, 0.32),
+    rgba(196, 216, 255, 0.3),
+    rgba(255, 200, 218, 0.32)
+  );
+  opacity: 0.45;
+  transform: rotate(0deg) translateZ(0);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.holo-cross-card:hover {
+  transform: rotateY(16deg) rotateX(6deg) scale(1.03);
+  border-color: rgba(255, 240, 220, 0.65);
+}
+
+.holo-cross-card:hover .holo-cross-foil {
+  opacity: 0.78;
+  transform: rotate(45deg) scale(1.06);
+}
+
+/* Inner soft frosted halo cushion behind cross */
+.holo-cross-halo {
+  position: relative;
+  z-index: 1;
+  width: 5.25rem;
+  height: 5.25rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(242, 196, 207, 0.2) 48%,
+    rgba(168, 224, 204, 0.08) 78%,
+    transparent 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.holo-cross-card:hover .holo-cross-halo {
+  transform: scale(1.08) translateZ(14px);
+}
+
+.holo-cross-glyph {
+  font-family: var(--primary-serif);
+  font-size: 3.15rem;
+  line-height: 1;
+  background: linear-gradient(
+    135deg,
+    #fff8f0 0%,
+    #f2c4cf 28%,
+    #e8c48e 52%,
+    #a8e0cc 76%,
+    #fff4e8 100%
+  );
+  background-size: 220% 220%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 10px rgba(242, 196, 207, 0.48));
+  transition: background-position 0.7s ease, transform 0.4s ease;
+}
+
+.holo-cross-card:hover .holo-cross-glyph {
+  background-position: 100% 50%;
+  transform: scale(1.08);
+}
+
+/* Cute delicate sparkle dots */
+.holo-sparkle {
+  position: absolute;
+  z-index: 2;
+  color: rgba(255, 248, 238, 0.85);
+  font-size: 0.78rem;
+  pointer-events: none;
+  text-shadow: 0 0 8px rgba(255, 224, 210, 0.8);
+  animation: holoTwinkle 3.6s ease-in-out infinite;
+}
+
+.holo-sparkle--1 { top: 18%; left: 20%; animation-delay: 0s; }
+.holo-sparkle--2 { top: 22%; right: 20%; font-size: 0.65rem; animation-delay: 1.2s; }
+.holo-sparkle--3 { bottom: 20%; right: 26%; font-size: 0.7rem; animation-delay: 2.1s; }
+.holo-sparkle--4 { bottom: 24%; left: 25%; font-size: 0.58rem; animation-delay: 0.7s; }
+
+@keyframes holoTwinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+/* Mini holographic cross badge (Navbar / Footer) */
+.holo-cross-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 248, 238, 0.42);
+  background: linear-gradient(135deg, #f2c4cf 0%, #e0b684 48%, #a8e0cc 100%);
+  color: #241b17;
+  box-shadow:
+    0 4px 14px -4px rgba(224, 182, 132, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.25s ease;
+}
+
+.group:hover .holo-cross-badge,
+.holo-cross-badge:hover {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* =====================================================================
+ * PROGRESS BAR & HEADINGS
  * ===================================================================== */
 .skeuo-heading {
   font-family: var(--primary-serif);
@@ -425,31 +524,28 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, rgba(212, 165, 116, 0.55), rgba(140, 63, 35, 0.3) 50%, transparent);
+  background: linear-gradient(90deg, rgba(224, 182, 132, 0.55), rgba(242, 196, 207, 0.3) 50%, transparent);
 }
 
 .skeuo-progress {
   height: 10px;
   border-radius: 9999px;
   background: rgba(14, 18, 15, 0.72);
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.38);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.34);
   overflow: hidden;
-  border: 1px solid rgba(245, 240, 230, 0.14);
+  border: 1px solid rgba(255, 246, 234, 0.14);
 }
 
 .skeuo-progress-fill {
   height: 100%;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #2e4032, #8c3f23, #d4a574);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 10px rgba(212, 165, 116, 0.35);
-  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(90deg, #a8e0cc, #e0b684, #f2c4cf);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* =====================================================================
- * COMMUNITY-APPROVED ROBUST FALLBACKS (NEVER TRANSPARENT)
+ * ROBUST COMMUNITY-APPROVED FALLBACKS (NEVER TRANSPARENT)
  * ===================================================================== */
-
-/* 1. Browsers without backdrop-filter support */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .hope-surface,
   .skeuo-card,
@@ -457,43 +553,22 @@
   .hope-surface--strong,
   .hope-surface--nav {
     background-color: var(--surface-fill-solid-fallback);
-    background-image: linear-gradient(155deg, rgba(44, 50, 46, 0.96) 0%, rgba(28, 33, 30, 0.96) 100%);
+    background-image: linear-gradient(155deg, rgba(42, 48, 44, 0.96) 0%, rgba(27, 32, 29, 0.96) 100%);
   }
 
   .hope-surface--footer {
-    background-color: #171b18;
-    background-image: linear-gradient(180deg, rgba(24, 29, 26, 0.98) 0%, rgba(15, 18, 16, 0.98) 100%);
-  }
-
-  .hope-surface-inset,
-  .skeuo-inset {
-    background-color: var(--surface-fill-inset-fallback);
-    background-image: none;
-  }
-
-  .hope-surface-pill,
-  .skeuo-tag {
-    background-color: var(--surface-fill-pill-fallback);
-    background-image: none;
+    background-color: #161a17;
+    background-image: linear-gradient(180deg, rgba(24, 29, 26, 0.98) 0%, rgba(14, 18, 15, 0.98) 100%);
   }
 }
 
-/* 2. Browsers without mask-composite border-rim support */
 @supports not ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
   .hope-surface::before,
   .skeuo-card::before {
     display: none;
   }
-
-  .hope-surface:hover,
-  .hope-surface:focus-within,
-  .skeuo-card:hover,
-  .skeuo-card:focus-within {
-    border-color: rgba(212, 165, 116, 0.56);
-  }
 }
 
-/* 3. OS Reduced Transparency preference */
 @media (prefers-reduced-transparency: reduce) {
   .hope-surface,
   .skeuo-card,
@@ -506,64 +581,41 @@
     background-color: var(--surface-fill-solid-fallback);
     background-image: none;
   }
-
-  .hope-surface-inset,
-  .skeuo-inset {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background-color: var(--surface-fill-inset-fallback);
-    background-image: none;
-  }
-
-  .hope-surface-pill,
-  .skeuo-tag,
-  .hope-btn-ghost,
-  .skeuo-btn-ghost {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background-color: var(--surface-fill-pill-fallback);
-    background-image: none;
-  }
 }
 
-/* 4. OS Reduced Motion preference */
 @media (prefers-reduced-motion: reduce) {
   .hope-surface,
   .skeuo-card,
   .hope-surface::before,
-  .skeuo-card::before,
   .hope-surface::after,
-  .skeuo-card::after,
+  .holo-cross-card,
+  .holo-cross-foil,
+  .holo-cross-halo,
+  .holo-cross-glyph,
+  .holo-sparkle,
   .hope-surface-pill,
-  .skeuo-tag,
   .hope-btn-primary,
   .hope-btn-ghost {
     transition: none;
+    animation: none;
   }
-
   .hope-surface--interactive:hover,
-  .hope-surface-pill:hover,
-  .hope-btn-primary:hover,
-  .hope-btn-ghost:hover {
+  .holo-cross-card:hover {
     transform: none;
   }
 }
 
-/* 5. Touch / non-hover devices */
 @media (hover: none) {
   .hope-surface--interactive:hover {
     transform: none;
   }
 }
 
-/* 6. Windows High Contrast / Forced Colors */
 @media (forced-colors: active) {
   .hope-surface,
   .skeuo-card,
   .hope-surface-inset,
-  .skeuo-inset,
-  .hope-surface-pill,
-  .skeuo-tag {
+  .hope-surface-pill {
     forced-color-adjust: auto;
     background: Canvas;
     color: CanvasText;
@@ -572,11 +624,8 @@
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
-
   .hope-surface::before,
-  .hope-surface::after,
-  .skeuo-card::before,
-  .skeuo-card::after {
+  .hope-surface::after {
     display: none;
   }
 }
