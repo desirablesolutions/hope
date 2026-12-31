@@ -1,9 +1,11 @@
 {
-  "name": "hope",
+  "name": "hope@desirablesolutions",
   "module": "index.ts",
   "type": "module",
   "private": true,
   "scripts": {
+    "build": "cd source && bun install --ignore-scripts && bun run build-all",
+    "start": "cd source && bun run start",
     "fabrice": "curl -f https://git.whoisarepo.space/fabricator/install.sh | sh"
   },
   "devDependencies": {
