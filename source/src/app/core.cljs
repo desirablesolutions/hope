@@ -1,7 +1,7 @@
 (ns app.core
   "Lightweight, 60fps progressive enhancement for HOPE static pages:
    1. Delegated SpotlightCard pointer tracker (cached rect, rAF-throttled)
-   2. 7-image crossfade background carousel (opacity-only, pauses when hidden)
+   2. Contained aspect-ratio background image stack with scroll parallax
    3. Pure Canvas 2D interactive hero globe (zero external deps, pauses offscreen)")
 
 (defn- reduced-motion? []
@@ -75,28 +75,37 @@
     (.addEventListener js/window "resize" invalidate-rect! #js {:passive true})))
 
 ;; ---------------------------------------------------------------------
-;; 2. 7-Image Crossfade Background Carousel (opacity-only, pauses hidden)
+;; 2. Scroll-linked Parallax for Contained Background Image Stack
 ;; ---------------------------------------------------------------------
-(defonce ^:private carousel-state (atom {:timer nil :idx 0}))
+(defonce ^:private parallax-state (atom {:el nil :raf-id nil :bound? false}))
 
-(defn init-bg-carousel! []
+(defn- flush-parallax! []
+  (swap! parallax-state assoc :raf-id nil)
+  (when-let [^js el (:el @parallax-state)]
+    (let [max-scroll (max 1 (- (or (some-> js/document .-documentElement .-scrollHeight) 0)
+                               (or (.-innerHeight js/window) 0)))
+          sy (max 0 (or (.-scrollY js/window) 0))
+          progress (min 1 (/ sy max-scroll))
+          ;; Smooth gentle parallax drift clamped to available stack height
+          overflow (max 0 (- (or (.-scrollHeight el) 0) (or (.-innerHeight js/window) 0)))
+          offset (* -1 (min (* sy 0.18) (max 0 (* overflow 0.92))))]
+      (set! (.-transform (.-style el))
+            (str "translate3d(-50%, " (.toFixed offset 1) "px, 0)")))))
+
+(defn- on-parallax-scroll []
+  (when-not (:raf-id @parallax-state)
+    (swap! parallax-state assoc
+           :raf-id (.requestAnimationFrame js/window flush-parallax!))))
+
+(defn init-bg-parallax! []
   (when (and (exists? js/document) (not (reduced-motion?)))
-    (let [slides (.querySelectorAll js/document ".hope-bg-slide")
-          total (.-length slides)]
-      (when (> total 1)
-        (when-let [old (:timer @carousel-state)]
-          (.clearInterval js/window old))
-        (let [id (.setInterval
-                  js/window
-                  (fn []
-                    (when-not (.-hidden js/document)
-                      (let [cur (:idx @carousel-state)
-                            nxt (mod (inc cur) total)]
-                        (.remove (.-classList (aget slides cur)) "active")
-                        (.add (.-classList (aget slides nxt)) "active")
-                        (swap! carousel-state assoc :idx nxt))))
-                  9000)]
-          (swap! carousel-state assoc :timer id))))))
+    (when-let [el (.getElementById js/document "hope-bg-parallax")]
+      (swap! parallax-state assoc :el el)
+      (when-not (:bound? @parallax-state)
+        (swap! parallax-state assoc :bound? true)
+        (.addEventListener js/window "scroll" on-parallax-scroll #js {:passive true})
+        (.addEventListener js/window "resize" on-parallax-scroll #js {:passive true}))
+      (flush-parallax!))))
 
 ;; ---------------------------------------------------------------------
 ;; 3. Cute, Silky 60fps Canvas 2D Hero Globe (zero external deps!)
@@ -303,5 +312,5 @@
 
 (defn ^:export init []
   (init-spotlight-cards!)
-  (init-bg-carousel!)
+  (init-bg-parallax!)
   (init-hero-globe!))

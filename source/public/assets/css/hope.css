@@ -78,67 +78,98 @@ nav a {
   font-size: clamp(1.2rem, 3vw, 2rem);
 }
 
-/* --- SITEWIDE 7-IMAGE BACKGROUND CAROUSEL (zero filter:blur for 60fps!) --- */
-.hope-bg-carousel {
+/* --- SITEWIDE CONTAINED ASPECT-RATIO BACKGROUND IMAGE STACK WITH PARALLAX --- */
+.hope-bg-stack {
   position: fixed;
   inset: 0;
-  z-index: -20;
+  z-index: 0;
   pointer-events: none;
   overflow: hidden;
   contain: strict;
   background:
-    radial-gradient(ellipse 70% 55% at 18% 20%, rgba(224, 182, 132, 0.22), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 18% 20%, rgba(224, 182, 132, 0.2), transparent 60%),
     radial-gradient(ellipse 65% 55% at 84% 28%, rgba(242, 196, 207, 0.12), transparent 58%),
-    radial-gradient(ellipse 75% 60% at 50% 88%, rgba(46, 64, 50, 0.34), transparent 62%),
-    linear-gradient(160deg, var(--color-bg) 0%, #1c211d 48%, var(--color-bg-deep) 100%);
+    linear-gradient(165deg, var(--color-bg) 0%, #1c221d 52%, var(--color-bg-deep) 100%);
 }
 
-.hope-bg-slide {
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+.hope-bg-stack-inner {
   position: absolute;
-  inset: 0;
+  top: -4vh;
+  left: 50%;
+  width: min(100%, 1440px);
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  transform: translate3d(-50%, 0, 0);
+  will-change: transform;
+}
+
+@media (max-width: 900px) {
+  .hope-bg-stack-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .hope-bg-stack-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hope-bg-tile {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 248, 238, 0.14);
+  background: rgba(22, 27, 24, 0.72);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.45);
+}
+
+.hope-bg-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 32%;
-  opacity: 0;
-  transition: opacity 2.2s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: opacity;
-  transform: translateZ(0);
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0.62;
+  border-radius: inherit;
 }
 
-.hope-bg-slide.active {
-  opacity: 0.44;
+:root:not(.dark) .hope-bg-img {
+  opacity: 0.55;
 }
 
-:root:not(.dark) .hope-bg-slide.active {
-  opacity: 0.34;
-}
-
-/* Pure radial-gradient atmospheric scrim (zero expensive blur() filters) */
-.hope-bg-tint {
+/* Soft edge vignette keeping tiles vibrant behind frosted glass */
+.hope-bg-vignette {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 72% 48% at 82% 14%, rgba(242, 196, 207, 0.14), transparent 58%),
-    radial-gradient(ellipse 70% 52% at 16% 24%, rgba(224, 182, 132, 0.16), transparent 58%),
-    radial-gradient(ellipse 64% 50% at 55% 86%, rgba(168, 224, 204, 0.08), transparent 60%),
+    radial-gradient(ellipse 90% 82% at 50% 42%, transparent 32%, rgba(16, 20, 17, 0.52) 100%),
     linear-gradient(
       180deg,
-      rgba(16, 20, 17, 0.48) 0%,
-      rgba(16, 20, 17, 0.38) 46%,
-      rgba(12, 16, 13, 0.58) 100%
+      rgba(16, 20, 17, 0.34) 0%,
+      rgba(16, 20, 17, 0.16) 45%,
+      rgba(12, 16, 13, 0.48) 100%
     );
 }
 
-:root:not(.dark) .hope-bg-tint {
+:root:not(.dark) .hope-bg-vignette {
   background:
-    radial-gradient(ellipse 72% 48% at 82% 14%, rgba(242, 196, 207, 0.22), transparent 58%),
-    radial-gradient(ellipse 70% 52% at 16% 24%, rgba(224, 182, 132, 0.22), transparent 58%),
+    radial-gradient(ellipse 90% 82% at 50% 42%, transparent 30%, rgba(239, 235, 226, 0.62) 100%),
     linear-gradient(
       180deg,
-      rgba(244, 240, 232, 0.6) 0%,
-      rgba(244, 240, 232, 0.5) 48%,
-      rgba(233, 227, 216, 0.68) 100%
+      rgba(244, 240, 232, 0.42) 0%,
+      rgba(244, 240, 232, 0.22) 48%,
+      rgba(233, 227, 216, 0.52) 100%
     );
 }
 
@@ -225,22 +256,22 @@ nav a {
   :where(html) {
     scroll-behavior: auto;
   }
-  .hope-bg-slide {
-    transition: none;
+  .hope-bg-stack-inner {
+    will-change: auto;
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .hope-bg-slide.active {
-    opacity: 0.12;
+  .hope-bg-img {
+    opacity: 0.2;
   }
-  .hope-bg-tint {
-    background: rgba(var(--surface-tint-strong-rgb), 0.94);
+  .hope-bg-vignette {
+    background: rgba(var(--surface-tint-strong-rgb), 0.9);
   }
 }
 
 @media (forced-colors: active) {
-  .hope-bg-carousel {
+  .hope-bg-stack {
     display: none;
   }
 }
