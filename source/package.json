@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "npx shadow-cljs watch :app :ssg",
     "build-cljs": "npx shadow-cljs release :app :ssg",
-    "build-html": "node ./dist/ssg/build.cjs",
-    "build-all": "npm run build-cljs && npm run build-html",
+    "build-html": "node ./build/ssg/build.cjs",
+    "build-all": "node ./scripts/build.mjs",
     "build": "npm run build-all",
     "serve": "bun run server.ts",
     "start": "bun run server.ts"
