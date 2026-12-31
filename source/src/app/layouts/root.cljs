@@ -1,37 +1,6 @@
 (ns app.layouts.root
   (:require [uix.core :as uix :refer [defui $]]))
 
-(def tailwind-config-js
-  "tailwind.config = {
-    darkMode: 'class',
-    theme: {
-      extend: {
-        colors: {
-          hope: {
-            canvas: '#161A17',
-            deep: '#101411',
-            surface: '#1E2320',
-            sand: '#F3EFE7',
-            gold: '#E0B684',
-            blush: '#F2C4CF',
-            mint: '#A8E0CC',
-            terracotta: '#8C3F23',
-            forest: '#2E4032'
-          }
-        },
-        fontFamily: {
-          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-          serif: ['Libre Baskerville', 'Georgia', 'serif'],
-          mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
-        },
-        backdropBlur: {
-          glass: '12px',
-          'glass-nav': '16px'
-        }
-      }
-    }
-  };")
-
 (def bg-slides
   ["/hope-bg-1.jpg"
    "/hope-bg-2.jpg"
@@ -65,11 +34,10 @@
         ($ :link {:rel "preconnect" :href "https://fonts.googleapis.com"})
         ($ :link {:rel "preconnect" :href "https://fonts.gstatic.com" :cross-origin "anonymous"})
         ($ :link {:rel "stylesheet" :href "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap"})
-        ($ :script {:src "https://cdn.tailwindcss.com"})
-        ($ :script {:dangerouslySetInnerHTML {:__html tailwind-config-js}})
+        ($ :link {:rel "stylesheet" :href "/assets/css/tailwind.css"})
         ($ :link {:rel "stylesheet" :href "/assets/css/hope.css"})
         ($ :link {:rel "stylesheet" :href "/assets/css/skeuomorphic.css"})
-        ($ :script {:type "module" :src "/assets/js/main.js"}))
+        ($ :script {:defer true :src "/assets/js/main.js"}))
      ($ :body {:class "min-h-screen bg-[#161A17] text-[#F3EFE7] antialiased selection:bg-[#8C3F23] selection:text-white font-sans relative"}
         ($ background-carousel)
         ($ :div#app {:class "relative z-0"}
