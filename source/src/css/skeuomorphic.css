@@ -1,143 +1,417 @@
 /**
- * SKEUOMORPHIC_STYLE — Frutiger Aero / 2000s Nostalgia
- * Glassmorphism, rounded corners, depth, nature, translucency
- * Source: LIFT_TO_MVP.edn :: [[[ Structural_Constraint ]]]
+ * HOPE Invariant Frosted Glass Surface System & React Bits SpotlightCard
+ * - Guaranteed non-transparent base fill sitewide (never washes out or disappears)
+ * - Backdrop blur + glistening translucent masked gradient border + luminous center sheen
+ * - Pointer-tracking glassy hover gradient (React Bits SpotlightCard pattern)
+ * - Community-approved progressive enhancement fallbacks:
+ *   @supports not (backdrop-filter), @supports not (mask-composite),
+ *   prefers-reduced-transparency, prefers-reduced-motion, forced-colors, hover: none
  */
 
-/* ===== SKEUOMORPHIC CARD SURFACE ===== */
-.skeuo-card {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(255, 255, 255, 0.02) 100%
+:root {
+  /* Core invariant glass tokens */
+  --surface-blur: blur(22px) saturate(165%);
+  --surface-blur-strong: blur(28px) saturate(185%);
+  --surface-blur-subtle: blur(14px) saturate(150%);
+
+  /* Dark mode default — high-craft translucent obsidian-sage glass (never transparent) */
+  --surface-fill:
+    radial-gradient(ellipse 90% 70% at 50% 38%, rgba(255, 244, 224, 0.085) 0%, rgba(212, 165, 116, 0.03) 48%, transparent 78%),
+    linear-gradient(145deg, rgba(38, 44, 40, 0.72) 0%, rgba(24, 29, 26, 0.62) 52%, rgba(30, 35, 31, 0.7) 100%);
+  --surface-fill-strong:
+    radial-gradient(ellipse 90% 70% at 50% 35%, rgba(255, 244, 224, 0.1) 0%, rgba(212, 165, 116, 0.04) 46%, transparent 76%),
+    linear-gradient(150deg, rgba(36, 42, 38, 0.8) 0%, rgba(22, 26, 23, 0.72) 54%, rgba(27, 32, 28, 0.78) 100%);
+  --surface-fill-hero:
+    radial-gradient(ellipse 80% 65% at 22% 18%, rgba(212, 165, 116, 0.14) 0%, transparent 56%),
+    radial-gradient(ellipse 70% 60% at 85% 80%, rgba(140, 63, 35, 0.13) 0%, transparent 58%),
+    radial-gradient(ellipse 90% 70% at 50% 42%, rgba(255, 248, 232, 0.09) 0%, transparent 70%),
+    linear-gradient(145deg, rgba(36, 42, 38, 0.76) 0%, rgba(22, 26, 23, 0.64) 50%, rgba(29, 34, 30, 0.74) 100%);
+  --surface-fill-solid-fallback: #1f2421;
+  --surface-fill-inset: linear-gradient(180deg, rgba(14, 18, 15, 0.68) 0%, rgba(18, 22, 19, 0.6) 100%);
+  --surface-fill-inset-fallback: #161a17;
+  --surface-fill-pill: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(28, 34, 30, 0.62) 100%);
+  --surface-fill-pill-fallback: #262c28;
+  --surface-fill-footer:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(212, 165, 116, 0.08) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(22, 26, 23, 0.78) 0%, rgba(14, 17, 15, 0.88) 100%);
+
+  /* Glistening translucent borders */
+  --surface-border-base: rgba(242, 237, 226, 0.16);
+  --surface-border-rim: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(212, 165, 116, 0.28) 26%,
+    rgba(255, 255, 255, 0.08) 54%,
+    rgba(212, 165, 116, 0.2) 78%,
+    rgba(255, 255, 255, 0.34) 100%
   );
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --surface-inset-border: rgba(242, 237, 226, 0.12);
+
+  /* Layered glass shadows (outer depth + inner specular lip + bottom rim) */
+  --surface-shadow:
+    0 14px 40px -10px rgba(0, 0, 0, 0.48),
+    0 2px 10px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  --surface-shadow-hover:
+    0 20px 52px -12px rgba(0, 0, 0, 0.56),
+    0 0 28px -8px var(--spotlight-color),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(212, 165, 116, 0.12);
+
+  /* Default React Bits SpotlightCard glow tokens */
+  --spotlight-color: rgba(212, 165, 116, 0.24);
+  --spotlight-border-color: rgba(255, 236, 205, 0.68);
+  --spotlight-core-color: rgba(255, 250, 240, 0.16);
+  --spotlight-size: 440px;
 }
 
-.skeuo-card:hover {
-  box-shadow:
-    0 12px 48px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
-  border-color: rgba(255, 255, 255, 0.18);
+/* Light-mode surface invariance (if .dark is ever toggled off) */
+:root:not(.dark) {
+  --surface-fill:
+    radial-gradient(ellipse 90% 70% at 50% 38%, rgba(255, 255, 255, 0.46) 0%, rgba(255, 248, 232, 0.18) 52%, transparent 80%),
+    linear-gradient(145deg, rgba(250, 248, 242, 0.78) 0%, rgba(242, 238, 229, 0.68) 52%, rgba(248, 244, 236, 0.76) 100%);
+  --surface-fill-strong:
+    linear-gradient(150deg, rgba(252, 250, 245, 0.86) 0%, rgba(242, 238, 229, 0.78) 100%);
+  --surface-fill-hero:
+    radial-gradient(ellipse 80% 65% at 22% 18%, rgba(212, 165, 116, 0.22) 0%, transparent 56%),
+    linear-gradient(145deg, rgba(252, 250, 245, 0.84) 0%, rgba(242, 238, 229, 0.74) 100%);
+  --surface-fill-solid-fallback: #f2eee5;
+  --surface-fill-inset: linear-gradient(180deg, rgba(226, 221, 210, 0.74) 0%, rgba(235, 230, 220, 0.66) 100%);
+  --surface-fill-inset-fallback: #e5dfd3;
+  --surface-fill-pill: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(242, 238, 229, 0.68) 100%);
+  --surface-fill-pill-fallback: #efeae0;
+  --surface-fill-footer: linear-gradient(180deg, rgba(244, 240, 232, 0.84) 0%, rgba(234, 229, 218, 0.92) 100%);
+  --surface-border-base: rgba(44, 42, 41, 0.14);
+  --surface-border-rim: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(212, 165, 116, 0.34) 30%,
+    rgba(44, 42, 41, 0.08) 60%,
+    rgba(255, 255, 255, 0.82) 100%
+  );
+  --surface-inset-border: rgba(44, 42, 41, 0.12);
+  --surface-shadow:
+    0 12px 32px -10px rgba(44, 42, 41, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(44, 42, 41, 0.06);
+  --surface-shadow-hover:
+    0 18px 42px -12px rgba(44, 42, 41, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* =====================================================================
+ * PRIMARY GLASS SURFACE + REACT BITS SPOTLIGHT CARD
+ * Applies identically to `.hope-surface` and legacy `.skeuo-card`.
+ * ===================================================================== */
+.hope-surface,
+.skeuo-card {
+  --mx: 50%;
+  --my: 35%;
+  --spot-opacity: 0;
+  --spot-border-opacity: 0.42;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid var(--surface-border-base);
+  background-color: var(--surface-fill-solid-fallback); /* never transparent */
+  background-image: var(--surface-fill);
+  box-shadow: var(--surface-shadow);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease;
+}
+
+/* When backdrop-filter IS supported, let the translucent tint show blurred background light */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hope-surface,
+  .skeuo-card {
+    background-color: transparent; /* safe because background-image carries guaranteed alpha >= 0.62 */
+  }
+}
+
+/* Ensure all direct children stay crisply above the spotlight/border pseudo-elements */
+.hope-surface > *,
+.skeuo-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ::before — Glistening translucent gradient border ring (with cursor-lit edge flare) */
+.hope-surface::before,
+.skeuo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      280px circle at var(--mx) var(--my),
+      var(--spotlight-border-color),
+      transparent 65%
+    ),
+    var(--surface-border-rim);
+  opacity: var(--spot-border-opacity);
+  transition: opacity 0.35s ease;
+
+  /* Mask out the center so only the 1px glistening translucent border shows */
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* ::after — React Bits glassy hover gradient spotlight (lets background light bloom through) */
+.hope-surface::after,
+.skeuo-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      var(--spotlight-size) circle at var(--mx) var(--my),
+      var(--spotlight-core-color) 0%,
+      var(--spotlight-color) 28%,
+      transparent 62%
+    ),
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      transparent 38%,
+      rgba(212, 165, 116, 0.05) 100%
+    );
+  opacity: var(--spot-opacity);
+  mix-blend-mode: screen;
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root:not(.dark) .hope-surface::after,
+:root:not(.dark) .skeuo-card::after {
+  mix-blend-mode: normal;
+}
+
+/* Pure CSS hover & keyboard focus-within fallback (works before/without JS!) */
+.hope-surface:hover,
+.hope-surface:focus-within,
+.skeuo-card:hover,
+.skeuo-card:focus-within,
+.hope-surface[data-spot-active="true"],
+.skeuo-card[data-spot-active="true"] {
+  --spot-opacity: 0.92;
+  --spot-border-opacity: 0.96;
+  box-shadow: var(--surface-shadow-hover);
+}
+
+.hope-surface--interactive:hover,
+.hope-surface--interactive:focus-within {
   transform: translateY(-2px);
 }
 
-/* ===== SKEUO INNER PRESSED SURFACE ===== */
+/* Surface variants */
+.hope-surface--hero {
+  background-image: var(--surface-fill-hero);
+  backdrop-filter: var(--surface-blur-strong);
+  -webkit-backdrop-filter: var(--surface-blur-strong);
+  --spotlight-size: 560px;
+}
+
+.hope-surface--strong,
+.hope-surface-nav {
+  background-image: var(--surface-fill-strong);
+  backdrop-filter: var(--surface-blur-strong);
+  -webkit-backdrop-filter: var(--surface-blur-strong);
+}
+
+.hope-surface--nav {
+  background-image: var(--surface-fill-strong);
+  backdrop-filter: var(--surface-blur-strong);
+  -webkit-backdrop-filter: var(--surface-blur-strong);
+  --spotlight-size: 360px;
+}
+
+.hope-surface--footer {
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  background-image: var(--surface-fill-footer);
+  backdrop-filter: var(--surface-blur-strong);
+  -webkit-backdrop-filter: var(--surface-blur-strong);
+  --spot-opacity: 0;
+}
+
+.hope-surface--footer::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 25%,
+    rgba(212, 165, 116, 0.34) 50%,
+    rgba(255, 255, 255, 0.28) 75%,
+    transparent 100%
+  );
+  padding: 1px 0 0 0;
+}
+
+/* Spotlight color presets */
+.hope-spot--gold {
+  --spotlight-color: rgba(212, 165, 116, 0.26);
+  --spotlight-border-color: rgba(255, 234, 196, 0.72);
+  --spotlight-core-color: rgba(255, 249, 235, 0.16);
+}
+
+.hope-spot--terracotta {
+  --spotlight-color: rgba(196, 98, 56, 0.26);
+  --spotlight-border-color: rgba(244, 178, 138, 0.72);
+  --spotlight-core-color: rgba(255, 236, 224, 0.14);
+}
+
+.hope-spot--emerald {
+  --spotlight-color: rgba(52, 211, 153, 0.2);
+  --spotlight-border-color: rgba(167, 243, 208, 0.68);
+  --spotlight-core-color: rgba(236, 253, 245, 0.12);
+}
+
+.hope-spot--amber {
+  --spotlight-color: rgba(245, 158, 11, 0.22);
+  --spotlight-border-color: rgba(253, 230, 138, 0.68);
+  --spotlight-core-color: rgba(255, 251, 235, 0.12);
+}
+
+.hope-spot--pearl {
+  --spotlight-color: rgba(255, 255, 255, 0.18);
+  --spotlight-border-color: rgba(255, 255, 255, 0.7);
+  --spotlight-core-color: rgba(255, 255, 255, 0.14);
+}
+
+/* =====================================================================
+ * RECESSED / INSET TRANSLUCENT SURFACE (wallet boxes, inputs, tracks)
+ * ===================================================================== */
+.hope-surface-inset,
 .skeuo-inset {
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 14px;
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
+  background-color: var(--surface-fill-inset-fallback);
+  background-image: var(--surface-fill-inset);
+  border: 1px solid var(--surface-inset-border);
+  border-radius: 0.875rem;
+  backdrop-filter: var(--surface-blur-subtle);
+  -webkit-backdrop-filter: var(--surface-blur-subtle);
   box-shadow:
-    inset 0 2px 6px rgba(0, 0, 0, 0.3),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.15);
+    inset 0 2px 8px rgba(0, 0, 0, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-/* ===== SKEUO BUTTON ===== */
-.skeuo-btn {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(255, 255, 255, 0.04) 50%,
-    rgba(0, 0, 0, 0.05) 100%
-  );
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 12px;
-  box-shadow:
-    0 4px 16px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transition: all 0.25s ease;
-  cursor: pointer;
-  padding: 0.625rem 1.25rem;
-  font-weight: 600;
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hope-surface-inset,
+  .skeuo-inset {
+    background-color: transparent;
+  }
 }
 
-.skeuo-btn:hover {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.08) 50%,
-    rgba(0, 0, 0, 0.02) 100%
-  );
+.hope-surface-inset:focus,
+.hope-surface-inset:focus-within {
+  border-color: rgba(212, 165, 116, 0.62);
   box-shadow:
-    0 6px 24px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    inset 0 2px 8px rgba(0, 0, 0, 0.28),
+    0 0 0 3px rgba(212, 165, 116, 0.16);
+}
+
+/* =====================================================================
+ * TRANSLUCENT PILLS / TAGS / CHIPS
+ * ===================================================================== */
+.hope-surface-pill,
+.skeuo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(245, 240, 230, 0.18);
+  background-color: var(--surface-fill-pill-fallback);
+  background-image: var(--surface-fill-pill);
+  backdrop-filter: var(--surface-blur-subtle);
+  -webkit-backdrop-filter: var(--surface-blur-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: border-color 0.22s ease, background-image 0.22s ease, transform 0.22s ease, color 0.22s ease;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hope-surface-pill,
+  .skeuo-tag {
+    background-color: transparent;
+  }
+}
+
+.hope-surface-pill:hover,
+.skeuo-tag:hover {
+  border-color: rgba(212, 165, 116, 0.56);
   transform: translateY(-1px);
 }
 
-.skeuo-btn:active {
-  transform: translateY(0);
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.15),
-    inset 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-/* ===== SKEUO GHOST BUTTON (Subtle / Navbar) ===== */
-.skeuo-btn-ghost {
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
-  transition: all 0.25s ease;
-  cursor: pointer;
-  padding: 0.5rem 1rem;
-  font-weight: 500;
-}
-
-.skeuo-btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 
-    0 4px 12px rgba(0, 0, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transform: translateY(-1px);
-}
-
-.skeuo-btn-ghost:active {
-  transform: translateY(0);
-  background: rgba(255, 255, 255, 0.03);
-}
-
-/* ===== SKEUO PRIMARY BUTTON (warm) ===== */
+/* =====================================================================
+ * GLISTENING BUTTONS
+ * ===================================================================== */
+.hope-btn-primary,
 .skeuo-btn-primary {
-  background: linear-gradient(
-    180deg,
-    rgba(140, 63, 35, 0.9) 0%,
-    rgba(140, 63, 35, 0.7) 100%
-  );
-  border: 1px solid rgba(212, 165, 116, 0.3);
+  background: linear-gradient(135deg, rgba(164, 74, 40, 0.94) 0%, rgba(140, 63, 35, 0.92) 52%, rgba(212, 165, 116, 0.88) 100%);
+  border: 1px solid rgba(255, 232, 200, 0.34);
   color: #fff;
   box-shadow:
-    0 4px 16px rgba(140, 63, 35, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    0 8px 24px -6px rgba(140, 63, 35, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
 }
 
+.hope-btn-primary:hover,
 .skeuo-btn-primary:hover {
-  background: linear-gradient(
-    180deg,
-    rgba(160, 75, 40, 0.95) 0%,
-    rgba(140, 63, 35, 0.8) 100%
-  );
+  filter: brightness(1.06);
   box-shadow:
-    0 6px 24px rgba(140, 63, 35, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 12px 30px -6px rgba(140, 63, 35, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.44);
+  transform: translateY(-1px);
 }
 
-/* ===== HEADINGS WITH THIN RULE LINES ===== */
+.hope-btn-primary:active,
+.skeuo-btn-primary:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.hope-btn-ghost,
+.skeuo-btn-ghost {
+  background-color: rgba(28, 34, 30, 0.62);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(245, 240, 230, 0.22);
+  backdrop-filter: var(--surface-blur-subtle);
+  -webkit-backdrop-filter: var(--surface-blur-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.hope-btn-ghost:hover,
+.skeuo-btn-ghost:hover {
+  background-color: rgba(40, 48, 42, 0.78);
+  border-color: rgba(212, 165, 116, 0.56);
+  transform: translateY(-1px);
+}
+
+/* =====================================================================
+ * HEADINGS & PROGRESS BAR
+ * ===================================================================== */
 .skeuo-heading {
-  font-family: 'Libre Baskerville', serif;
+  font-family: var(--primary-serif);
   font-weight: 700;
   position: relative;
   padding-bottom: 0.75rem;
@@ -145,252 +419,164 @@
 }
 
 .skeuo-heading::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgba(140, 63, 35, 0.6),
-    rgba(212, 165, 116, 0.3) 50%,
-    transparent
-  );
+  background: linear-gradient(90deg, rgba(212, 165, 116, 0.55), rgba(140, 63, 35, 0.3) 50%, transparent);
 }
 
-/* ===== TAG / PILL SHAPES ===== */
-.skeuo-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-
-.skeuo-tag:hover {
-  background: rgba(140, 63, 35, 0.2);
-  border-color: rgba(140, 63, 35, 0.4);
-  transform: scale(1.03);
-}
-
-/* ===== INDICATOR LIGHTS (social proof) ===== */
-.skeuo-indicator {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  box-shadow:
-    0 0 4px currentColor,
-    inset 0 1px 1px rgba(255, 255, 255, 0.4);
-}
-
-.skeuo-indicator.active {
-  background: #2ecc71;
-  color: #2ecc71;
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
-.skeuo-indicator.pending {
-  background: #f39c12;
-  color: #f39c12;
-}
-
-.skeuo-indicator.inactive {
-  background: #7f8c8d;
-  color: #7f8c8d;
-}
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 4px currentColor; }
-  50% { box-shadow: 0 0 12px currentColor, 0 0 4px currentColor; }
-}
-
-/* ===== ACCORDION / DROPDOWN ===== */
-.skeuo-accordion {
-  overflow: hidden;
-  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.skeuo-accordion-trigger {
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 1rem;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: all 0.2s;
-}
-
-.skeuo-accordion-trigger:hover {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.skeuo-accordion-trigger .arrow {
-  transition: transform 0.3s;
-}
-
-.skeuo-accordion-trigger[aria-expanded="true"] .arrow {
-  transform: rotate(180deg);
-}
-
-/* ===== FLOATING / STICKY NAV ===== */
-.skeuo-floating-nav {
-  position: sticky;
-  top: 1rem;
-  z-index: 100;
-  margin: 0 auto 1.5rem auto;
-  border-radius: 20px;
-  width: calc(100% - 2rem);
-  max-width: calc(var(--page-width) - 2rem);
-  background: linear-gradient(
-    180deg,
-    rgba(27, 30, 28, 0.4) 0%,
-    rgba(27, 30, 28, 0.15) 100%
-  );
-  backdrop-filter: blur(32px) saturate(200%);
-  -webkit-backdrop-filter: blur(32px) saturate(200%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* ===== DARK MODE TOGGLE BUTTON ===== */
-.skeuo-darkmode-toggle {
-  width: 48px;
-  height: 26px;
-  border-radius: 13px;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.3),
-    0 1px 0 rgba(255, 255, 255, 0.05);
-  position: relative;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.skeuo-darkmode-toggle .knob {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #fff 0%, #ddd 100%);
-  box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  position: absolute;
-  top: 2px;
-  left: 3px;
-  transition: all 0.3s;
-}
-
-.dark .skeuo-darkmode-toggle .knob {
-  left: 23px;
-  background: linear-gradient(180deg, #ffd700 0%, #ff8c00 100%);
-}
-
-/* ===== PROGRESS BAR (for request completion) ===== */
 .skeuo-progress {
   height: 10px;
-  border-radius: 5px;
-  background: rgba(0, 0, 0, 0.3);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  border-radius: 9999px;
+  background: rgba(14, 18, 15, 0.72);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.38);
   overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(245, 240, 230, 0.14);
 }
 
 .skeuo-progress-fill {
   height: 100%;
-  border-radius: 4px;
-  background: linear-gradient(
-    90deg,
-    #2E4032,
-    #8C3F23
-  );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 0 8px rgba(140, 63, 35, 0.3);
-  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2e4032, #8c3f23, #d4a574);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 10px rgba(212, 165, 116, 0.35);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ===== LIGHT MODE OVERRIDES ===== */
-:root:not(.dark) .skeuo-card {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.5) 0%,
-    rgba(255, 255, 255, 0.3) 100%
-  );
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+/* =====================================================================
+ * COMMUNITY-APPROVED ROBUST FALLBACKS (NEVER TRANSPARENT)
+ * ===================================================================== */
+
+/* 1. Browsers without backdrop-filter support */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hope-surface,
+  .skeuo-card,
+  .hope-surface--hero,
+  .hope-surface--strong,
+  .hope-surface--nav {
+    background-color: var(--surface-fill-solid-fallback);
+    background-image: linear-gradient(155deg, rgba(44, 50, 46, 0.96) 0%, rgba(28, 33, 30, 0.96) 100%);
+  }
+
+  .hope-surface--footer {
+    background-color: #171b18;
+    background-image: linear-gradient(180deg, rgba(24, 29, 26, 0.98) 0%, rgba(15, 18, 16, 0.98) 100%);
+  }
+
+  .hope-surface-inset,
+  .skeuo-inset {
+    background-color: var(--surface-fill-inset-fallback);
+    background-image: none;
+  }
+
+  .hope-surface-pill,
+  .skeuo-tag {
+    background-color: var(--surface-fill-pill-fallback);
+    background-image: none;
+  }
 }
 
-:root:not(.dark) .skeuo-inset {
-  background: rgba(0, 0, 0, 0.02);
-  backdrop-filter: blur(12px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  box-shadow:
-    inset 0 2px 6px rgba(0, 0, 0, 0.04),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.4);
-  border-color: rgba(0, 0, 0, 0.05);
+/* 2. Browsers without mask-composite border-rim support */
+@supports not ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  .hope-surface::before,
+  .skeuo-card::before {
+    display: none;
+  }
+
+  .hope-surface:hover,
+  .hope-surface:focus-within,
+  .skeuo-card:hover,
+  .skeuo-card:focus-within {
+    border-color: rgba(212, 165, 116, 0.56);
+  }
 }
 
-:root:not(.dark) .skeuo-tag {
-  background: rgba(255, 255, 255, 0.3);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-color: rgba(0, 0, 0, 0.06);
-  color: #1a1a1a;
+/* 3. OS Reduced Transparency preference */
+@media (prefers-reduced-transparency: reduce) {
+  .hope-surface,
+  .skeuo-card,
+  .hope-surface--hero,
+  .hope-surface--strong,
+  .hope-surface--nav,
+  .hope-surface--footer {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: var(--surface-fill-solid-fallback);
+    background-image: none;
+  }
+
+  .hope-surface-inset,
+  .skeuo-inset {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: var(--surface-fill-inset-fallback);
+    background-image: none;
+  }
+
+  .hope-surface-pill,
+  .skeuo-tag,
+  .hope-btn-ghost,
+  .skeuo-btn-ghost {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: var(--surface-fill-pill-fallback);
+    background-image: none;
+  }
 }
 
-:root:not(.dark) .skeuo-floating-nav {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.6) 0%,
-    rgba(255, 255, 255, 0.3) 100%
-  );
-  backdrop-filter: blur(32px) saturate(200%);
-  -webkit-backdrop-filter: blur(32px) saturate(200%);
-  border-color: rgba(255, 255, 255, 0.3);
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+/* 4. OS Reduced Motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .hope-surface,
+  .skeuo-card,
+  .hope-surface::before,
+  .skeuo-card::before,
+  .hope-surface::after,
+  .skeuo-card::after,
+  .hope-surface-pill,
+  .skeuo-tag,
+  .hope-btn-primary,
+  .hope-btn-ghost {
+    transition: none;
+  }
+
+  .hope-surface--interactive:hover,
+  .hope-surface-pill:hover,
+  .hope-btn-primary:hover,
+  .hope-btn-ghost:hover {
+    transform: none;
+  }
 }
 
-:root:not(.dark) .skeuo-btn-ghost {
-  color: rgba(0,0,0,0.65);
+/* 5. Touch / non-hover devices */
+@media (hover: none) {
+  .hope-surface--interactive:hover {
+    transform: none;
+  }
 }
 
-:root:not(.dark) .skeuo-btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.4);
-  border-color: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.03), inset 0 1px 0 rgba(255,255,255,0.8);
-  color: rgba(0,0,0,0.9);
-}
+/* 6. Windows High Contrast / Forced Colors */
+@media (forced-colors: active) {
+  .hope-surface,
+  .skeuo-card,
+  .hope-surface-inset,
+  .skeuo-inset,
+  .hope-surface-pill,
+  .skeuo-tag {
+    forced-color-adjust: auto;
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid ButtonBorder;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 
-/* ===== SCROLL PROGRESS OVERRIDE ===== */
-#scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 0%;
-  background: linear-gradient(90deg, #2E4032, #8C3F23, #D4A574);
-  z-index: 9999;
-  transition: width 0.1s linear;
+  .hope-surface::before,
+  .hope-surface::after,
+  .skeuo-card::before,
+  .skeuo-card::after {
+    display: none;
+  }
 }

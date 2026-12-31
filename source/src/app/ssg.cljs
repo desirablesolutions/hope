@@ -3,6 +3,7 @@
             ["react-dom/server" :as rdom-server]
             [app.router :as router]
             [app.data :as data]
+            [app.components.surface :refer [spotlight-card]]
             [app.layouts.main-grid :refer [main-grid-layout]]
             [app.pages.home :refer [home-view]]
             [app.pages.about :refer [about-view help-view support-view]]
@@ -54,9 +55,9 @@
           :topics ($ topics-view)
           :donee-detail ($ donee-view {:author (:author data)})
           :item-detail ($ item-view {:item (:item data) :campaign (:campaign data) :index (:index data)})
-          :not-found ($ :div {:class "p-12 text-center skeuo-card bg-[#242825] border border-[#2E4032] rounded-3xl"}
+          :not-found ($ spotlight-card {:radius "rounded-3xl" :padding "p-12" :spotlight :terracotta :class "text-center"}
                         ($ :h1 {:class "text-5xl font-serif font-black text-[#D4A574] mb-3"} "404")
-                        ($ :p {:class "text-sm text-[#E8E4D9]/60"} "The requested humanitarian relief route could not be found."))
+                        ($ :p {:class "text-sm text-[#F2EFE8]/70"} "The requested humanitarian relief route could not be found."))
           ($ :div (str "Route: " path)))
 
         layout-el ($ main-grid-layout
@@ -81,9 +82,11 @@
         dist-dir "dist"
         start-time (js/Date.now)]
 
-    ;; 1. Copy public assets if available
+    ;; 1. Copy public assets if available, then overlay canonical src/css
     (when (.existsSync fs "public")
       (copy-dir-sync "public" dist-dir))
+    (when (.existsSync fs "src/css")
+      (copy-dir-sync "src/css" (.join node-path dist-dir "assets" "css")))
 
     ;; 2. Render each static route
     (doseq [{:keys [path content-type] :as route} routes]

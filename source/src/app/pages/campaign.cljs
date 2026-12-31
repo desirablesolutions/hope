@@ -1,28 +1,31 @@
 (ns app.pages.campaign
   (:require [uix.core :as uix :refer [defui $]]
             [app.components.islands :refer [funding-ledger trust-matrix web3-signer]]
+            [app.components.surface :as surface :refer [spotlight-card]]
             [app.util :as util]))
 
 (defui campaign-view [{:keys [campaign]}]
   ($ :div {:class "space-y-6"}
      ;; Header Card
-     ($ :div {:class "skeuo-card p-6 sm:p-8 bg-[#242825] border border-[#2E4032] rounded-3xl shadow-xl space-y-4"}
+     ($ spotlight-card {:variant :hero :spotlight (surface/priority->spotlight (:priority campaign))
+                        :radius "rounded-3xl" :padding "p-6 sm:p-8" :class "space-y-4"}
         ($ :div {:class "flex flex-wrap items-center justify-between gap-2"}
-           ($ :span {:class "px-3 py-1 rounded-full text-xs font-mono uppercase font-bold bg-[#8C3F23]/40 border border-[#8C3F23] text-[#D4A574]"}
+           ($ :span {:class "px-3 py-1 rounded-full text-xs font-mono uppercase font-bold bg-[#8C3F23]/55 border border-[#D4A574]/45 text-[#F2EFE8]"}
               (or (:priority campaign) "Standard"))
-           ($ :span {:class "text-xs font-mono text-[#E8E4D9]/50"}
+           ($ :span {:class "text-xs font-mono text-[#F2EFE8]/60"}
               (str "Published: " (:published-date campaign))))
 
-        ($ :h1 {:class "text-3xl sm:text-4xl font-serif font-black text-[#E8E4D9] leading-tight"}
+        ($ :h1 {:class "text-3xl sm:text-4xl font-serif font-black text-[#F2EFE8] leading-tight"}
            (:title campaign))
 
-        ($ :div {:class "flex items-center gap-3 text-xs text-[#E8E4D9]/60"}
+        ($ :div {:class "flex items-center gap-3 text-xs text-[#F2EFE8]/70"}
            ($ :span (str "Requester: " (:author campaign)))
            ($ :span "•")
            ($ :span (str "Target: $" (util/format-currency (:goal-usd campaign))))))
 
      ;; Campaign Body
-     ($ :div {:class "skeuo-card p-6 sm:p-8 bg-[#242825] border border-[#2E4032] rounded-3xl shadow-xl leading-relaxed text-sm sm:text-base text-[#E8E4D9]/80 space-y-4"}
+     ($ spotlight-card {:radius "rounded-3xl" :padding "p-6 sm:p-8" :spotlight :pearl
+                        :class "leading-relaxed text-sm sm:text-base text-[#F2EFE8]/85 space-y-4"}
         ($ :h3 {:class "font-serif font-bold text-lg text-[#D4A574]"} "Situation & Need")
         ($ :p (:body campaign)))
 
