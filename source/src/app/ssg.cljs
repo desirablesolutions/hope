@@ -115,6 +115,7 @@
 (when (and (exists? js/process)
            (let [argv (.-argv js/process)
                  script (or (aget argv 1) "")]
-             (or (.endsWith script "build.js")
+             (or (.endsWith script "build.cjs")
+                 (.endsWith script "build.js")
                  (.endsWith script "ssg.cljs"))))
   (generate!))

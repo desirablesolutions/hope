@@ -4,11 +4,11 @@
   "version": "1.0.1",
   "private": true,
   "scripts": {
-    "install": "bun install --ignore-scripts",
-    "dev": "bunx shadow-cljs watch :app :ssg",
-    "build-cljs": "bunx shadow-cljs release :app :ssg",
-    "build-html": "bun run ./dist/ssg/build.js",
-    "build-all": "bun run build-cljs && bun run build-html",
+    "dev": "npx shadow-cljs watch :app :ssg",
+    "build-cljs": "npx shadow-cljs release :app :ssg",
+    "build-html": "node ./dist/ssg/build.cjs",
+    "build-all": "npm run build-cljs && npm run build-html",
+    "build": "npm run build-all",
     "serve": "bun run server.ts",
     "start": "bun run server.ts"
   },
