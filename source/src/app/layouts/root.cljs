@@ -1,24 +1,37 @@
 (ns app.layouts.root
   (:require [uix.core :as uix :refer [defui $]]))
 
-(def bg-images
-  ["/hope-bg-1.jpg"
-   "/hope-bg-2.jpg"
-   "/hope-bg-3.jpg"
-   "/hope-bg-4.jpg"
-   "/hope-bg-5.jpg"
-   "/hope-bg-6.jpg"])
+(def bg-tiles
+  "Optimized 640px WebP tiles tessellated edge-to-edge across the full viewport."
+  ["/assets/bg/hope-bg-1.webp"
+   "/assets/bg/hope-bg-2.webp"
+   "/assets/bg/hope-bg-3.webp"
+   "/assets/bg/hope-bg-4.webp"
+   "/assets/bg/hope-bg-5.webp"
+   "/assets/bg/hope-bg-6.webp"
+   "/assets/bg/hope-bg-7.webp"
+   "/assets/bg/hope-community.webp"
+   "/assets/bg/hope-bg-3.webp"
+   "/assets/bg/hope-bg-1.webp"
+   "/assets/bg/hope-bg-6.webp"
+   "/assets/bg/hope-bg-2.webp"
+   "/assets/bg/hope-bg-5.webp"
+   "/assets/bg/hope-bg-7.webp"
+   "/assets/bg/hope-bg-4.webp"
+   "/assets/bg/hope-community.webp"])
 
 (defui background-stack []
   ($ :div {:id "hope-bg" :class "hope-bg-stack" :aria-hidden "true"}
      ($ :div {:id "hope-bg-parallax" :class "hope-bg-stack-inner"}
-        (for [[idx src] (map-indexed vector bg-images)]
-          ($ :div {:key src :class "hope-bg-tile"}
-             ($ :img {:src src
-                      :alt ""
-                      :decoding "async"
-                      :loading (if (< idx 3) "eager" "lazy")
-                      :class "hope-bg-img"}))))
+        (for [[idx src] (map-indexed vector bg-tiles)]
+          ($ :img {:key (str idx "-" src)
+                   :src src
+                   :alt ""
+                   :width 640
+                   :height 640
+                   :decoding "async"
+                   :loading (if (< idx 8) "eager" "lazy")
+                   :class "hope-bg-img"})))
      ($ :div {:class "hope-bg-vignette"})))
 
 (defui root-layout [{:keys [title description children]

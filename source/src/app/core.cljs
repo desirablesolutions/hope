@@ -90,7 +90,7 @@
           overflow (max 0 (- (or (.-scrollHeight el) 0) (or (.-innerHeight js/window) 0)))
           offset (* -1 (min (* sy 0.18) (max 0 (* overflow 0.92))))]
       (set! (.-transform (.-style el))
-            (str "translate3d(-50%, " (.toFixed offset 1) "px, 0)")))))
+            (str "translate3d(0, " (.toFixed offset 1) "px, 0)")))))
 
 (defn- on-parallax-scroll []
   (when-not (:raf-id @parallax-state)
